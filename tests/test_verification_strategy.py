@@ -197,3 +197,118 @@ def test_first_failed_review_can_offer_a_followup():
     assert submission.followup_question == "Why are strings immutable?"
     assert submission.why_not_verified == "Missing reasoning"
     assert submission.improvement_steps == "Add concrete examples"
+
+
+# Week 12: security and reliability edge-case tests (mocked GitHub HTTP).
+def http_transport(status_code=200, payload=None, *, response_content=None, timeout=False):
+    def handle(request):
+        if timeout:
+            raise httpx.ConnectTimeout("GitHub API timeout")
+        if response_content is not None:
+            return httpx.Response(status_code, content=response_content)
+        return httpx.Response(status_code, json=payload if payload is not None else {})
+    return httpx.MockTransport(handle)
+
+
+def check_github_with_transport(transport):
+    service = VerificationService(FakeAIService(), transport=transport)
+    return run(service.verify(
+        "github", VerificationContext(
+            submission_link="https://github.com/alice/demo/commit/abcdefa"
+        )
+    ))
+
+
+@pytest.mark.parametrize("status_code", [302, 403, 429, 500])
+def test_external_api_errors_do_not_verify_submissions(status_code):
+    outcome = check_github_with_transport(http_transport(status_code=status_code))
+    assert outcome.state == "unavailable"
+    assert outcome.evidence_confirmed is False
+    assert outcome.score is None
+
+
+def test_github_missing_commit_is_not_found():
+    outcome = check_github_with_transport(http_transport(status_code=404))
+    assert outcome.state == "not_found"
+    assert outcome.evidence_confirmed is False
+
+
+def test_github_api_timeout_is_handled():
+    outcome = check_github_with_transport(http_transport(timeout=True))
+    assert outcome.state == "unavailable"
+    assert outcome.evidence_confirmed is False
+
+
+def test_github_malformed_json_is_handled():
+    outcome = check_github_with_transport(
+        http_transport(response_content=b"{invalid-json")
+    )
+    assert outcome.state == "unavailable"
+    assert outcome.evidence_confirmed is False
+
+
+def test_oversized_github_response_is_rejected():
+    outcome = check_github_with_transport(
+        http_transport(response_content=b"x" * 256001)
+    )
+    assert outcome.state == "unavailable"
+    assert outcome.evidence_confirmed is False
+
+
+def test_unexpected_json_shape_is_handled():
+    outcome = check_github_with_transport(
+        http_transport(payload=[])
+    )
+    assert outcome.state == "unavailable"
+    assert outcome.evidence_confirmed is False
+
+
+def test_commit_mismatch_is_not_accepted():
+    outcome = check_github_with_transport(
+        http_transport(payload={"sha": "0123456789abcdef"})
+    )
+    assert outcome.state == "invalid_evidence"
+    assert outcome.evidence_confirmed is False
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"repository": {"full_name": "mallory/other"}},
+        {"head_sha": "fedcba1234"},
+        {"status": "queued"},
+        {"conclusion": "failure"},
+    ],
+)
+def test_ci_requires_matching_repo_commit_and_success(changes):
+    response = {
+        "head_sha": "abcdefabc123",
+        "repository": {"full_name": "alice/demo"},
+        "status": "completed",
+        "conclusion": "success",
+    }
+    response.update(changes)
+    service = VerificationService(FakeAIService(), transport=http_transport(payload=response))
+    outcome = run(service.verify(
+        "automated_tests",
+        VerificationContext(
+            submission_link="https://github.com/alice/demo/commit/abcdefa",
+            workflow_run_id=42,
+        ),
+    ))
+    assert outcome.state == "invalid_evidence"
+    assert outcome.evidence_confirmed is False
+    assert outcome.score is None
+
+
+def test_ci_requires_valid_run_id_before_external_request():
+    service = VerificationService(FakeAIService(), transport=http_transport(timeout=True))
+    outcome = run(service.verify(
+        "automated_tests",
+        VerificationContext(
+            submission_link="https://github.com/alice/demo/commit/abcdefa",
+            workflow_run_id=None,
+        )
+    ))
+    assert outcome.state == "invalid_evidence"
+    assert outcome.evidence_confirmed is False
