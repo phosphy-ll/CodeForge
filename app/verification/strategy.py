@@ -41,6 +41,26 @@ class VerificationResult:
     feedback: dict[str, Any] = field(default_factory=dict)
     details: dict[str, Any] = field(default_factory=dict)
 
+    def to_evidence_check(self) -> dict[str, Any]:
+        """Evidence is never a grade or a progress mutation."""
+        if self.strategy not in {"github", "automated_tests", "manual"} or self.score is not None:
+            raise ValueError("Only evidence-only results may use this contract")
+        if self.evidence_confirmed != (self.state == "evidence_found"):
+            raise ValueError("Inconsistent evidence result")
+        if self.strategy == "manual" and self.state != "requires_review":
+            raise ValueError("Manual strategy must require a review")
+        return {
+            "strategy": self.strategy,
+            "state": self.state,
+            "message": self.message,
+            "evidence_confirmed": self.evidence_confirmed,
+            "details": self.details,
+            "task_verified": False,
+            "grading_state": "not_graded",
+            "score": None,
+            "points_awarded": 0,
+        }
+
     def to_legacy_review(self) -> dict[str, Any]:
         if self.strategy != "ai" or self.score is None:
             raise ValueError("Evidence-only strategy cannot grade submissions")

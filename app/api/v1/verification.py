@@ -9,7 +9,6 @@ from app.api.deps import get_current_user
 from app.core.rate_limit import rate_limiter
 from app.models.user import User
 from app.verification.strategy import VerificationContext, VerificationService
-from app.ai.review_service import AIReviewService
 
 router = APIRouter(prefix="/verification", tags=["Verification"])
 
@@ -31,7 +30,8 @@ async def check_evidence(
         raise HTTPException(status_code=429, detail="Too many evidence checks")
 
     # Intentionally does not perform review_submission / progress mutation.
-    service = VerificationService(AIReviewService())
+    # This route accepts only evidence strategies; no AI client or grading call is needed.
+    service = VerificationService(ai_service=None)
     result = await service.verify(
         data.strategy,
         VerificationContext(
@@ -42,11 +42,4 @@ async def check_evidence(
     )
     if result.state == "unavailable":
         raise HTTPException(status_code=503, detail="Evidence source unavailable")
-    return {
-        "strategy": result.strategy,
-        "state": result.state,
-        "message": result.message,
-        "evidence_confirmed": result.evidence_confirmed,
-        "details": result.details,
-        "task_verified": False,
-    }
+    return result.to_evidence_check()

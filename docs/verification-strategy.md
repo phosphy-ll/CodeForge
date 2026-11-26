@@ -72,3 +72,27 @@ answered question in the database, and hides old follow-up prompts in the verifi
 These follow-up bugfixes require local verification after pulling the new commit.
 
 The active database host was confirmed as `localhost` during local testing.
+
+
+## Week 13: Project Progress Demonstration
+
+The authenticated frontend route `/verification` exposes the evidence-only API in the existing application shell. It is accessible from the desktop sidebar and mobile menu. No new database tables or grading endpoint are introduced.
+
+- Select GitHub commit, GitHub Actions, or manual review.
+- Load the historical public CodeForge commit and successful Actions run (44665779399), or an invalid URL. The example only fills the fields; the result is obtained from the live API.
+- Inspect the returned state, repository, SHA, run ID, and raw JSON.
+- Evidence results explicitly include `task_verified: false`, `grading_state: "not_graded"`, `score: null`, and `points_awarded: 0`.
+- The UI distinguishes confirmed evidence, rejected/missing evidence, human review required, and API/network errors. It never treats an error as success.
+- Manual mode is a read-only signal, not a new manual-review request. The existing authorized grading workflow remains separate.
+
+### Local demonstration
+
+Run the backend against a local/non-production database and set `NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1` in the frontend. Start the existing Next.js development server, sign in to a test account, and open `http://localhost:3000/verification`.
+
+1. GitHub commit: load the real example and check. Expect evidence confirmed, task not verified, score not assigned, zero awarded points.
+2. GitHub Actions: load the example and check. Expect the same separation and the returned run ID, if GitHub is available.
+3. Invalid URL: load the invalid example. Expect evidence rejected, no score or points.
+4. Manual review: run the check without URL. Expect human review required, no task verification and no grade.
+5. Expand raw response and compare it with the actual submission history. The evidence route does not modify submissions, scores, or progress.
+
+Tests: `python -m pytest -q tests/test_verification_strategy.py` from repository root; `node --experimental-strip-types --test tests/evidence-verification.test.mjs` and `npm run build` from `codeforge-frontend`. Local authenticated browser demonstration and staging integration remain to be verified; no deployment is implied.

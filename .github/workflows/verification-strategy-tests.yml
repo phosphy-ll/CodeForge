@@ -7,12 +7,16 @@ on:
       - "app/api/v1/verification.py"
       - "tests/test_verification_strategy.py"
       - ".github/workflows/verification-strategy-tests.yml"
+      - "codeforge-frontend/**"
   push:
     branches:
       - "feat/strategy-verification"
     paths:
       - "app/verification/**"
       - "tests/test_verification_strategy.py"
+      - "app/api/v1/verification.py"
+      - ".github/workflows/verification-strategy-tests.yml"
+      - "codeforge-frontend/**"
 
 jobs:
   test-strategies:
@@ -27,3 +31,26 @@ jobs:
         run: python -m pip install pytest==9.0.2 httpx==0.28.1
       - name: Run Strategy unit tests
         run: python -m pytest -q tests/test_verification_strategy.py
+
+  verification-frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: codeforge-frontend
+    env:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: codeforge-frontend/package-lock.json
+      - name: Run evidence UI contract tests
+        run: node --experimental-strip-types --test tests/evidence-verification.test.mjs
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Build frontend
+        run: npm run build

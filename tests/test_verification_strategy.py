@@ -312,3 +312,46 @@ def test_ci_requires_valid_run_id_before_external_request():
     ))
     assert outcome.state == "invalid_evidence"
     assert outcome.evidence_confirmed is False
+
+
+# Week 13: the API response must distinguish evidence from a grade.
+@pytest.mark.parametrize(
+    "strategy,state,confirmed",
+    [
+        ("github", "evidence_found", True),
+        ("automated_tests", "evidence_found", True),
+        ("github", "not_found", False),
+        ("github", "invalid_evidence", False),
+        ("manual", "requires_review", False),
+    ],
+)
+def test_week13_evidence_response_never_grades(strategy, state, confirmed):
+    from app.verification.strategy import VerificationResult
+    response = VerificationResult(
+        strategy, state, "Example", evidence_confirmed=confirmed
+    ).to_evidence_check()
+    assert response["strategy"] == strategy
+    assert response["state"] == state
+    assert response["evidence_confirmed"] is confirmed
+    assert response["task_verified"] is False
+    assert response["grading_state"] == "not_graded"
+    assert response["score"] is None
+    assert response["points_awarded"] == 0
+
+
+def test_week13_ai_grade_cannot_enter_evidence_response():
+    from app.verification.strategy import VerificationResult
+    with pytest.raises(ValueError):
+        VerificationResult("ai", "graded", "AI review", score=84).to_evidence_check()
+
+
+def test_week13_inconsistent_evidence_cannot_be_serialized():
+    from app.verification.strategy import VerificationResult
+    with pytest.raises(ValueError):
+        VerificationResult("github", "not_found", "Missing", evidence_confirmed=True).to_evidence_check()
+
+
+def test_week13_manual_cannot_confirm_evidence():
+    from app.verification.strategy import VerificationResult
+    with pytest.raises(ValueError):
+        VerificationResult("manual", "evidence_found", "Incorrect", evidence_confirmed=True).to_evidence_check()
