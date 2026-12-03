@@ -96,3 +96,31 @@ Run the backend against a local/non-production database and set `NEXT_PUBLIC_API
 5. Expand raw response and compare it with the actual submission history. The evidence route does not modify submissions, scores, or progress.
 
 Tests: `python -m pytest -q tests/test_verification_strategy.py` from repository root; `node --experimental-strip-types --test tests/evidence-verification.test.mjs` and `npm run build` from `codeforge-frontend`. Local authenticated browser demonstration and staging integration remain to be verified; no deployment is implied.
+
+
+## Week 14: Staging & Integration
+
+The dedicated `verification-staging` CI job uses a disposable PostgreSQL 16 service, full backend dependencies, test-only configuration, and the actual FastAPI application. The test uses genuine JWT authentication and database user records. External GitHub responses and AI review are deterministic fixtures; no paid AI calls, production database, or production keys are used. The suite verifies missing/invalid/inactive-user authentication, three evidence strategies, invalid URLs, GitHub 404/503 handling, the 12-request per-user quota, AI adapter compatibility, and unchanged submission count and user rating. The job creates its schema from SQLAlchemy metadata; production migration replay is outside this test. Frontend contract tests and a Next.js build are separate CI gates.
+
+## Week 15: Final demonstration
+
+The academic release is the draft feature branch, not production. Demonstrate the authenticated Verification Lab with the historical public GitHub/CI examples, invalid URL, manual review, raw API response, and submission history. Compare the current CI results against the semester plan. Use the following UML and report as the architecture and deployment-readiness evidence.
+
+```mermaid
+classDiagram
+    class VerificationService {
+      +verify(strategy, context)
+      +review_submission()
+    }
+    class VerificationStrategy {
+      <<interface>>
+      +verify(context)
+    }
+    VerificationService --> VerificationStrategy : delegates
+    VerificationStrategy <|.. AIReviewStrategy
+    VerificationStrategy <|.. GitHubEvidenceStrategy
+    VerificationStrategy <|.. AutomatedTestsEvidenceStrategy
+    VerificationStrategy <|.. ManualReviewStrategy
+```
+
+Remaining limitations: process-local rate limiting, public repositories only, no proof of authorship or semantic correctness from CI, human review is a signal rather than a new queue, live browser/AI integration and migration replay need separate validation. Production release requires approval and compatibility review of other open changes.
