@@ -24,6 +24,7 @@ const navSections = [
       { name: "AI Coach", href: "/ai-coach", iconSrc: "/icons/ai-coach.svg" },
       { name: "Exams", href: "/exams", iconSrc: "/icons/exam.svg" },
       { name: "Submissions", href: "/submissions", iconSrc: "/icons/tasks.svg" },
+      { name: "Verification", href: "/verification", iconSrc: "/icons/tasks.svg" },
       { name: "Weakness Map", href: "/weakness-map", iconSrc: "/icons/weakness_map.svg" },
     ],
   },

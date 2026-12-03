@@ -1,0 +1,109 @@
+name: CodeForge Verification Strategy Tests
+
+on:
+  pull_request:
+    paths:
+      - "app/verification/**"
+      - "app/api/v1/verification.py"
+      - "tests/test_verification_strategy.py"
+      - "tests/test_verification_staging.py"
+      - ".github/workflows/verification-strategy-tests.yml"
+      - "codeforge-frontend/**"
+  push:
+    branches:
+      - "feat/strategy-verification"
+    paths:
+      - "app/verification/**"
+      - "tests/test_verification_strategy.py"
+      - "tests/test_verification_staging.py"
+      - "app/api/v1/verification.py"
+      - ".github/workflows/verification-strategy-tests.yml"
+      - "codeforge-frontend/**"
+
+jobs:
+  test-strategies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install isolated test dependencies
+        run: python -m pip install pytest==9.0.2 httpx==0.28.1
+      - name: Run Strategy unit tests
+        run: python -m pytest -q tests/test_verification_strategy.py
+
+  verification-frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: codeforge-frontend
+    env:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: codeforge-frontend/package-lock.json
+      - name: Run evidence UI contract tests
+        run: node --experimental-strip-types --test tests/evidence-verification.test.mjs
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Build frontend
+        run: npm run build
+
+  verification-staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: codeforge_test
+          POSTGRES_PASSWORD: ci_test_password
+          POSTGRES_DB: codeforge_staging
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U codeforge_test -d codeforge_staging"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      CODEFORGE_STAGING_TESTS: "1"
+      ENVIRONMENT: staging-test
+      DEBUG: "false"
+      DATABASE_URL: postgresql+asyncpg://codeforge_test:ci_test_password@127.0.0.1:5432/codeforge_staging
+      ACCESS_TOKEN_SECRET_KEY: staging-only-access-key-not-for-production
+      REFRESH_TOKEN_SECRET_KEY: staging-only-refresh-key-not-for-production
+      EMAIL_TOKEN_SECRET_KEY: staging-only-email-key-not-for-production
+      RESET_TOKEN_SECRET_KEY: staging-only-reset-key-not-for-production
+      CRON_SECRET: staging-only-cron
+      POLAR_WEBHOOK_SECRET: staging-only-webhook
+      OPENAI_API_KEY: sk-test-placeholder
+      EMAIL_FROM: test@example.invalid
+      SMTP_HOST: localhost
+      SMTP_PORT: "1025"
+      SMTP_USER: staging
+      SMTP_PASSWORD: staging
+      POLAR_ACCESS_TOKEN: staging-placeholder
+      POLAR_STARTER_PRODUCT_ID: staging-starter
+      POLAR_PLUS_PRODUCT_ID: staging-plus
+      POLAR_ULTRA_PRODUCT_ID: staging-ultra
+      POLAR_BETA_PRODUCT_ID: staging-beta
+      FRONTEND_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install full backend dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run isolated application integration suite
+        run: python -m pytest -q tests/test_verification_staging.py
