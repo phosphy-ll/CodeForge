@@ -200,7 +200,7 @@ export default function RoadmapPage() {
         <div className="relative flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.24em] text-[var(--cf-accent)]">
-              Active execution path
+              Current goal
             </p>
 
             <h1 className="mt-3 max-w-4xl text-4xl font-black tracking-tight text-[var(--cf-text)]">
@@ -210,7 +210,7 @@ export default function RoadmapPage() {
             <p className="mt-3 max-w-3xl text-sm leading-7 text-[var(--cf-text-secondary)]">
               {isRealText(roadmap?.goal?.description)
                 ? roadmap?.goal.description
-                : "This is your current progression map. Daily plans pull from this structure and adapt around your execution."}
+                : "Your daily plan draws from these milestones."}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -235,7 +235,34 @@ export default function RoadmapPage() {
         </div>
       </section>
 
-      <section className="grid gap-5 xl:grid-cols-[0.75fr_1.25fr]">
+      <section className="cf-roadmap-layout">
+        <div className="min-w-0">
+          <h2 className="mb-4 text-xl font-semibold">Milestones</h2>
+          <section className="space-y-5">
+          {roadmapLoading ? (
+            <RoadmapLoading />
+          ) : stats.milestones.length > 0 ? (
+            stats.milestones.map((milestone, index) => (
+              <MilestoneCard
+                key={milestone.id}
+                milestone={milestone}
+                index={index}
+                onOpenTask={(taskId) => router.push(`/tasks/${taskId}`)}
+              />
+            ))
+          ) : (
+            <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+              <h2 className="text-2xl font-black text-[var(--cf-text)]">
+                No milestones yet.
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-[var(--cf-text-secondary)]">
+                This goal exists, but no milestone structure is visible yet.
+                Later we can add AI milestone generation here.
+              </p>
+            </section>
+          )}
+        </section>
+        </div>
         <aside className="space-y-5">
           <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
             <div className="flex items-center gap-3">
@@ -320,31 +347,6 @@ export default function RoadmapPage() {
             </section>
           ) : null}
         </aside>
-
-        <section className="space-y-5">
-          {roadmapLoading ? (
-            <RoadmapLoading />
-          ) : stats.milestones.length > 0 ? (
-            stats.milestones.map((milestone, index) => (
-              <MilestoneCard
-                key={milestone.id}
-                milestone={milestone}
-                index={index}
-                onOpenTask={(taskId) => router.push(`/tasks/${taskId}`)}
-              />
-            ))
-          ) : (
-            <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
-              <h2 className="text-2xl font-black text-[var(--cf-text)]">
-                No milestones yet.
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-[var(--cf-text-secondary)]">
-                This goal exists, but no milestone structure is visible yet.
-                Later we can add AI milestone generation here.
-              </p>
-            </section>
-          )}
-        </section>
       </section>
     </main>
   );

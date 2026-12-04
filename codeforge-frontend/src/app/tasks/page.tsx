@@ -217,6 +217,7 @@ export default function TasksPage() {
         </div>
       </section>
 
+      <div className="cf-task-index">
       <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
         <div className="space-y-5">
           <div>
@@ -241,7 +242,7 @@ export default function TasksPage() {
               </button>
             </div>
           ) : (
-            <div className="flex gap-3 overflow-x-auto pb-2">
+            <div className="grid gap-2">
               {milestones.map((milestone) => {
                 const active = milestone.id === selectedMilestoneId;
                 const locked = milestone.status === "locked";
@@ -251,7 +252,7 @@ export default function TasksPage() {
                     key={milestone.id}
                     onClick={() => setSelectedMilestoneId(milestone.id)}
                     className={[
-                      "min-w-[220px] rounded-2xl border px-4 py-4 text-left transition-all duration-200",
+                      "min-w-0 rounded-lg border px-4 py-4 text-left transition-all duration-200",
                       active
                         ? "border-violet-500/30 bg-violet-500/10 text-[var(--cf-text)]"
                         : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)] hover:bg-white/5 hover:text-[var(--cf-text)]",
@@ -275,11 +276,12 @@ export default function TasksPage() {
         </div>
       </section>
 
+      <div className="min-w-0 space-y-4">
       <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
         <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <p className="text-sm uppercase tracking-wide text-[var(--cf-text-secondary)]">
-              Execution context
+              Selected milestone
             </p>
 
             <h2 className="mt-3 text-2xl font-semibold text-[var(--cf-text)]">
@@ -287,7 +289,7 @@ export default function TasksPage() {
             </h2>
 
             <p className="mt-3 text-sm leading-7 text-[var(--cf-text-secondary)]">
-              Focus on task execution, verified progress, and revision loops.
+              Open a task to see its requirements and submit your work.
             </p>
           </div>
 
@@ -332,6 +334,8 @@ export default function TasksPage() {
           ))
         )}
       </section>
+      </div>
+      </div>
     </div>
   );
 }

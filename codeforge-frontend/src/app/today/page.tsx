@@ -179,6 +179,7 @@ export default function TodayPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
+      <div className="cf-daily-focus">
       {stats.topTask ? (
         <section className="relative overflow-hidden rounded-xl border border-[var(--cf-primary)]/35 bg-[var(--cf-primary)]/10 p-7">
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_40%)]" />
@@ -187,7 +188,7 @@ export default function TodayPage() {
             <div className="flex items-center gap-3">
               <Zap className="h-5 w-5 text-[var(--cf-accent)]" />
               <p className="text-xs font-black uppercase tracking-[0.24em] text-[var(--cf-accent)]">
-                Start here
+                Next task
               </p>
             </div>
 
@@ -251,12 +252,12 @@ export default function TodayPage() {
       <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
 
 
-        <div className="relative flex flex-col gap-7 xl:flex-row xl:items-end xl:justify-between">
+        <div className="relative flex flex-col gap-4">
           <div>
             <h2 className="text-xl font-bold">Daily points</h2>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-3 gap-2">
             <Metric label="Verified" value={`${stats.verifiedPoints}`} />
             <Metric label="Required" value={`${stats.requiredPoints}`} />
             <Metric label="Missing" value={`${stats.missingPoints}`} />
@@ -267,6 +268,8 @@ export default function TodayPage() {
           <StreakProgressBar current={stats.verifiedPoints} />
         </div>
       </section>
+
+      </div>
 
       <section
         className={[
@@ -477,7 +480,7 @@ function DailyTaskCard({
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-[110px] rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+    <div className="min-w-0 rounded-lg border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
       <p className="text-xs text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-xl font-black text-[var(--cf-text)]">{value}</p>
     </div>

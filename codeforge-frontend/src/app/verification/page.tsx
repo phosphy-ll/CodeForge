@@ -92,28 +92,23 @@ export default function VerificationPage() {
         </p>
       </header>
 
-      <section aria-label="Choose verification method" className="grid gap-3 sm:grid-cols-3">
-        {methods.map((method) => (
-          <button key={method.id} type="button" aria-pressed={strategy === method.id}
-            disabled={loading} onClick={() => selectMethod(method.id)}
-            className={"min-w-0 rounded-xl border p-5 text-left transition disabled:opacity-70 " +
-              (strategy === method.id
-                ? "border-[var(--cf-primary)] bg-[var(--cf-primary)]/10"
-                : "border-[var(--cf-border)] bg-[var(--cf-card)] hover:border-[var(--cf-primary)]")}>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-black tracking-widest text-[var(--cf-accent)]">STRATEGY {method.index}</span>
-              {strategy === method.id && <CheckCircle2 className="h-5 w-5 text-[var(--cf-accent)]" />}
-            </div>
-            <h2 className="mt-3 text-xl font-black text-[var(--cf-text)]">{method.name}</h2>
-            <p className="mt-2 text-sm leading-6 text-[var(--cf-text-secondary)]">{method.description}</p>
-          </button>
-        ))}
-      </section>
-
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+      <div className="cf-lab-layout">
         <section className={panel}>
-          <p className="text-xs font-black uppercase tracking-widest text-[var(--cf-accent)]">01 / Request</p>
-          <h2 className="mt-2 text-2xl font-black text-[var(--cf-text)]">Check evidence</h2>
+          <h2 className="text-xl font-semibold">Check evidence</h2>
+          <fieldset className="mt-5">
+            <legend className="mb-2 text-sm font-semibold">Evidence source</legend>
+            <div className="flex flex-wrap gap-2">
+              {methods.map(method => (
+                <button key={method.id} type="button" aria-pressed={strategy === method.id}
+                  className="cf-method" disabled={loading} onClick={() => selectMethod(method.id)}>
+                  {method.name}
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 text-sm text-[var(--cf-text-secondary)]">
+              {methods.find(method => method.id === strategy)?.description}
+            </p>
+          </fieldset>
           <form onSubmit={checkEvidence} className="mt-5 space-y-4">
             {strategy !== "manual" ? (
               <>
