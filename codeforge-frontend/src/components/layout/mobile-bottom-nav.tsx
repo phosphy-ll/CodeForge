@@ -33,7 +33,7 @@ export default function MobileBottomNav() {
 
   return (
     <>
-      <div
+      <div inert={!open} onKeyDown={event => { if (event.key === "Escape") setOpen(false); }}
         className={[
           "fixed inset-0 z-[60] bg-black/45 backdrop-blur-sm transition-all duration-300 md:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
@@ -48,7 +48,7 @@ export default function MobileBottomNav() {
 
         <div
           className={[
-            "absolute bottom-0 left-0 right-0 rounded-t-[32px] border-t border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 pb-[calc(env(safe-area-inset-bottom)+92px)] shadow-[0_-20px_80px_rgba(0,0,0,0.55)] transition-all duration-300",
+            "absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto rounded-t-[32px] border-t border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 pb-[calc(env(safe-area-inset-bottom)+92px)] shadow-[0_-20px_80px_rgba(0,0,0,0.55)] transition-all duration-300",
             open ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0",
           ].join(" ")}
         >
@@ -79,11 +79,12 @@ export default function MobileBottomNav() {
                 <Link
                   key={item.name}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={[
                     "flex items-center gap-3 rounded-2xl border px-4 py-4 transition",
                     active
-                      ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/16 text-[var(--cf-accent)] shadow-[0_0_18px_var(--cf-glow)]"
+                      ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/16 text-[var(--cf-accent)]"
                       : "border-[var(--cf-border)] bg-[var(--cf-card)] text-[var(--cf-text-secondary)]",
                   ].join(" ")}
                 >
@@ -113,10 +114,11 @@ export default function MobileBottomNav() {
               <Link
                 key={item.name}
                 href={item.href}
+                  aria-current={active ? "page" : undefined}
                 className={[
                   "flex min-h-[62px] flex-col items-center justify-center gap-1 rounded-2xl text-[10px] font-bold transition",
                   active
-                    ? "bg-[var(--cf-primary)]/16 text-[var(--cf-accent)] shadow-[0_0_18px_var(--cf-glow)]"
+                    ? "bg-[var(--cf-primary)]/16 text-[var(--cf-accent)]"
                     : "text-[var(--cf-text-muted)] active:bg-[var(--cf-card)]",
                 ].join(" ")}
               >

@@ -64,17 +64,17 @@ export default function SignupPage() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--cf-bg)] px-6 py-10">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(139,92,246,0.14),transparent_30%)]" />
 
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(139,92,246,0.10),transparent_26%)]" />
+
+
 
       <div className="relative w-full max-w-md">
-        <div className="absolute inset-0 rounded-[36px] bg-violet-500/5 blur-3xl" />
+        <div className="absolute inset-0 rounded-xl bg-violet-500/5 blur-3xl" />
 
-        <div className="relative rounded-[36px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-8 shadow-[0_20px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+        <div className="relative rounded-xl border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-8 backdrop-blur-xl">
           <div className="mb-8 flex flex-col items-center text-center">
-            <div className="relative mb-6 flex h-45 w-45 items-center justify-center rounded-[30px] border border-violet-400/20 bg-violet-500/10 shadow-[0_0_40px_rgba(139,92,246,0.14)]">
-              <div className="absolute inset-0 rounded-[30px] bg-violet-500/10 blur-2xl" />
+            <div className="relative mb-6 flex h-45 w-45 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-500/10">
+              <div className="absolute inset-0 rounded-xl bg-violet-500/10 blur-2xl" />
 
               <Image
                 src="/logo.svg"
@@ -97,13 +97,13 @@ export default function SignupPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="mb-2 block text-sm font-medium text-[var(--cf-text)]/70">
+              <label htmlFor="email" className="mb-2 block text-sm font-medium text-[var(--cf-text)]/70">
                 Email
               </label>
 
               <input
                 type="email"
-                value={email}
+                id="email" autoComplete="email" value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="you@example.com"
@@ -112,13 +112,13 @@ export default function SignupPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-[var(--cf-text)]/70">
+              <label htmlFor="username" className="mb-2 block text-sm font-medium text-[var(--cf-text)]/70">
                 Username
               </label>
 
               <input
                 type="text"
-                value={username}
+                id="username" autoComplete="username" value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
                 placeholder="Your username"
@@ -127,14 +127,14 @@ export default function SignupPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-medium text-[var(--cf-text)]/70">
+              <label htmlFor="password" className="mb-2 block text-sm font-medium text-[var(--cf-text)]/70">
                 Password
               </label>
 
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
-                  value={password}
+                  id="password" autoComplete="new-password" value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   placeholder="Create a password"
@@ -143,6 +143,7 @@ export default function SignupPage() {
 
                 <button
                   type="button"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   onClick={() => setShowPassword((prev) => !prev)}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-white/45 transition hover:text-white"
                 >
@@ -189,7 +190,7 @@ export default function SignupPage() {
             </label>
 
             {errorText ? (
-              <div className="rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+              <div role="alert" className="rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">
                 {errorText}
               </div>
             ) : null}

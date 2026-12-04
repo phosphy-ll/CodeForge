@@ -118,8 +118,8 @@ export default function AchievementsPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-[38px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7 shadow-[0_24px_90px_rgba(0,0,0,0.26)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.22),transparent_35%)]" />
+      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+
 
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div>
@@ -172,7 +172,7 @@ export default function AchievementsPage() {
         </div>
       </section>
 
-      <section className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-4">
+      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-4">
         <div className="flex flex-wrap gap-3">
           {CATEGORIES.map((item) => {
             const active = category === item;
@@ -184,7 +184,7 @@ export default function AchievementsPage() {
                 className={[
                   "rounded-2xl border px-4 py-2 text-sm font-bold transition-all duration-300",
                   active
-                    ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/14 text-[var(--cf-accent)] shadow-[0_0_24px_var(--cf-glow)]"
+                    ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/14 text-[var(--cf-accent)]"
                     : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/30 hover:text-[var(--cf-text)]",
                 ].join(" ")}
               >
@@ -227,13 +227,13 @@ function AchievementCard({
   return (
     <article
       className={[
-        "group relative overflow-hidden rounded-[34px] border p-6 shadow-[0_20px_80px_rgba(0,0,0,0.22)] transition-all duration-300",
+        "group relative overflow-hidden rounded-xl border p-6 transition-all duration-300",
         item.is_completed
           ? "border-[var(--cf-primary)]/35 bg-[linear-gradient(135deg,rgba(124,92,255,0.16),rgba(17,17,26,0.96))]"
           : "border-[var(--cf-border)] bg-[var(--cf-card)] opacity-75",
       ].join(" ")}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.16),transparent_34%)]" />
+
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
@@ -246,7 +246,7 @@ function AchievementCard({
               className={[
                 "flex h-14 w-14 items-center justify-center rounded-2xl border",
                 item.is_completed
-                  ? "border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/12 text-[var(--cf-accent)] shadow-[0_0_26px_var(--cf-glow)]"
+                  ? "border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/12 text-[var(--cf-accent)]"
                   : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-muted)]",
               ].join(" ")}
             >
@@ -322,7 +322,7 @@ function MetricCard({
   value: string;
 }) {
   return (
-    <div className="rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
       <div className="flex items-center gap-3 text-[var(--cf-accent)]">
         {icon}
         <p className="text-xs font-black uppercase tracking-[0.16em]">{label}</p>
@@ -368,7 +368,7 @@ function Badge({
 
 function EmptyState({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
       <Award className="h-7 w-7 text-[var(--cf-accent)]" />
       <h2 className="mt-4 text-2xl font-black text-[var(--cf-text)]">{title}</h2>
       <p className="mt-2 text-sm text-[var(--cf-text-secondary)]">{text}</p>

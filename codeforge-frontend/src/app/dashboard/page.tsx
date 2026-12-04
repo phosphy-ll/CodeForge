@@ -181,8 +181,8 @@ export default function DashboardPage() {
       <main className="space-y-6">
         <Header refreshing={refreshing} onRefresh={() => loadDashboard(true)} />
 
-        <section className="relative overflow-hidden rounded-[34px] border border-rose-400/20 bg-rose-500/10 p-8 shadow-[0_0_60px_rgba(244,63,94,0.10)]">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(244,63,94,0.14),transparent_34%)]" />
+        <section className="relative overflow-hidden rounded-xl border border-rose-400/20 bg-rose-500/10 p-8">
+
 
           <div className="relative">
             <AlertTriangle className="h-8 w-8 text-rose-200" />
@@ -361,9 +361,9 @@ function HeroPanel({
   const secured = state === "secured";
 
   return (
-    <section className="relative overflow-hidden rounded-[38px] border border-[var(--cf-border)] bg-[linear-gradient(135deg,rgba(17,17,26,0.98),rgba(32,22,58,0.82),rgba(8,8,13,0.98))] p-5 shadow-[0_24px_100px_rgba(0,0,0,0.30)] md:p-8">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.24),transparent_34%),radial-gradient(circle_at_bottom_left,rgba(251,191,36,0.08),transparent_28%)]" />
-      <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-emerald-300 shadow-[0_0_24px_rgba(110,231,183,0.75)]" />
+    <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[linear-gradient(135deg,rgba(17,17,26,0.98),rgba(32,22,58,0.82),rgba(8,8,13,0.98))] p-5 md:p-8">
+
+      <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-emerald-300" />
 
       <div className="relative grid gap-8 xl:grid-cols-[1.15fr_0.85fr] xl:items-center">
         <div>
@@ -403,7 +403,7 @@ function HeroPanel({
           </div>
         </div>
 
-        <div className="rounded-[32px] border border-white/10 bg-black/20 p-5 backdrop-blur-xl">
+        <div className="rounded-xl border border-white/10 bg-black/20 p-5 backdrop-blur-xl">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-accent)]">
@@ -453,8 +453,8 @@ function PressureBanner({
   onOpenToday: () => void;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-[32px] border border-amber-400/25 bg-amber-400/10 p-6 shadow-[0_0_50px_rgba(251,191,36,0.10)]">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.16),transparent_34%)]" />
+    <section className="relative overflow-hidden rounded-xl border border-amber-400/25 bg-amber-400/10 p-6">
+
 
       <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-start gap-4">
@@ -527,8 +527,8 @@ function NextExecutionCard({
   }
 
   return (
-    <section className="relative overflow-hidden rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 shadow-[0_20px_80px_rgba(0,0,0,0.22)] md:p-7">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.16),transparent_34%)]" />
+    <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
+
 
       <div className="relative">
         <div className="flex items-center gap-3">
@@ -540,7 +540,7 @@ function NextExecutionCard({
 
         {nextTask ? (
           <>
-            <div className="mt-6 rounded-[28px] border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 p-5">
+            <div className="mt-6 rounded-xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 p-5">
               <div className="flex flex-wrap gap-2">
                 {nextTask.is_required ? (
                   <BadgeSoft text="Required" tone="amber" />
@@ -626,7 +626,7 @@ function DailyStatusCard({
   estimatedMinutesLeft: number;
 }) {
   return (
-    <section className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
+    <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
       <div className="flex items-center gap-3">
         <Activity className="h-5 w-5 text-[var(--cf-accent)]" />
         <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -690,7 +690,7 @@ function GoalCard({
   }
 
   return (
-    <section className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
+    <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
       <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-text-muted)]">
         Selected goal
       </p>
@@ -753,7 +753,7 @@ function ExecutionChainCard({
   const preview = tasks.slice(0, 5);
 
   return (
-    <section className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
+    <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex items-center gap-3">
@@ -834,7 +834,7 @@ function ExecutionChainCard({
 function ProgressOrb({ progress }: { progress: number }) {
   return (
     <div
-      className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full p-[3px] shadow-[0_0_40px_rgba(124,92,255,0.22)]"
+      className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full p-[3px]"
       style={{
         background: `conic-gradient(rgb(168 85 247) ${progress}%, rgba(255,255,255,0.08) 0)`,
       }}
@@ -878,7 +878,7 @@ function StatCard({
       : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]";
 
   return (
-    <div className="group rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 shadow-[0_16px_60px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5 hover:border-[var(--cf-primary)]/30">
+    <div className="group rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 transition hover:-translate-y-0.5 hover:border-[var(--cf-primary)]/30">
       <div
         className={[
           "flex h-11 w-11 items-center justify-center rounded-2xl border transition group-hover:scale-105",
@@ -911,8 +911,8 @@ function EmptyActionCard({
   onAction: () => void;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-[34px] border border-[var(--cf-primary)]/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.14),rgba(17,17,26,0.96))] p-7 shadow-[0_20px_80px_rgba(0,0,0,0.22)]">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.20),transparent_34%)]" />
+    <section className="relative overflow-hidden rounded-xl border border-[var(--cf-primary)]/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.14),rgba(17,17,26,0.96))] p-7">
+
 
       <div className="relative">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
@@ -954,7 +954,7 @@ function EmptyInline({
   onAction: () => void;
 }) {
   return (
-    <div className="rounded-[28px] border border-dashed border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-6">
+    <div className="rounded-xl border border-dashed border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-6">
       <h3 className="text-2xl font-black text-[var(--cf-text)]">{title}</h3>
 
       <p className="mt-3 text-sm leading-7 text-[var(--cf-text-secondary)]">
@@ -1040,13 +1040,13 @@ function BadgeSoft({
 function DashboardSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="h-20 w-full animate-pulse rounded-[28px] bg-[var(--cf-card)]" />
-      <div className="h-80 animate-pulse rounded-[38px] bg-[var(--cf-card)]" />
+      <div className="h-20 w-full animate-pulse rounded-xl bg-[var(--cf-card)]" />
+      <div className="h-80 animate-pulse rounded-xl bg-[var(--cf-card)]" />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <div className="h-44 animate-pulse rounded-[30px] bg-[var(--cf-card)]" />
-        <div className="h-44 animate-pulse rounded-[30px] bg-[var(--cf-card)]" />
-        <div className="h-44 animate-pulse rounded-[30px] bg-[var(--cf-card)]" />
-        <div className="h-44 animate-pulse rounded-[30px] bg-[var(--cf-card)]" />
+        <div className="h-44 animate-pulse rounded-xl bg-[var(--cf-card)]" />
+        <div className="h-44 animate-pulse rounded-xl bg-[var(--cf-card)]" />
+        <div className="h-44 animate-pulse rounded-xl bg-[var(--cf-card)]" />
+        <div className="h-44 animate-pulse rounded-xl bg-[var(--cf-card)]" />
       </div>
     </div>
   );

@@ -158,9 +158,9 @@ export default function TasksPage() {
     return (
       <div className="space-y-6">
         <div className="h-10 w-48 animate-pulse rounded-2xl bg-white/5" />
-        <div className="h-36 animate-pulse rounded-3xl bg-white/5" />
-        <div className="h-32 animate-pulse rounded-3xl bg-white/5" />
-        <div className="h-80 animate-pulse rounded-3xl bg-white/5" />
+        <div className="h-36 animate-pulse rounded-xl bg-white/5" />
+        <div className="h-32 animate-pulse rounded-xl bg-white/5" />
+        <div className="h-80 animate-pulse rounded-xl bg-white/5" />
       </div>
     );
   }
@@ -170,16 +170,16 @@ export default function TasksPage() {
       <div className="space-y-8">
         <Header />
 
-        <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-          <h2 className="text-2xl font-semibold text-white">No goal yet</h2>
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+          <h2 className="text-2xl font-semibold text-[var(--cf-text)]">No goal yet</h2>
 
-          <p className="mt-3 text-sm leading-7 text-white/50">
+          <p className="mt-3 text-sm leading-7 text-[var(--cf-text-secondary)]">
             Create your first goal to unlock tasks, roadmap progression, and verified execution.
           </p>
 
           <button
             onClick={() => router.push("/roadmap")}
-            className="mt-6 rounded-2xl bg-violet-500/20 px-6 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/30 hover:text-white"
+            className="mt-6 rounded-2xl bg-violet-500/20 px-6 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/30 hover:text-[var(--cf-text)]"
           >
             Create goal
           </button>
@@ -192,50 +192,50 @@ export default function TasksPage() {
     <div className="space-y-8">
       <Header />
 
-      <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
         <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
           <div>
-            <p className="text-sm uppercase tracking-wide text-white/35">
+            <p className="text-sm uppercase tracking-wide text-[var(--cf-text-secondary)]">
               Current goal
             </p>
 
-            <h2 className="mt-3 text-2xl font-semibold text-white">
+            <h2 className="mt-3 text-2xl font-semibold text-[var(--cf-text)]">
               {selectedGoal.title}
             </h2>
 
-            <p className="mt-3 text-sm text-white/50">
+            <p className="mt-3 text-sm text-[var(--cf-text-secondary)]">
               {format(selectedGoal.status)} • Today tasks: {selectedGoal.today_plan_task_count}
             </p>
           </div>
 
           <button
             onClick={() => router.push("/roadmap")}
-            className="rounded-2xl border border-white/10 bg-black/20 px-5 py-3 text-sm font-semibold text-white/70 transition hover:bg-violet-500/20 hover:text-white"
+            className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-3 text-sm font-semibold text-[var(--cf-text-secondary)] transition hover:bg-violet-500/20 hover:text-[var(--cf-text)]"
           >
             Open roadmap
           </button>
         </div>
       </section>
 
-      <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
         <div className="space-y-5">
           <div>
-            <h2 className="text-xl font-semibold text-white">Milestones</h2>
+            <h2 className="text-xl font-semibold text-[var(--cf-text)]">Milestones</h2>
 
-            <p className="mt-2 text-sm text-white/50">
+            <p className="mt-2 text-sm text-[var(--cf-text-secondary)]">
               Select a milestone to focus your execution flow.
             </p>
           </div>
 
           {milestones.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
-              <p className="text-sm text-white/50">
+            <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+              <p className="text-sm text-[var(--cf-text-secondary)]">
                 No milestones found for this goal. Open roadmap to create and organize them first.
               </p>
 
               <button
                 onClick={() => router.push("/roadmap")}
-                className="mt-4 rounded-2xl bg-violet-500/20 px-5 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/30 hover:text-white"
+                className="mt-4 rounded-2xl bg-violet-500/20 px-5 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/30 hover:text-[var(--cf-text)]"
               >
                 Open roadmap
               </button>
@@ -253,18 +253,18 @@ export default function TasksPage() {
                     className={[
                       "min-w-[220px] rounded-2xl border px-4 py-4 text-left transition-all duration-200",
                       active
-                        ? "border-violet-500/30 bg-violet-500/10 text-white"
-                        : "border-white/10 bg-black/20 text-white/60 hover:bg-white/5 hover:text-white",
+                        ? "border-violet-500/30 bg-violet-500/10 text-[var(--cf-text)]"
+                        : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)] hover:bg-white/5 hover:text-[var(--cf-text)]",
                       locked ? "opacity-60" : "",
                     ].join(" ")}
                   >
-                    <p className="text-sm text-white/35">
+                    <p className="text-sm text-[var(--cf-text-secondary)]">
                       Milestone {milestone.order ?? milestone.id}
                     </p>
 
                     <p className="mt-2 font-semibold">{milestone.title}</p>
 
-                    <p className="mt-2 text-xs text-white/40">
+                    <p className="mt-2 text-xs text-[var(--cf-text-secondary)]">
                       {format(milestone.status)}
                     </p>
                   </button>
@@ -275,18 +275,18 @@ export default function TasksPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
         <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
           <div>
-            <p className="text-sm uppercase tracking-wide text-white/35">
+            <p className="text-sm uppercase tracking-wide text-[var(--cf-text-secondary)]">
               Execution context
             </p>
 
-            <h2 className="mt-3 text-2xl font-semibold text-white">
+            <h2 className="mt-3 text-2xl font-semibold text-[var(--cf-text)]">
               {selectedMilestone ? selectedMilestone.title : "Select a milestone"}
             </h2>
 
-            <p className="mt-3 text-sm leading-7 text-white/50">
+            <p className="mt-3 text-sm leading-7 text-[var(--cf-text-secondary)]">
               Focus on task execution, verified progress, and revision loops.
             </p>
           </div>
@@ -303,21 +303,21 @@ export default function TasksPage() {
       <section className="space-y-4">
         {tasksLoading ? (
           <>
-            <div className="h-40 animate-pulse rounded-3xl bg-white/5" />
-            <div className="h-40 animate-pulse rounded-3xl bg-white/5" />
-            <div className="h-40 animate-pulse rounded-3xl bg-white/5" />
+            <div className="h-40 animate-pulse rounded-xl bg-white/5" />
+            <div className="h-40 animate-pulse rounded-xl bg-white/5" />
+            <div className="h-40 animate-pulse rounded-xl bg-white/5" />
           </>
         ) : tasks.length === 0 ? (
-          <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-            <h2 className="text-2xl font-semibold text-white">No tasks yet</h2>
+          <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+            <h2 className="text-2xl font-semibold text-[var(--cf-text)]">No tasks yet</h2>
 
-            <p className="mt-3 text-sm leading-7 text-white/50">
+            <p className="mt-3 text-sm leading-7 text-[var(--cf-text-secondary)]">
               This milestone does not have execution cards yet. Generate tasks or open another milestone.
             </p>
 
             <button
               onClick={() => router.push("/roadmap")}
-              className="mt-6 rounded-2xl bg-violet-500/20 px-5 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/30 hover:text-white"
+              className="mt-6 rounded-2xl bg-violet-500/20 px-5 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/30 hover:text-[var(--cf-text)]"
             >
               Open roadmap
             </button>
@@ -339,9 +339,9 @@ export default function TasksPage() {
 function Header() {
   return (
     <header>
-      <h1 className="text-3xl font-bold text-white">Tasks</h1>
+      <h1 className="text-3xl font-bold text-[var(--cf-text)]">Tasks</h1>
 
-      <p className="mt-3 max-w-2xl text-sm leading-7 text-white/50">
+      <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--cf-text-secondary)]">
         Execute your current milestone tasks, track attempts, and push verified progress.
       </p>
     </header>
@@ -352,7 +352,7 @@ function TaskCard({ task, onOpen }: { task: Task; onOpen: () => void }) {
   const locked = task.status === "locked";
 
   return (
-    <article className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+    <article className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
       <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -368,13 +368,13 @@ function TaskCard({ task, onOpen }: { task: Task; onOpen: () => void }) {
             )}
           </div>
 
-          <h2 className="mt-4 text-2xl font-semibold text-white">
+          <h2 className="mt-4 text-2xl font-semibold text-[var(--cf-text)]">
             {task.title}
           </h2>
 
           {task.description && (
             <p
-              className="mt-3 max-w-4xl text-sm leading-7 text-white/50"
+              className="mt-3 max-w-4xl text-sm leading-7 text-[var(--cf-text-secondary)]"
               style={{ overflowWrap: "anywhere", wordBreak: "break-word" }}
             >
               {task.description}
@@ -382,7 +382,7 @@ function TaskCard({ task, onOpen }: { task: Task; onOpen: () => void }) {
           )}
 
           {locked && task.unlock_condition_text && (
-            <p className="mt-4 rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white/45">
+            <p className="mt-4 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3 text-sm text-[var(--cf-text-secondary)]">
               Locked: {task.unlock_condition_text}
             </p>
           )}
@@ -403,8 +403,8 @@ function TaskCard({ task, onOpen }: { task: Task; onOpen: () => void }) {
             className={[
               "rounded-2xl px-6 py-3 text-sm font-semibold transition-all duration-200",
               locked
-                ? "cursor-not-allowed border border-white/10 bg-black/20 text-white/25"
-                : "bg-violet-500/20 text-violet-100 hover:bg-violet-500/30 hover:text-white hover:scale-[1.02]",
+                ? "cursor-not-allowed border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)]"
+                : "bg-violet-500/20 text-violet-100 hover:bg-violet-500/30 hover:text-[var(--cf-text)] hover:scale-[1.02]",
             ].join(" ")}
           >
             {locked ? "Locked" : getTaskActionLabel(task.status)}
@@ -417,25 +417,25 @@ function TaskCard({ task, onOpen }: { task: Task; onOpen: () => void }) {
 
 function MiniStat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
-      <p className="text-xs text-white/35">{label}</p>
-      <p className="mt-1 text-lg font-semibold text-white">{value}</p>
+    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+      <p className="text-xs text-[var(--cf-text-secondary)]">{label}</p>
+      <p className="mt-1 text-lg font-semibold text-[var(--cf-text)]">{value}</p>
     </div>
   );
 }
 
 function MiniInfo({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
-      <p className="text-xs text-white/35">{label}</p>
-      <p className="mt-1 text-sm font-semibold text-white/80">{value}</p>
+    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+      <p className="text-xs text-[var(--cf-text-secondary)]">{label}</p>
+      <p className="mt-1 text-sm font-semibold text-[var(--cf-text-secondary)]">{value}</p>
     </div>
   );
 }
 
 function Badge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1 text-xs text-white/50">
+    <span className="rounded-full border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-3 py-1 text-xs text-[var(--cf-text-secondary)]">
       {children}
     </span>
   );
@@ -450,7 +450,7 @@ function StatusBadge({ status }: { status: string }) {
       : status === "failed"
       ? "border-rose-500/20 bg-rose-500/10 text-rose-200"
       : status === "locked"
-      ? "border-white/10 bg-black/20 text-white/35"
+      ? "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)]"
       : "border-violet-500/20 bg-violet-500/10 text-violet-200";
 
   return (

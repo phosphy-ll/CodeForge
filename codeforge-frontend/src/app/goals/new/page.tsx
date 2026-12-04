@@ -355,7 +355,7 @@ export default function NewGoalPage() {
           </p>
         </div>
 
-        <div className="rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-4">
+        <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-4">
           <p className="text-xs text-[var(--cf-text-muted)]">Step</p>
           <p className="mt-1 text-2xl font-black text-[var(--cf-text)]">
             {step}/{TOTAL_STEPS}
@@ -363,7 +363,7 @@ export default function NewGoalPage() {
         </div>
       </header>
 
-      <section className="rounded-[36px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-2">
+      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-2">
         <div className="h-3 overflow-hidden rounded-full bg-[var(--cf-bg-secondary)]">
           <div
             className="h-full rounded-full bg-[linear-gradient(90deg,#7C5CFF,#A78BFA,#C4B5FD)] transition-all duration-700"
@@ -374,8 +374,8 @@ export default function NewGoalPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-[36px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7 shadow-[0_24px_90px_rgba(0,0,0,0.26)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.18),transparent_35%)]" />
+      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+
 
         <div className="relative">
           {step === 1 ? (
@@ -572,7 +572,7 @@ function StepTimeline({
       />
 
       <div className="grid gap-5 xl:grid-cols-[0.9fr_1.1fr]">
-        <section className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-6">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-6">
           <p className="text-sm text-[var(--cf-text-muted)]">
             Selected duration
           </p>
@@ -602,7 +602,7 @@ function StepTimeline({
           )}
         </section>
 
-        <section className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-6">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-6">
           <Label>Preset duration</Label>
 
           <div className="mt-4 flex flex-wrap gap-3">
@@ -616,7 +616,7 @@ function StepTimeline({
                   className={[
                     "rounded-2xl border px-5 py-3 text-sm font-black transition-all duration-300",
                     active
-                      ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/16 text-[var(--cf-accent)] shadow-[0_0_28px_var(--cf-glow)]"
+                      ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/16 text-[var(--cf-accent)]"
                       : "border-[var(--cf-border)] bg-[var(--cf-card)] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/30 hover:text-[var(--cf-text)]",
                   ].join(" ")}
                 >
@@ -675,7 +675,7 @@ function StepConfirm({
       />
 
       <div className="grid gap-5 xl:grid-cols-[1.15fr_0.85fr]">
-        <section className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-6">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-6">
           <p className="text-xs font-black uppercase tracking-[0.24em] text-[var(--cf-accent)]">
             New goal
           </p>
@@ -690,7 +690,7 @@ function StepConfirm({
           </p>
         </section>
 
-        <section className="rounded-[30px] border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10 p-6 shadow-[0_0_34px_var(--cf-glow)]">
+        <section className="rounded-xl border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10 p-6">
           <Flame className="h-6 w-6 text-[var(--cf-accent)]" />
 
           <h3 className="mt-4 text-2xl font-black text-[var(--cf-text)]">
@@ -754,7 +754,7 @@ function OptionGrid<T extends string>({
               className={[
                 "group relative overflow-hidden rounded-2xl border p-3 text-left backdrop-blur-xl transition-all duration-300 md:rounded-3xl md:p-5",
                 active
-                  ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),rgba(124,92,255,0.08))] text-[var(--cf-text)] shadow-[0_0_32px_var(--cf-glow)]"
+                  ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),rgba(124,92,255,0.08))] text-[var(--cf-text)]"
                   : "border-[var(--cf-border)] bg-white/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-white/[0.045] hover:text-[var(--cf-text)]",
               ].join(" ")}
             >
@@ -820,7 +820,7 @@ function LanguageSelector({
               className={[
                 "group relative overflow-hidden rounded-2xl border p-3 text-left backdrop-blur-xl transition-all duration-300 md:rounded-3xl md:p-5",
                 active
-                  ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),rgba(124,92,255,0.08))] text-[var(--cf-text)] shadow-[0_0_32px_var(--cf-glow)]"
+                  ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),rgba(124,92,255,0.08))] text-[var(--cf-text)]"
                   : "border-[var(--cf-border)] bg-white/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-white/[0.045] hover:text-[var(--cf-text)]",
               ].join(" ")}
             >
@@ -884,7 +884,7 @@ function StepTitle({
 }) {
   return (
     <div className="flex items-start gap-4">
-      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)] shadow-[0_0_24px_var(--cf-glow)]">
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
         {icon}
       </div>
 

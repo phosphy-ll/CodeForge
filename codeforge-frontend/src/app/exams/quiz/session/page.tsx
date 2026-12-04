@@ -143,12 +143,12 @@ export default function QuizSessionPage() {
           </h1>
         </header>
 
-        <section className="relative overflow-hidden rounded-[40px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-8 shadow-[0_24px_90px_rgba(0,0,0,0.26)]">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.2),transparent_35%)]" />
+        <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+
 
           <div className="relative">
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)] shadow-[0_0_24px_var(--cf-glow)]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
 
@@ -240,7 +240,7 @@ export default function QuizSessionPage() {
           </h1>
         </div>
 
-        <div className="rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-card)] px-5 py-4">
+        <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] px-5 py-4">
           <p className="text-xs text-[var(--cf-text-muted)]">
             Question
           </p>
@@ -251,7 +251,7 @@ export default function QuizSessionPage() {
         </div>
       </header>
 
-      <section className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-2">
+      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-2">
         <div className="h-3 overflow-hidden rounded-full bg-[var(--cf-bg-secondary)]">
           <div
             className="h-full rounded-full bg-[linear-gradient(90deg,#7C5CFF,#A78BFA,#C4B5FD)] transition-all duration-500"
@@ -262,8 +262,8 @@ export default function QuizSessionPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden rounded-[40px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-8 shadow-[0_24px_90px_rgba(0,0,0,0.26)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.18),transparent_35%)]" />
+      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+
 
         <div className="relative">
           <div className="flex items-center gap-3 text-[var(--cf-accent)]">
@@ -287,9 +287,9 @@ export default function QuizSessionPage() {
                   key={option}
                   onClick={() => selectAnswer(option)}
                   className={[
-                    "group relative overflow-hidden rounded-[30px] border p-5 text-left transition-all duration-300",
+                    "group relative overflow-hidden rounded-xl border p-5 text-left transition-all duration-300",
                     selected
-                      ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/12 text-[var(--cf-text)] shadow-[0_0_30px_var(--cf-glow)]"
+                      ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/12 text-[var(--cf-text)]"
                       : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/30 hover:text-[var(--cf-text)]",
                   ].join(" ")}
                 >

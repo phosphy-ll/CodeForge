@@ -118,12 +118,12 @@ export default function BootScreen({
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-[var(--cf-bg)]">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(124,92,255,0.20),transparent_34%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(60,242,255,0.08),transparent_30%)]" />
+
+
 
       <div className="relative w-full max-w-2xl px-6">
         <div className="mb-6 flex items-center gap-4">
-          <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/30 bg-[var(--cf-card)] shadow-[0_0_34px_var(--cf-glow)]">
+          <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/30 bg-[var(--cf-card)]">
             {mode === "today-plan" ? (
               <Sparkles className="h-7 w-7 animate-pulse text-[var(--cf-accent)]" />
             ) : (
@@ -151,7 +151,7 @@ export default function BootScreen({
           </div>
         </div>
 
-        <div className="rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.38)]">
+        <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
           <div className="space-y-3 font-mono text-sm">
             {steps.map((step, index) => {
               const done = completedSteps.includes(index);
@@ -165,7 +165,7 @@ export default function BootScreen({
                     done
                       ? "border-emerald-500/20 bg-emerald-500/8 text-emerald-300"
                       : active
-                        ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/10 text-[var(--cf-text)] shadow-[0_0_24px_var(--cf-glow)]"
+                        ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/10 text-[var(--cf-text)]"
                         : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-muted)]",
                   ].join(" ")}
                 >
@@ -198,7 +198,7 @@ export default function BootScreen({
 
             <div className="h-3 overflow-hidden rounded-full border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)]">
               <div
-                className="h-full rounded-full bg-[var(--cf-primary)] shadow-[0_0_28px_var(--cf-glow)] transition-all duration-500"
+                className="h-full rounded-full bg-[var(--cf-primary)] transition-all duration-500"
                 style={{ width: `${progress}%` }}
               />
             </div>

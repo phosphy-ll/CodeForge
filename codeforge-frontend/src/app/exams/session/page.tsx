@@ -222,8 +222,8 @@ export default function ExamSessionPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-[38px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7 shadow-[0_24px_90px_rgba(0,0,0,0.26)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.18),transparent_35%)]" />
+      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+
 
         <div className="relative grid gap-7 xl:grid-cols-[0.9fr_1.1fr]">
           <aside className="space-y-5">
@@ -280,7 +280,7 @@ export default function ExamSessionPage() {
                       className={[
                         "rounded-3xl border p-5 text-left transition-all duration-300",
                         active
-                          ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/12 text-[var(--cf-text)] shadow-[0_0_30px_var(--cf-glow)]"
+                          ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/12 text-[var(--cf-text)]"
                           : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/30",
                       ].join(" ")}
                     >
@@ -309,9 +309,9 @@ export default function ExamSessionPage() {
       {exam ? (
         <section
           ref={examSectionRef}
-          className="scroll-mt-6 relative overflow-hidden rounded-[38px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7 shadow-[0_24px_90px_rgba(0,0,0,0.26)]"
+          className="scroll-mt-6 relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7"
         >
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.16),transparent_35%)]" />
+
 
           <div className="relative">
             <div className="flex flex-wrap items-start justify-between gap-5">
@@ -329,7 +329,7 @@ export default function ExamSessionPage() {
                 </p>
               </div>
 
-              <div className="rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+              <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
                 <p className="text-xs text-[var(--cf-text-muted)]">Max reward</p>
                 <p className="mt-1 text-2xl font-black text-[var(--cf-text)]">
                   {exam.max_points} pts
@@ -396,8 +396,8 @@ export default function ExamSessionPage() {
       ) : null}
 
       {result ? (
-        <section className="relative overflow-hidden rounded-[38px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7 shadow-[0_24px_90px_rgba(0,0,0,0.26)]">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.2),transparent_35%)]" />
+        <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+
 
           <div className="relative">
             <div className="flex flex-wrap items-center justify-between gap-5">
@@ -514,7 +514,7 @@ function LanguageSelector({
               className={[
                 "rounded-3xl border p-4 text-left transition-all duration-300",
                 active
-                  ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/12 text-[var(--cf-text)] shadow-[0_0_30px_var(--cf-glow)]"
+                  ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/12 text-[var(--cf-text)]"
                   : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/30",
               ].join(" ")}
             >
@@ -553,7 +553,7 @@ function InfoCard({
   text: string;
 }) {
   return (
-    <div className="rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
           {icon}

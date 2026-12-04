@@ -29,7 +29,7 @@ export default function StreakProgressBar({
         </div>
 
         {/* BAR */}
-        <div className="relative h-10 overflow-hidden rounded-full border border-white/10 bg-white/[0.03] p-[4px] shadow-[0_20px_60px_rgba(0,0,0,0.30)] backdrop-blur-xl">
+        <div className="relative h-10 overflow-hidden rounded-full border border-white/10 bg-white/[0.03] p-[4px] backdrop-blur-xl">
           {/* glass bg */}
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02)_45%,rgba(255,255,255,0.06))]" />
 

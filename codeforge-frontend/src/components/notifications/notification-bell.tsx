@@ -145,14 +145,14 @@ export default function NotificationBell() {
         <span className="relative z-10 text-lg">⚡</span>
 
         {unreadCount > 0 ? (
-          <span className="absolute -right-2 -top-2 z-20 flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--cf-primary)] px-2 text-[11px] font-black leading-none text-white shadow-[0_0_18px_var(--cf-glow)]">
+          <span className="absolute -right-2 -top-2 z-20 flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--cf-primary)] px-2 text-[11px] font-black leading-none text-white">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         ) : null}
       </button>
 
       {open ? (
-        <div className="absolute right-0 mt-3 w-[360px] overflow-hidden rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-card)] shadow-[0_24px_90px_rgba(0,0,0,0.38)] backdrop-blur-xl">
+        <div className="absolute right-0 mt-3 w-[360px] overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-[var(--cf-border)] px-5 py-4">
             <div>
               <p className="text-sm font-black text-[var(--cf-text)]">
@@ -196,7 +196,7 @@ export default function NotificationBell() {
                       "group w-full rounded-2xl border p-4 text-left transition-all duration-300",
                       item.is_read
                         ? "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] opacity-75 hover:opacity-100"
-                        : "border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10 shadow-[0_0_22px_var(--cf-glow)]",
+                        : "border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10",
                     ].join(" ")}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -210,7 +210,7 @@ export default function NotificationBell() {
                       </div>
 
                       {!item.is_read ? (
-                        <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--cf-primary)] shadow-[0_0_14px_var(--cf-glow)]" />
+                        <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--cf-primary)]" />
                       ) : null}
                     </div>
 

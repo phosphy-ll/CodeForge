@@ -182,8 +182,8 @@ export default function WeaknessMapPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-[38px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7 shadow-[0_24px_90px_rgba(0,0,0,0.26)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.18),transparent_35%)]" />
+      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+
 
         <div className="relative grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
           <div>
@@ -215,7 +215,7 @@ export default function WeaknessMapPage() {
       </section>
 
       {stats.items.length === 0 ? (
-        <section className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
           <ShieldCheck className="h-8 w-8 text-[var(--cf-accent)]" />
 
           <h2 className="mt-5 text-3xl font-black text-[var(--cf-text)]">
@@ -229,7 +229,7 @@ export default function WeaknessMapPage() {
         </section>
       ) : (
         <>
-          <section className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-5">
+          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5">
             <div className="flex flex-wrap gap-3">
               {FILTERS.map((filter) => {
                 const active = activeFilter === filter.value;
@@ -242,7 +242,7 @@ export default function WeaknessMapPage() {
                     className={[
                       "group relative overflow-hidden rounded-2xl border px-5 py-3 text-sm font-black backdrop-blur-xl transition-all duration-300",
                       active
-                        ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.20),rgba(124,92,255,0.08))] text-[var(--cf-text)] shadow-[0_0_28px_var(--cf-glow)]"
+                        ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.20),rgba(124,92,255,0.08))] text-[var(--cf-text)]"
                         : "border-[var(--cf-border)] bg-white/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-white/[0.045] hover:text-[var(--cf-text)]",
                     ].join(" ")}
                   >
@@ -276,7 +276,7 @@ export default function WeaknessMapPage() {
                   return (
                     <section
                       key={tier}
-                      className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-5"
+                      className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5"
                     >
                       <button
                         onClick={() =>
@@ -333,7 +333,7 @@ export default function WeaknessMapPage() {
                   ))}
                 </div>
               ) : (
-                <section className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+                <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
                   <h2 className="text-2xl font-black text-[var(--cf-text)]">
                     No skills in this filter.
                   </h2>
@@ -402,7 +402,7 @@ function WeaknessCard({
   return (
     <article
       className={[
-        "group relative overflow-hidden rounded-[34px] border p-6 transition-all duration-300",
+        "group relative overflow-hidden rounded-xl border p-6 transition-all duration-300",
         config.cardClass,
       ].join(" ")}
     >
@@ -471,12 +471,12 @@ function GlassCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.12),transparent_35%)]" />
+    <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+
 
       <div className="relative">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)] shadow-[0_0_24px_var(--cf-glow)]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
             {icon}
           </div>
 
@@ -529,10 +529,10 @@ function WeaknessSkeleton() {
   return (
     <div className="space-y-6">
       <div className="h-12 w-80 animate-pulse rounded-2xl bg-[var(--cf-card)]" />
-      <div className="h-72 animate-pulse rounded-[38px] bg-[var(--cf-card)]" />
+      <div className="h-72 animate-pulse rounded-xl bg-[var(--cf-card)]" />
       <div className="grid gap-5 xl:grid-cols-2">
-        <div className="h-96 animate-pulse rounded-[36px] bg-[var(--cf-card)]" />
-        <div className="h-96 animate-pulse rounded-[36px] bg-[var(--cf-card)]" />
+        <div className="h-96 animate-pulse rounded-xl bg-[var(--cf-card)]" />
+        <div className="h-96 animate-pulse rounded-xl bg-[var(--cf-card)]" />
       </div>
     </div>
   );

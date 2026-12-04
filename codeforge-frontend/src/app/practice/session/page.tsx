@@ -101,7 +101,7 @@ export default function PracticeSessionPage() {
           </p>
         </div>
 
-        <div className="rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-5">
+        <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5">
           <p className="text-xs text-[var(--cf-text-muted)]">Mode</p>
           <p className="mt-1 text-xl font-black text-[var(--cf-text)]">
             {format(actionType)}
@@ -111,8 +111,8 @@ export default function PracticeSessionPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-[38px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7 shadow-[0_24px_90px_rgba(0,0,0,0.26)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.18),transparent_35%)]" />
+      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+
 
         <div className="relative grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
           <aside className="space-y-5">
@@ -151,7 +151,7 @@ export default function PracticeSessionPage() {
                 onChange={(event) => setContentText(event.target.value)}
                 rows={8}
                 placeholder="Explain what you did, why it works, and what edge cases matter..."
-                className="mt-4 w-full resize-none rounded-[24px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-4 text-sm leading-7 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
+                className="mt-4 w-full resize-none rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-4 text-sm leading-7 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
               />
             </div>
 
@@ -168,7 +168,7 @@ export default function PracticeSessionPage() {
                 onChange={(event) => setContentCode(event.target.value)}
                 rows={10}
                 placeholder="Paste your code proof here..."
-                className="mt-4 w-full resize-none rounded-[24px] border border-[var(--cf-border)] bg-black/25 px-5 py-4 font-mono text-sm leading-7 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
+                className="mt-4 w-full resize-none rounded-xl border border-[var(--cf-border)] bg-black/25 px-5 py-4 font-mono text-sm leading-7 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
               />
             </div>
 
@@ -197,13 +197,13 @@ function ResultPanel({ result }: { result: PracticeResult }) {
   return (
     <section
       className={[
-        "relative overflow-hidden rounded-[36px] border p-7 shadow-[0_20px_70px_rgba(0,0,0,0.22)]",
+        "relative overflow-hidden rounded-xl border p-7",
         passed
           ? "border-emerald-500/25 bg-emerald-500/10"
           : "border-amber-500/25 bg-amber-500/10",
       ].join(" ")}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.10),transparent_35%)]" />
+
 
       <div className="relative grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
         <div>
@@ -265,7 +265,7 @@ function InfoCard({
   text: string;
 }) {
   return (
-    <div className="rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
           {icon}

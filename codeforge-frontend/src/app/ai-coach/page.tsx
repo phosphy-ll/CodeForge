@@ -136,7 +136,7 @@ export default function AICoachPage() {
       return {
         label: "High execution risk",
         color:
-          "border-rose-500/25 bg-rose-500/10 text-rose-300 shadow-[0_0_40px_rgba(244,63,94,0.18)]",
+          "border-rose-500/25 bg-rose-500/10 text-rose-300",
         icon: <TriangleAlert className="h-5 w-5" />,
       };
     }
@@ -145,7 +145,7 @@ export default function AICoachPage() {
       return {
         label: "Moderate execution risk",
         color:
-          "border-amber-500/25 bg-amber-500/10 text-amber-300 shadow-[0_0_40px_rgba(251,191,36,0.12)]",
+          "border-amber-500/25 bg-amber-500/10 text-amber-300",
         icon: <AlertTriangle className="h-5 w-5" />,
       };
     }
@@ -153,7 +153,7 @@ export default function AICoachPage() {
     return {
       label: "Stable execution state",
       color:
-        "border-emerald-500/20 bg-emerald-500/10 text-emerald-300 shadow-[0_0_40px_rgba(16,185,129,0.12)]",
+        "border-emerald-500/20 bg-emerald-500/10 text-emerald-300",
       icon: <ShieldAlert className="h-5 w-5" />,
     };
   }, [coach]);
@@ -195,11 +195,11 @@ export default function AICoachPage() {
         <>
           <section
             className={[
-              "relative overflow-hidden rounded-[38px] border p-7",
+              "relative overflow-hidden rounded-xl border p-7",
               severityConfig.color,
             ].join(" ")}
           >
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.12),transparent_35%)]" />
+
 
             <div className="relative grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
               <div>
@@ -217,7 +217,7 @@ export default function AICoachPage() {
                 </p>
               </div>
 
-              <div className="self-start rounded-[26px] border border-white/10 bg-black/15 p-5 backdrop-blur-xl xl:max-w-[460px]">
+              <div className="self-start rounded-xl border border-white/10 bg-black/15 p-5 backdrop-blur-xl xl:max-w-[460px]">
                 <div className="flex items-center gap-3">
                   <Gauge className="h-5 w-5 text-[var(--cf-accent)]" />
 
@@ -239,12 +239,12 @@ export default function AICoachPage() {
             </div>
           </section>
 
-          <section className="relative overflow-hidden rounded-[36px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.14),transparent_35%)]" />
+          <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+
 
             <div className="relative">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)] shadow-[0_0_24px_var(--cf-glow)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
                   <Brain className="h-5 w-5" />
                 </div>
 
@@ -265,7 +265,7 @@ export default function AICoachPage() {
                   <div
                     key={`${message.role}-${index}`}
                     className={[
-                      "rounded-[26px] border p-5",
+                      "rounded-xl border p-5",
                       message.role === "user"
                         ? "ml-auto max-w-[760px] border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10"
                         : "mr-auto max-w-[860px] border-[var(--cf-border)] bg-[var(--cf-bg-secondary)]",
@@ -297,7 +297,7 @@ export default function AICoachPage() {
                 ))}
 
                 {chatLoading ? (
-                  <div className="mr-auto max-w-[520px] rounded-[26px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 text-sm text-[var(--cf-text-secondary)]">
+                  <div className="mr-auto max-w-[520px] rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 text-sm text-[var(--cf-text-secondary)]">
                     Coach is analyzing...
                   </div>
                 ) : null}
@@ -386,7 +386,7 @@ export default function AICoachPage() {
                   coach.next_actions.map((action, index) => (
                     <div
                       key={`${action.title}-${index}`}
-                      className="group relative overflow-hidden rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 transition-all duration-300 hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/8"
+                      className="group relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 transition-all duration-300 hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/8"
                     >
                       <div className="pointer-events-none absolute inset-0 overflow-hidden">
                         <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
@@ -414,8 +414,8 @@ export default function AICoachPage() {
             </GlassCard>
           </section>
 
-          <section className="relative overflow-hidden rounded-[36px] border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 p-7 shadow-[0_0_40px_var(--cf-glow)]">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.10),transparent_35%)]" />
+          <section className="relative overflow-hidden rounded-xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 p-7">
+
 
             <div className="relative flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
               <div>
@@ -488,12 +488,12 @@ function GlassCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.12),transparent_35%)]" />
+    <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+
 
       <div className="relative">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)] shadow-[0_0_24px_var(--cf-glow)]">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
             {icon}
           </div>
 
@@ -562,10 +562,10 @@ function CoachSkeleton() {
   return (
     <div className="space-y-6">
       <div className="h-12 w-72 animate-pulse rounded-2xl bg-[var(--cf-card)]" />
-      <div className="h-72 animate-pulse rounded-[36px] bg-[var(--cf-card)]" />
+      <div className="h-72 animate-pulse rounded-xl bg-[var(--cf-card)]" />
       <div className="grid gap-5 xl:grid-cols-2">
-        <div className="h-96 animate-pulse rounded-[36px] bg-[var(--cf-card)]" />
-        <div className="h-96 animate-pulse rounded-[36px] bg-[var(--cf-card)]" />
+        <div className="h-96 animate-pulse rounded-xl bg-[var(--cf-card)]" />
+        <div className="h-96 animate-pulse rounded-xl bg-[var(--cf-card)]" />
       </div>
     </div>
   );

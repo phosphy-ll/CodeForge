@@ -55,15 +55,15 @@ export default function LoginPage() {
       ) : null}
 
       <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--cf-bg)] px-6 py-10">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(124,92,255,0.14),transparent_30%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_bottom_right,rgba(124,92,255,0.10),transparent_26%)]" />
+
+
 
         <div className="relative w-full max-w-md">
-          <div className="absolute inset-0 rounded-[36px] bg-[var(--cf-primary)]/5 blur-3xl" />
+          <div className="absolute inset-0 rounded-xl bg-[var(--cf-primary)]/5 blur-3xl" />
 
-          <div className="relative rounded-[36px] border border-[var(--cf-border)] bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-8 shadow-[0_20px_80px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+          <div className="relative rounded-xl border border-[var(--cf-border)] bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-8 backdrop-blur-xl">
             <div className="mb-8 flex flex-col items-center text-center">
-              <div className="relative mb-6 flex h-40 w-40 items-center justify-center rounded-[30px] border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 shadow-[0_0_40px_var(--cf-glow)]">
+              <div className="relative mb-6 flex h-40 w-40 items-center justify-center rounded-xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10">
                 <Image
                   src="/logo.svg"
                   alt="CodeForge"
@@ -85,13 +85,13 @@ export default function LoginPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[var(--cf-text-secondary)]">
+                <label htmlFor="email" className="mb-2 block text-sm font-semibold text-[var(--cf-text-secondary)]">
                   Email
                 </label>
 
                 <input
                   type="email"
-                  value={email}
+                  id="email" autoComplete="email" value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="you@example.com"
@@ -100,14 +100,14 @@ export default function LoginPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-[var(--cf-text-secondary)]">
+                <label htmlFor="password" className="mb-2 block text-sm font-semibold text-[var(--cf-text-secondary)]">
                   Password
                 </label>
 
                 <div className="relative">
                   <input
                     type={showPassword ? "text" : "password"}
-                    value={password}
+                    id="password" autoComplete="current-password" value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
                     placeholder="Your password"
@@ -126,7 +126,7 @@ export default function LoginPage() {
               </div>
 
               {errorText ? (
-                <div className="rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                <div role="alert" className="rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">
                   {errorText}
                 </div>
               ) : null}

@@ -157,7 +157,7 @@ export default function TodayPage() {
     return (
       <main className="space-y-6">
         <Header />
-        <section className="rounded-[32px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
           <h2 className="text-2xl font-black text-[var(--cf-text)]">
             No execution plan.
           </h2>
@@ -179,71 +179,8 @@ export default function TodayPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7 shadow-[0_24px_90px_rgba(0,0,0,0.26)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.16),transparent_35%)]" />
-
-        <div className="relative flex flex-col gap-7 xl:flex-row xl:items-end xl:justify-between">
-          <div>
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-[var(--cf-accent)]">
-              Today’s learning plan
-            </p>
-
-            <h1 className="mt-3 max-w-3xl text-4xl font-black tracking-tight text-[var(--cf-text)]">
-              Start with today’s focused tasks.
-            </h1>
-
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--cf-text-secondary)]">
-              CodeForge prepared a focused plan for today. Start with one task,
-              build momentum, and submit your work when ready.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <Metric label="Verified" value={`${stats.verifiedPoints}`} />
-            <Metric label="Required" value={`${stats.requiredPoints}`} />
-            <Metric label="Missing" value={`${stats.missingPoints}`} />
-          </div>
-        </div>
-
-        <div className="relative mt-7">
-          <StreakProgressBar current={stats.verifiedPoints} />
-        </div>
-      </section>
-
-      <section
-        className={[
-          "rounded-[32px] border p-6",
-          stats.missingPoints > 0
-            ? "border-amber-500/20 bg-amber-500/8"
-            : "border-emerald-500/20 bg-emerald-500/8",
-        ].join(" ")}
-      >
-        <div className="flex items-start gap-4">
-          <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-3">
-            {stats.missingPoints > 0 ? (
-              <ShieldAlert className="h-6 w-6 text-amber-300" />
-            ) : (
-              <CheckCircle2 className="h-6 w-6 text-emerald-300" />
-            )}
-          </div>
-
-          <div>
-            <h2 className="text-xl font-black text-[var(--cf-text)]">
-              {stats.missingPoints > 0
-                ? "Progress in motion"
-                : "Daily progress secured"}
-            </h2>
-            <p className="mt-2 max-w-3xl text-sm leading-7 text-[var(--cf-text-secondary)]">
-              {stats.missingPoints > 0
-                ? `You still need ${stats.missingPoints} points to secure today’s progress. Open the next task and keep moving.`
-                : "You secured today’s required points. Extra work still adds momentum."}
-            </p>
-          </div>
-        </div>
-      </section>
-
       {stats.topTask ? (
-        <section className="relative overflow-hidden rounded-[34px] border border-[var(--cf-primary)]/35 bg-[var(--cf-primary)]/10 p-7 shadow-[0_0_44px_var(--cf-glow)]">
+        <section className="relative overflow-hidden rounded-xl border border-[var(--cf-primary)]/35 bg-[var(--cf-primary)]/10 p-7">
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_40%)]" />
 
           <div className="relative">
@@ -301,7 +238,7 @@ export default function TodayPage() {
           </div>
         </section>
       ) : (
-        <section className="rounded-[32px] border border-emerald-500/20 bg-emerald-500/10 p-7">
+        <section className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-7">
           <h2 className="text-2xl font-black text-emerald-300">
             No executable tasks left.
           </h2>
@@ -310,6 +247,58 @@ export default function TodayPage() {
           </p>
         </section>
       )}
+
+      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+
+
+        <div className="relative flex flex-col gap-7 xl:flex-row xl:items-end xl:justify-between">
+          <div>
+            <h2 className="text-xl font-bold">Daily points</h2>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <Metric label="Verified" value={`${stats.verifiedPoints}`} />
+            <Metric label="Required" value={`${stats.requiredPoints}`} />
+            <Metric label="Missing" value={`${stats.missingPoints}`} />
+          </div>
+        </div>
+
+        <div className="relative mt-7">
+          <StreakProgressBar current={stats.verifiedPoints} />
+        </div>
+      </section>
+
+      <section
+        className={[
+          "rounded-xl border p-6",
+          stats.missingPoints > 0
+            ? "border-amber-500/20 bg-amber-500/8"
+            : "border-emerald-500/20 bg-emerald-500/8",
+        ].join(" ")}
+      >
+        <div className="flex items-start gap-4">
+          <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-3">
+            {stats.missingPoints > 0 ? (
+              <ShieldAlert className="h-6 w-6 text-amber-300" />
+            ) : (
+              <CheckCircle2 className="h-6 w-6 text-emerald-300" />
+            )}
+          </div>
+
+          <div>
+            <h2 className="text-xl font-black text-[var(--cf-text)]">
+              {stats.missingPoints > 0
+                ? "Progress in motion"
+                : "Daily progress secured"}
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm leading-7 text-[var(--cf-text-secondary)]">
+              {stats.missingPoints > 0
+                ? `You still need ${stats.missingPoints} points to secure today’s progress. Open the next task and keep moving.`
+                : "You secured today’s required points. Extra work still adds momentum."}
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="grid gap-5 xl:grid-cols-[1.4fr_0.8fr]">
         <div className="space-y-4">
@@ -344,7 +333,7 @@ export default function TodayPage() {
         </div>
 
         <aside className="space-y-5">
-          <section className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
             <div className="flex items-center gap-3">
               <Brain className="h-5 w-5 text-[var(--cf-accent)]" />
               <h3 className="text-xl font-black text-[var(--cf-text)]">
@@ -365,7 +354,7 @@ export default function TodayPage() {
             </button>
           </section>
 
-          <section className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
             <div className="flex items-center gap-3">
               <RefreshCw className="h-5 w-5 text-[var(--cf-accent)]" />
               <h3 className="text-xl font-black text-[var(--cf-text)]">
@@ -393,7 +382,7 @@ export default function TodayPage() {
             </p>
           </section>
 
-          <section className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
             <div className="flex items-center gap-3">
               <Flame className="h-5 w-5 text-[var(--cf-accent)]" />
               <h3 className="text-xl font-black text-[var(--cf-text)]">
@@ -440,7 +429,7 @@ function DailyTaskCard({
   return (
     <article
       className={[
-        "group rounded-[30px] border bg-[var(--cf-card)] p-5 transition-all duration-300",
+        "group rounded-xl border bg-[var(--cf-card)] p-5 transition-all duration-300",
         verified
           ? "border-emerald-500/20 bg-emerald-500/8"
           : needsRevision
@@ -551,7 +540,7 @@ function SmallBadge({ children }: { children: React.ReactNode }) {
 
 function EmptyCard({ text }: { text: string }) {
   return (
-    <div className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 text-sm text-[var(--cf-text-secondary)]">
+    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 text-sm text-[var(--cf-text-secondary)]">
       {text}
     </div>
   );
@@ -569,9 +558,9 @@ function TodaySkeleton() {
   return (
     <div className="space-y-6">
       <div className="h-12 w-56 animate-pulse rounded-2xl bg-[var(--cf-card)]" />
-      <div className="h-56 animate-pulse rounded-[34px] bg-[var(--cf-card)]" />
-      <div className="h-40 animate-pulse rounded-[34px] bg-[var(--cf-card)]" />
-      <div className="h-72 animate-pulse rounded-[34px] bg-[var(--cf-card)]" />
+      <div className="h-56 animate-pulse rounded-xl bg-[var(--cf-card)]" />
+      <div className="h-40 animate-pulse rounded-xl bg-[var(--cf-card)]" />
+      <div className="h-72 animate-pulse rounded-xl bg-[var(--cf-card)]" />
     </div>
   );
 }

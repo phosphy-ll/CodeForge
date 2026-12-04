@@ -101,9 +101,10 @@ export default function AppShell({ children }: AppShellProps) {
         <Sidebar />
         <NotificationBell />
 
-        <main className="pb-24 transition-all duration-300 md:pl-20 md:pb-0">
-          <div className="px-4 py-5 sm:px-5 md:p-8">{children}</div>
-        </main>
+        <a className="cf-skip" href="#workspace">Skip to workspace</a>
+        <div id="workspace" tabIndex={-1} className="pb-24 md:pl-52 md:pb-0">
+          <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-16 sm:px-6 lg:px-10">{children}</div>
+        </div>
 
         {hasActiveGoal !== null ? (
           <GuidedTour hasActiveGoal={hasActiveGoal} />

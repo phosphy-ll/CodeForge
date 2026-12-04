@@ -187,7 +187,7 @@ export default function SettingsPage() {
         >
           <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10 text-lg font-black text-[var(--cf-accent)] shadow-[0_0_22px_var(--cf-glow)]">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10 text-lg font-black text-[var(--cf-accent)]">
                 {user?.username?.slice(0, 2).toUpperCase() || "CF"}
               </div>
 
@@ -525,7 +525,7 @@ export default function SettingsPage() {
           </div>
         </Card>
 
-        <section className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
           <h2 className="text-2xl font-black text-[var(--cf-text)]">
             Tutorial
           </h2>
@@ -603,9 +603,9 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-5 shadow-[0_18px_60px_rgba(0,0,0,0.14)] md:p-6">
+    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5 md:p-6">
       <div className="mb-5 flex items-start gap-4">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)] shadow-[0_0_20px_var(--cf-glow)]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
           {icon}
         </div>
 
@@ -645,7 +645,7 @@ function ChoiceButton({
         "after:absolute after:-left-1/3 after:top-0 after:h-full after:w-1/2 after:rotate-12 after:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] after:opacity-0 after:transition-all after:duration-500",
         "hover:after:left-[120%] hover:after:opacity-100 hover:before:opacity-100",
         active
-          ? "border-[var(--cf-primary)] bg-[var(--cf-primary)]/15 shadow-[0_0_24px_var(--cf-glow)]"
+          ? "border-[var(--cf-primary)] bg-[var(--cf-primary)]/15"
           : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] hover:border-[var(--cf-primary)]/45 hover:bg-[var(--cf-primary)]/10 hover:shadow-[0_12px_32px_var(--cf-glow)]",
       ].join(" ")}
     >
@@ -847,7 +847,7 @@ function EditProfileModal({
         aria-label="Close edit profile"
       />
 
-      <div className="relative w-full max-w-lg rounded-[32px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 shadow-[0_0_70px_rgba(0,0,0,0.55)]">
+      <div className="relative w-full max-w-lg rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
         <div className="mb-6">
           <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-accent)]">
             Profile

@@ -102,9 +102,9 @@ export default function VerifyEmailPage() {
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--cf-bg)] px-6 py-10 text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(139,92,246,0.16),transparent_30%)]" />
 
-      <div className="relative w-full max-w-md overflow-hidden rounded-[36px] border border-white/10 bg-white/[0.04] p-8 shadow-[0_20px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+
+      <div className="relative w-full max-w-md overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-xl">
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.015))]" />
 
         <div className="relative z-10">

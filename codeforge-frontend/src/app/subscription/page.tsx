@@ -273,8 +273,8 @@ export default function SubscriptionPage() {
         onCheckout={() => openCheckout("beta")}
       />
 
-      <section className="relative overflow-hidden rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-5 shadow-[0_20px_70px_rgba(0,0,0,0.24)] md:rounded-[38px] md:p-7">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.22),transparent_35%)]" />
+      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5 md:rounded-xl md:p-7">
+
 
         <div className="relative flex flex-wrap items-start justify-between gap-5">
           <div>
@@ -326,13 +326,13 @@ function BetaCard({
   onCheckout: () => void;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-[32px] border border-amber-300/35 bg-[linear-gradient(135deg,rgba(251,191,36,0.14),rgba(124,92,255,0.22),rgba(17,17,26,0.98))] p-5 shadow-[0_0_60px_rgba(251,191,36,0.12)] md:p-7">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.20),transparent_35%)]" />
+    <section className="relative overflow-hidden rounded-xl border border-amber-300/35 bg-[linear-gradient(135deg,rgba(251,191,36,0.14),rgba(124,92,255,0.22),rgba(17,17,26,0.98))] p-5 md:p-7">
+
 
       <div className="relative grid gap-5 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-300/40 bg-amber-300/10 text-amber-200 shadow-[0_0_28px_rgba(251,191,36,0.26)]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-300/40 bg-amber-300/10 text-amber-200">
               <Trophy className="h-6 w-6" />
             </div>
 
@@ -360,7 +360,7 @@ function BetaCard({
           </div>
         </div>
 
-        <div className="rounded-[26px] border border-white/10 bg-black/20 p-5 backdrop-blur-xl">
+        <div className="rounded-xl border border-white/10 bg-black/20 p-5 backdrop-blur-xl">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-200">
             Beta deal
           </p>
@@ -378,7 +378,7 @@ function BetaCard({
           </div>
 
           <LiquidGlassButton
-            className="mt-5 w-full justify-center shadow-[0_0_34px_rgba(251,191,36,0.20)]"
+            className="mt-5 w-full justify-center"
             onClick={onCheckout}
             disabled={loading}
           >
@@ -422,7 +422,7 @@ function PlanCard({
   return (
     <article
       className={[
-        "group relative min-h-[360px] overflow-hidden rounded-[26px] border p-4 shadow-[0_16px_55px_rgba(0,0,0,0.22)] transition-all duration-300 md:rounded-[32px] md:p-5",
+        "group relative min-h-[360px] overflow-hidden rounded-xl border p-4 transition-all duration-300 md:rounded-xl md:p-5",
         isUltra
           ? "border-amber-300/35 bg-[linear-gradient(135deg,rgba(251,191,36,0.12),rgba(124,92,255,0.18),rgba(17,17,26,0.98))]"
           : isPopular || isCurrent
@@ -430,7 +430,7 @@ function PlanCard({
           : "border-[var(--cf-border)] bg-[var(--cf-card)]",
       ].join(" ")}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.18),transparent_34%)]" />
+
 
       <div className="relative">
         <div className="flex items-start justify-between gap-2">
@@ -698,8 +698,8 @@ function SubscriptionStatus({
   }
 
   return (
-    <section className="relative overflow-hidden rounded-[28px] border border-emerald-400/20 bg-emerald-400/10 p-4 shadow-[0_0_42px_rgba(16,185,129,0.12)] md:p-5">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.18),transparent_34%)]" />
+    <section className="relative overflow-hidden rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-4 md:p-5">
+
 
       <div className="relative flex flex-wrap items-center justify-between gap-4">
         <div>

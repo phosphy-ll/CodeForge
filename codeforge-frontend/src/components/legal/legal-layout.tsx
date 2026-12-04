@@ -78,7 +78,7 @@ export function LegalLayout({
 
           {/* desktop nav */}
           <aside className="hidden lg:sticky lg:top-8 lg:block">
-            <div className="w-[240px] rounded-[30px] border border-white/10 bg-[rgba(18,18,28,0.72)] p-4 shadow-[0_0_60px_rgba(124,92,255,0.10)] backdrop-blur-2xl">
+            <div className="w-[240px] rounded-xl border border-white/10 bg-[rgba(18,18,28,0.72)] p-4 backdrop-blur-2xl">
               <p className="px-3 pb-3 text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-text-muted)]">
                 Documents
               </p>
@@ -121,7 +121,7 @@ export function LegalLayout({
 
         {/* content */}
         <div className="mt-8 lg:pr-[280px]">
-          <div className="relative overflow-hidden rounded-[36px] border border-white/10 bg-[rgba(18,18,28,0.72)] shadow-[0_0_100px_rgba(124,92,255,0.12)] backdrop-blur-2xl">
+          <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[rgba(18,18,28,0.72)] backdrop-blur-2xl">
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.01))]" />
 
             <div className="relative z-10 p-5 sm:p-7 md:p-10 lg:p-14">

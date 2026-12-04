@@ -40,9 +40,9 @@ export default function ExamsPage() {
         </p>
       </header>
 
-      <section className="relative overflow-hidden rounded-[38px] border border-[var(--cf-border)] bg-[linear-gradient(135deg,rgba(17,17,26,0.98),rgba(32,22,58,0.82),rgba(8,8,13,0.98))] p-5 shadow-[0_24px_100px_rgba(0,0,0,0.30)] md:p-8">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.24),transparent_34%),radial-gradient(circle_at_bottom_left,rgba(251,191,36,0.08),transparent_28%)]" />
-        <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-emerald-300 shadow-[0_0_24px_rgba(110,231,183,0.75)]" />
+      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[linear-gradient(135deg,rgba(17,17,26,0.98),rgba(32,22,58,0.82),rgba(8,8,13,0.98))] p-5 md:p-8">
+
+        <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-emerald-300" />
 
         <div className="relative grid gap-8 xl:grid-cols-[1.15fr_0.85fr] xl:items-center">
           <div>
@@ -77,7 +77,7 @@ export default function ExamsPage() {
             </div>
           </div>
 
-          <div className="rounded-[32px] border border-white/10 bg-black/20 p-5 backdrop-blur-xl">
+          <div className="rounded-xl border border-white/10 bg-black/20 p-5 backdrop-blur-xl">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-accent)]">
@@ -93,7 +93,7 @@ export default function ExamsPage() {
                 </p>
               </div>
 
-              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10 shadow-[0_0_40px_rgba(124,92,255,0.22)]">
+              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10">
                 <Trophy className="h-10 w-10 text-[var(--cf-accent)]" />
               </div>
             </div>
@@ -144,7 +144,7 @@ export default function ExamsPage() {
       </section>
 
       <section className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
-        <section className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 shadow-[0_16px_60px_rgba(0,0,0,0.16)] md:p-7">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
           <div className="flex items-center gap-3">
             <ShieldAlert className="h-5 w-5 text-[var(--cf-accent)]" />
             <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -179,8 +179,8 @@ export default function ExamsPage() {
           </div>
         </section>
 
-        <section className="relative overflow-hidden rounded-[34px] border border-[var(--cf-primary)]/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.16),rgba(17,17,26,0.96))] p-6 shadow-[0_0_32px_var(--cf-glow)] md:p-7">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.24),transparent_36%)]" />
+        <section className="relative overflow-hidden rounded-xl border border-[var(--cf-primary)]/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.16),rgba(17,17,26,0.96))] p-6 md:p-7">
+
 
           <div className="relative">
             <Sparkles className="h-7 w-7 text-[var(--cf-accent)]" />
@@ -232,13 +232,13 @@ function ExamModeCard({
   return (
     <article
       className={[
-        "group relative overflow-hidden rounded-[38px] border p-6 shadow-[0_24px_90px_rgba(0,0,0,0.22)] transition hover:-translate-y-0.5 md:p-7",
+        "group relative overflow-hidden rounded-xl border p-6 transition hover:-translate-y-0.5 md:p-7",
         strong
           ? "border-[var(--cf-primary)]/35 bg-[linear-gradient(135deg,rgba(124,92,255,0.16),rgba(17,17,26,0.96))]"
           : "border-[var(--cf-border)] bg-[var(--cf-card)] hover:border-[var(--cf-primary)]/35",
       ].join(" ")}
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.16),transparent_35%)]" />
+
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.16),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
@@ -249,7 +249,7 @@ function ExamModeCard({
           className={[
             "flex h-14 w-14 items-center justify-center rounded-2xl border text-[var(--cf-accent)]",
             strong
-              ? "border-[var(--cf-primary)]/35 bg-[var(--cf-primary)]/14 shadow-[0_0_28px_var(--cf-glow)]"
+              ? "border-[var(--cf-primary)]/35 bg-[var(--cf-primary)]/14"
               : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10",
           ].join(" ")}
         >

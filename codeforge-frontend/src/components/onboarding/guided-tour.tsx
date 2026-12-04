@@ -404,7 +404,7 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
   if (preparingToday) {
     return (
       <div className="fixed inset-0 z-[160] flex items-center justify-center bg-[#050509]/92 px-4 backdrop-blur-2xl">
-        <div className="w-full max-w-md rounded-[32px] border border-[var(--cf-primary)]/25 bg-[var(--cf-card)] p-7 text-center shadow-[0_0_80px_var(--cf-glow)]">
+        <div className="w-full max-w-md rounded-xl border border-[var(--cf-primary)]/25 bg-[var(--cf-card)] p-7 text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/12">
             <Sparkles className="h-7 w-7 animate-pulse text-[var(--cf-accent)]" />
           </div>
@@ -418,7 +418,7 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
           </p>
 
           <div className="mt-6 h-2 overflow-hidden rounded-full bg-black/30">
-            <div className="h-full w-2/3 animate-pulse rounded-full bg-[var(--cf-primary)] shadow-[0_0_24px_var(--cf-glow)]" />
+            <div className="h-full w-2/3 animate-pulse rounded-full bg-[var(--cf-primary)]" />
           </div>
         </div>
       </div>
@@ -440,10 +440,10 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
       {hasSpotlight && targetRect ? (
         <div
           className={[
-            "pointer-events-none absolute rounded-[24px] border transition-all duration-300 md:rounded-[28px]",
+            "pointer-events-none absolute rounded-xl border transition-all duration-300 md:rounded-xl",
             isGoalPage
-              ? "border-[var(--cf-primary)]/95 shadow-[0_0_0_9999px_rgba(0,0,0,0.02),0_0_0_1px_rgba(139,92,246,0.75),0_0_34px_rgba(139,92,246,0.42),0_0_80px_rgba(139,92,246,0.28)]"
-              : "border-[var(--cf-primary)]/90 shadow-[0_0_0_9999px_rgba(0,0,0,0.16),0_0_0_1px_rgba(139,92,246,0.70),0_0_34px_rgba(139,92,246,0.38),0_0_80px_rgba(139,92,246,0.28)]",
+              ? "border-[var(--cf-primary)]/95"
+              : "border-[var(--cf-primary)]/90",
           ].join(" ")}
           style={{
             top: Math.max(targetRect.top - 8, 10),
@@ -457,16 +457,16 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
       <div className="fixed transition-all duration-300" style={cardStyle}>
         <div
           className="
-            pointer-events-auto relative max-h-[36vh] overflow-y-auto rounded-[24px]
+            pointer-events-auto relative max-h-[36vh] overflow-y-auto rounded-xl
             border border-white/12
             bg-[rgba(18,18,28,0.68)]
             p-4 text-[var(--cf-text)]
-            shadow-[0_18px_70px_rgba(0,0,0,0.55),0_0_42px_rgba(139,92,246,0.22)]
+
             backdrop-blur-2xl
             before:pointer-events-none before:absolute before:inset-0
             before:bg-[linear-gradient(135deg,rgba(255,255,255,0.16),rgba(255,255,255,0.035))]
             before:opacity-70
-            md:max-h-none md:rounded-[26px]
+            md:max-h-none md:rounded-xl
           "
         >
           <div className="relative z-10">
@@ -508,7 +508,7 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
                   className={[
                     "h-2 flex-1 rounded-full transition",
                     index <= stepIndex
-                      ? "bg-[var(--cf-primary)] shadow-[0_0_14px_rgba(139,92,246,0.45)]"
+                      ? "bg-[var(--cf-primary)]"
                       : "bg-black/35",
                   ].join(" ")}
                 />
@@ -532,7 +532,7 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
                   border border-[var(--cf-primary)]/35
                   bg-[var(--cf-primary)]/16
                   px-4 py-3 text-sm font-black text-[var(--cf-accent)]
-                  shadow-[0_12px_36px_rgba(139,92,246,0.20)]
+
                   backdrop-blur-xl transition-all duration-300
                   hover:border-[var(--cf-primary)]/55
                   hover:bg-[var(--cf-primary)]/22

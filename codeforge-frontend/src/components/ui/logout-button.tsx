@@ -43,7 +43,7 @@ export default function LogoutButton({
       >
         <div
           className={[
-            "w-full max-w-sm rounded-[32px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 shadow-[0_0_60px_rgba(0,0,0,0.45)] transition-all duration-300",
+            "w-full max-w-sm rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 transition-all duration-300",
             confirmOpen
               ? "translate-y-0 scale-100 opacity-100"
               : "translate-y-4 scale-[0.96] opacity-0",

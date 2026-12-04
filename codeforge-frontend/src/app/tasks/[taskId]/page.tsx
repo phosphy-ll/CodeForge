@@ -249,7 +249,7 @@ export default function TaskDetailPage() {
 
   if (!task) {
     return (
-      <main className="rounded-[32px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+      <main className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
         <h1 className="text-2xl font-black text-[var(--cf-text)]">Task not found</h1>
         <div className="mt-6">
           <LiquidGlassButton onClick={() => router.push("/today")}>
@@ -272,8 +272,8 @@ export default function TaskDetailPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7 shadow-[0_24px_90px_rgba(0,0,0,0.26)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.16),transparent_35%)]" />
+      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+
 
         <div className="relative flex flex-col gap-7 xl:flex-row xl:items-start xl:justify-between">
           <div className="min-w-0 flex-1">
@@ -307,7 +307,7 @@ export default function TaskDetailPage() {
             </div>
           </div>
 
-          <div className="w-full rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 xl:w-[320px]">
+          <div className="w-full rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 xl:w-[320px]">
             <div className="flex items-center gap-3">
               <ShieldCheck className="h-5 w-5 text-[var(--cf-accent)]" />
               <h2 className="text-lg font-black text-[var(--cf-text)]">
@@ -335,7 +335,7 @@ export default function TaskDetailPage() {
       </section>
 
       <section className="grid gap-5 xl:grid-cols-[0.9fr_1.1fr]">
-        <section className="rounded-[32px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
           <div className="flex items-center gap-3">
             <Brain className="h-5 w-5 text-[var(--cf-accent)]" />
             <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -358,7 +358,7 @@ export default function TaskDetailPage() {
           {learn ? <LearnCard learn={learn} /> : null}
         </section>
 
-        <section className="rounded-[32px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
           <div className="flex items-center gap-3">
             <Target className="h-5 w-5 text-[var(--cf-accent)]" />
             <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -375,7 +375,7 @@ export default function TaskDetailPage() {
       </section>
 
       {canSubmit ? (
-        <section className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
           <div className="flex items-center gap-3">
             <Zap className="h-5 w-5 text-[var(--cf-accent)]" />
             <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -449,7 +449,7 @@ export default function TaskDetailPage() {
           </div>
         </section>
       ) : (
-        <section className="rounded-[32px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
           <h2 className="text-xl font-black text-[var(--cf-text)]">
             Submission closed
           </h2>
@@ -459,7 +459,7 @@ export default function TaskDetailPage() {
         </section>
       )}
 
-      <section className="rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
         <div className="flex items-center gap-3">
           <MessageSquare className="h-5 w-5 text-[var(--cf-accent)]" />
           <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -497,7 +497,7 @@ export default function TaskDetailPage() {
 
 function LearnCard({ learn }: { learn: LearnTask }) {
   return (
-    <div className="mt-6 rounded-[28px] border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/8 p-5">
+    <div className="mt-6 rounded-xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/8 p-5">
       <h3 className="text-xl font-black text-[var(--cf-text)]">{learn.title}</h3>
       <p className="mt-3 text-sm leading-7 text-[var(--cf-text-secondary)]">
         {learn.explanation}
@@ -541,7 +541,7 @@ function SubmissionCard({
     !submission.followup_answer;
 
   return (
-    <article className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+    <article className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs text-[var(--cf-text-muted)]">
@@ -615,7 +615,7 @@ function PrecheckCard({ data }: { data: Precheck }) {
   return (
     <div
       className={[
-        "rounded-[28px] border p-5",
+        "rounded-xl border p-5",
         danger
           ? "border-amber-500/25 bg-amber-500/10"
           : "border-emerald-500/20 bg-emerald-500/10",
@@ -754,8 +754,8 @@ function TaskSkeleton() {
   return (
     <div className="space-y-6">
       <div className="h-10 w-56 animate-pulse rounded-2xl bg-[var(--cf-card)]" />
-      <div className="h-64 animate-pulse rounded-[34px] bg-[var(--cf-card)]" />
-      <div className="h-80 animate-pulse rounded-[34px] bg-[var(--cf-card)]" />
+      <div className="h-64 animate-pulse rounded-xl bg-[var(--cf-card)]" />
+      <div className="h-80 animate-pulse rounded-xl bg-[var(--cf-card)]" />
     </div>
   );
 }

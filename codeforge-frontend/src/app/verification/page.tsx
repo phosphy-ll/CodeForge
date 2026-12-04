@@ -19,7 +19,7 @@ const methods: { id: EvidenceStrategy; name: string; index: string; description:
   { id: "manual", name: "Manual review", index: "03", description: "Show when a human decision is needed." },
 ];
 
-const panel = "rounded-[28px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-5 sm:p-7";
+const panel = "rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5 sm:p-7";
 const field = "w-full rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3 text-sm text-[var(--cf-text)] outline-none transition focus:border-[var(--cf-primary)] disabled:opacity-60";
 const secondaryButton = "rounded-xl border border-[var(--cf-border)] px-3 py-2 text-xs font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)] hover:text-[var(--cf-text)] disabled:opacity-50";
 
@@ -85,29 +85,20 @@ export default function VerificationPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <header className="relative overflow-hidden rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 sm:p-9">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(139,92,246,0.24),transparent_55%)]" />
-        <div className="relative">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-[var(--cf-accent)]">CodeForge / Verification Lab</p>
-          <h1 className="mt-3 text-3xl font-black tracking-tight text-[var(--cf-text)] sm:text-5xl">Evidence is not a grade.</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--cf-text-secondary)]">
-            Inspect real GitHub evidence through the Strategy-based verification API. A confirmed commit or CI run does not complete a task or award progress points.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2 text-xs font-bold">
-            {["Authenticated checks", "Read-only results", "No automatic grading"].map((item) => (
-              <span key={item} className="rounded-full border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-3 py-1.5 text-[var(--cf-text-secondary)]">{item}</span>
-            ))}
-          </div>
-        </div>
+      <header className="border-b border-[var(--cf-border)] pb-5">
+        <h1 className="text-3xl font-semibold tracking-tight">Verification Lab</h1>
+        <p className="mt-2 max-w-2xl text-[var(--cf-text-secondary)]">
+          Check a commit or CI run before submitting your work. Task review and points are recorded separately.
+        </p>
       </header>
 
       <section aria-label="Choose verification method" className="grid gap-3 sm:grid-cols-3">
         {methods.map((method) => (
           <button key={method.id} type="button" aria-pressed={strategy === method.id}
             disabled={loading} onClick={() => selectMethod(method.id)}
-            className={"min-w-0 rounded-[24px] border p-5 text-left transition disabled:opacity-70 " +
+            className={"min-w-0 rounded-xl border p-5 text-left transition disabled:opacity-70 " +
               (strategy === method.id
-                ? "border-[var(--cf-primary)] bg-[var(--cf-primary)]/10 shadow-[0_0_24px_var(--cf-glow)]"
+                ? "border-[var(--cf-primary)] bg-[var(--cf-primary)]/10"
                 : "border-[var(--cf-border)] bg-[var(--cf-card)] hover:border-[var(--cf-primary)]")}>
             <div className="flex items-center justify-between">
               <span className="text-xs font-black tracking-widest text-[var(--cf-accent)]">STRATEGY {method.index}</span>
@@ -150,7 +141,7 @@ export default function VerificationPage() {
                 This strategy reports that a human review is required. It does not create a review request, submit a task, or assign a grade.
               </div>
             )}
-            <button type="submit" disabled={loading} className="w-full rounded-2xl bg-[var(--cf-primary)] px-4 py-3.5 text-sm font-black text-white shadow-[0_0_20px_var(--cf-glow)] transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60">
+            <button type="submit" disabled={loading} className="w-full rounded-2xl bg-[var(--cf-primary)] px-4 py-3.5 text-sm font-black text-white transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60">
               {loading ? "Checking evidence..." : "Run evidence check"}
             </button>
           </form>

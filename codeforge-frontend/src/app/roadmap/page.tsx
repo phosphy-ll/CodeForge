@@ -166,7 +166,7 @@ export default function RoadmapPage() {
       <main data-tour="roadmap-main" className="space-y-8">
         <Header />
 
-        <section className="rounded-[36px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
           <Map className="h-9 w-9 text-[var(--cf-accent)]" />
 
           <h2 className="mt-5 text-3xl font-black text-[var(--cf-text)]">
@@ -194,8 +194,8 @@ export default function RoadmapPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-[36px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-7 shadow-[0_24px_90px_rgba(0,0,0,0.26)]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.18),transparent_35%)]" />
+      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+
 
         <div className="relative flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
           <div>
@@ -237,7 +237,7 @@ export default function RoadmapPage() {
 
       <section className="grid gap-5 xl:grid-cols-[0.75fr_1.25fr]">
         <aside className="space-y-5">
-          <section className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
             <div className="flex items-center gap-3">
               <Target className="h-5 w-5 text-[var(--cf-accent)]" />
               <h2 className="text-xl font-black text-[var(--cf-text)]">
@@ -259,7 +259,7 @@ export default function RoadmapPage() {
                     className={[
                       "group relative w-full overflow-hidden rounded-3xl border p-5 text-left backdrop-blur-xl transition-all duration-300",
                       active
-                        ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),rgba(124,92,255,0.08))] text-[var(--cf-text)] shadow-[0_0_36px_var(--cf-glow)]"
+                        ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),rgba(124,92,255,0.08))] text-[var(--cf-text)]"
                         : "border-[var(--cf-border)] bg-white/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-white/[0.045] hover:text-[var(--cf-text)]",
                     ].join(" ")}
                   >
@@ -279,7 +279,7 @@ export default function RoadmapPage() {
             </div>
           </section>
 
-          <section className="rounded-[30px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
             <div className="flex items-center gap-3">
               <Trophy className="h-5 w-5 text-[var(--cf-accent)]" />
               <h2 className="text-xl font-black text-[var(--cf-text)]">
@@ -296,7 +296,7 @@ export default function RoadmapPage() {
           </section>
 
           {stats.nextTask ? (
-            <section className="rounded-[30px] border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10 p-6 shadow-[0_0_34px_var(--cf-glow)]">
+            <section className="rounded-xl border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10 p-6">
               <div className="flex items-center gap-3">
                 <Zap className="h-5 w-5 text-[var(--cf-accent)]" />
                 <h2 className="text-xl font-black text-[var(--cf-text)]">
@@ -334,7 +334,7 @@ export default function RoadmapPage() {
               />
             ))
           ) : (
-            <section className="rounded-[32px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+            <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
               <h2 className="text-2xl font-black text-[var(--cf-text)]">
                 No milestones yet.
               </h2>
@@ -377,8 +377,8 @@ function MilestoneCard({
   const progress = taskCount ? Math.round((verifiedCount / taskCount) * 100) : 0;
 
   return (
-    <article className="relative overflow-hidden rounded-[34px] border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
-      
+    <article className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+
 
       <div className="relative flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
         <div>
@@ -535,8 +535,8 @@ function RoadmapSkeleton() {
   return (
     <div className="space-y-6">
       <div className="h-12 w-72 animate-pulse rounded-2xl bg-[var(--cf-card)]" />
-      <div className="h-72 animate-pulse rounded-[36px] bg-[var(--cf-card)]" />
-      <div className="h-96 animate-pulse rounded-[36px] bg-[var(--cf-card)]" />
+      <div className="h-72 animate-pulse rounded-xl bg-[var(--cf-card)]" />
+      <div className="h-96 animate-pulse rounded-xl bg-[var(--cf-card)]" />
     </div>
   );
 }
@@ -544,8 +544,8 @@ function RoadmapSkeleton() {
 function RoadmapLoading() {
   return (
     <div className="space-y-5">
-      <div className="h-64 animate-pulse rounded-[34px] bg-[var(--cf-card)]" />
-      <div className="h-64 animate-pulse rounded-[34px] bg-[var(--cf-card)]" />
+      <div className="h-64 animate-pulse rounded-xl bg-[var(--cf-card)]" />
+      <div className="h-64 animate-pulse rounded-xl bg-[var(--cf-card)]" />
     </div>
   );
 }
