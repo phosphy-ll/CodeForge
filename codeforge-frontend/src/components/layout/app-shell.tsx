@@ -102,8 +102,8 @@ export default function AppShell({ children }: AppShellProps) {
         <NotificationBell />
 
         <a className="cf-skip" href="#workspace">Skip to workspace</a>
-        <div id="workspace" tabIndex={-1} className="pb-24 md:pl-52 md:pb-0">
-          <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-16 sm:px-6 lg:px-10">{children}</div>
+        <div id="workspace" tabIndex={-1} className="pb-24 md:pl-[12rem] md:pb-0">
+          <div className="mx-auto max-w-[78rem] px-4 pb-8 pt-16 sm:px-6 lg:px-8 lg:pt-10">{children}</div>
         </div>
 
         {hasActiveGoal !== null ? (

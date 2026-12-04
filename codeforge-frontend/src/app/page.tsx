@@ -28,9 +28,9 @@ export default function LandingPage() {
         </section>
         <section className="cf-sample" aria-label="Interactive example plan">
           <header className="cf-label">Example workspace</header>
-          <div className="p-5 sm:p-7">
+          <div className="p-5 sm:p-6">
             <p className="cf-label">Goal / Backend development</p>
-            <h2 className="my-4 text-3xl font-semibold">Build authentication</h2>
+            <h2 className="my-3 text-2xl font-semibold">Build authentication</h2>
             {sample.map((task, i) => (
               <div key={task.type} className="cf-task">
                 <button type="button" aria-expanded={selected === i} onClick={() => {
@@ -43,6 +43,8 @@ export default function LandingPage() {
           </div>
         </section>
       </div>
+      <p className="cf-tracks">Backend · Frontend · AI · Cybersecurity · Python</p>
+      <div className="cf-hero-fade" aria-hidden="true" />
       <section className="cf-process" aria-label="How CodeForge works">
         <div><h2>Set your direction</h2><p>Start with the project or skill you want to work toward.</p></div>
         <div><h2>Open Today</h2><p>Pick up your next task, see the requirements and submit your work.</p></div>

@@ -82,13 +82,13 @@ export default function Sidebar() {
   const isUltra = subscriptionTier === "ultra";
 
   return (
-    <aside className="cf-rail fixed inset-y-0 left-0 z-50 hidden w-52 flex-col border-r border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] md:flex">
-      <Link href="/today" className="flex h-16 shrink-0 items-center gap-3 border-b border-[var(--cf-border)] px-5 font-bold">
+    <aside className="cf-rail fixed inset-y-0 left-0 z-50 hidden w-48 flex-col border-r border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] md:flex">
+      <Link href="/today" className="flex h-14 shrink-0 items-center gap-3 border-b border-[var(--cf-border)] px-5 font-bold">
         <img src={theme === "dark" ? "/logo-dark.svg" : "/logo-light.svg"} alt="" width="32" height="32" /> CodeForge
       </Link>
       <nav aria-label="Workspace" className="custom-sidebar-scroll flex-1 overflow-auto px-3 py-4">
         {navSections.map(section => (
-          <div key={section.label} className="mb-4">
+          <div key={section.label} className="mb-3">
             <p className="cf-label px-2 pb-1">{section.label}</p>
             {section.items.map(item => {
               const active = pathname === item.href || pathname.startsWith(item.href + "/");
