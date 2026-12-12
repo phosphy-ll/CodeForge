@@ -1,12 +1,26 @@
-<p align="center"><img src="codeforge-frontend/public/logo.svg" width="88" alt="CodeForge logo"></p>
-
-# CodeForge
+<p align="center"><img src="codeforge-frontend/public/logo.svg" width="96" alt="CodeForge logo"></p>
+<h1 align="center">CodeForge</h1>
+<p align="center"><strong>Strategy-based task verification</strong><br>Software Design Patterns · Academic submission</p>
+<p align="center">
+  <a href="https://github.com/phosphy-ll/CodeForge/releases/tag/v1.0.0-academic"><img alt="Academic release v1.0.0" src="https://img.shields.io/badge/Academic-v1.0.0--academic-8B5CF6"></a>
+  <a href="https://github.com/phosphy-ll/CodeForge/actions/workflows/verification-strategy-tests.yml?query=branch%3ACodeForge-V2_UI"><img alt="Verification CI" src="https://github.com/phosphy-ll/CodeForge/actions/workflows/verification-strategy-tests.yml/badge.svg?branch=CodeForge-V2_UI"></a>
+</p>
 
 CodeForge turns a developer goal into a roadmap, daily work and verifiable progress. The academic extension applies the **Strategy** pattern so the same application can use AI assessment, public GitHub commit evidence, CI evidence, or a human-review requirement through a shared contract.
 
 Learners can submit code, explanations and project links. A commit or successful CI run confirms external evidence. The existing submission review workflow assesses the task and awards its points separately.
 
-[Approved semester plan](docs/CodeForge_15_Week_Project_Plan_Revised.docx) · [15-week evidence matrix](docs/PROJECT_TIMELINE.md) · [Technical report and UML](docs/verification-strategy.md) · [Demonstration](docs/DEMONSTRATION.md) · [Testing](docs/TESTING.md)
+## Start here for assessment
+
+| What to review | Where to start |
+| --- | --- |
+| Compare the semester plan with the evidence | [Approved plan](docs/CodeForge_15_Week_Project_Plan_Revised.docx) and [15-week deliverables matrix](docs/PROJECT_TIMELINE.md) |
+| Inspect code and UML for each pattern | [Eight documented implementations and the 23-pattern inventory](docs/DESIGN_PATTERNS.md) and [verification technical report](docs/verification-strategy.md) |
+| Reproduce the demonstration | [Verification Lab walkthrough](docs/DEMONSTRATION.md) and [local setup](#run-locally-on-windows) |
+| Review the test evidence | [Testing, CI and database safety](docs/TESTING.md) |
+| Use the pinned submission | [Academic release](https://github.com/phosphy-ll/CodeForge/releases/tag/v1.0.0-academic) |
+
+[System](#system) · [Verification Lab preview](#verification-lab-preview) · [Local setup](#run-locally-on-windows) · [Release and deployment](#assessment-and-release-boundaries)
 
 ## System
 
@@ -17,6 +31,8 @@ Learners can submit code, explanations and project links. A commit or successful
 | Data and providers | SQLAlchemy, PostgreSQL and Alembic. Read-only GitHub API evidence and existing OpenAI-assisted submission feedback. |
 
 See [system architecture](docs/ARCHITECTURE.md), the [course-pattern inventory](docs/DESIGN_PATTERNS.md) and the [security boundaries](docs/SECURITY.md). [The public site](https://codeforgeapp.com/) is the product reference. Use the [academic branch](https://github.com/phosphy-ll/CodeForge/tree/CodeForge-V2_UI) to review the work in this README.
+
+## Verification Lab preview
 
 ![Verification Lab with an isolated GitHub evidence fixture, task verification stays No and points stay zero](docs/images/verification-lab-fixture.png)
 
@@ -29,10 +45,11 @@ Use Python 3.12, Node.js 22 and a local PostgreSQL server. In the repository roo
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-local.txt
+.\.venv\Scripts\python.exe -m alembic upgrade head
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-For an empty disposable database, see the [schema setup in the testing guide](docs/TESTING.md#database-setup-and-migration-limit). Use a second PowerShell from the repository root for the frontend.
+Run Alembic with a local development database URL. It initializes an empty database and applies ordinary migrations to versioned databases. See [database setup and migration checks](docs/TESTING.md#database-setup-and-migration-checks). Use a second PowerShell from the repository root for the frontend.
 
 ```powershell
 cd codeforge-frontend
@@ -45,4 +62,6 @@ Open [CodeForge on localhost](http://localhost:3000/) and sign in. Choose **Veri
 
 ## Assessment and release boundaries
 
-Current local checks passed 45 backend unit cases, 9 frontend contract cases and one multi-step PostgreSQL integration test. TypeScript and the Next.js production build also passed. The [test report](docs/TESTING.md) separates the local check from the historical CI run shown in the defense slides. The [semester matrix](docs/PROJECT_TIMELINE.md) records missing presentation evidence and the remaining deployment checks.
+The [test report](docs/TESTING.md) separates the current migration and verification checks from the historical CI run shown in the defense slides. The [semester matrix](docs/PROJECT_TIMELINE.md) records the evidence available for each weekly milestone.
+
+The academic release is available from the repository's **Releases** section and via its permanent URL. Repository visitors can review the submission while the production-facing Git branches and deployment settings follow their existing paths. [Release and branch audit](docs/RELEASE.md)

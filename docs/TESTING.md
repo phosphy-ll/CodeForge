@@ -7,14 +7,14 @@ Local checks on 12 December 2026 used Windows and Python 3.12.5. Frontend tests 
 | Check | Observed result | Reproduction |
 | --- | --- | --- |
 | Backend unit cases | **45 passed**. The standalone suite skipped the PostgreSQL test until explicitly enabled. | `python -m pytest -q tests/test_verification_strategy.py` from the root. [Cases](../tests/test_verification_strategy.py) |
-| Backend with isolated PostgreSQL | **46 passed**, including **one** multi-step integration scenario. PostgreSQL 18.3, real JWT and test records, four dependency deprecation warnings. | Reproduce the [staging job](../.github/workflows/verification-strategy-tests.yml) with a new test database. [Scenario](../tests/test_verification_staging.py) |
+| Backend with isolated PostgreSQL | **50 passed**, including the verification integration scenario and four migration tests. PostgreSQL 18.3, real JWT and disposable databases, four dependency deprecation warnings. | Reproduce the [staging job](../.github/workflows/verification-strategy-tests.yml) with a fresh test service. [Verification scenario](../tests/test_verification_staging.py) · [Migration tests](../tests/test_alembic_bootstrap.py) |
 | Frontend contracts | **9 passed**. | `node --experimental-strip-types --test tests/evidence-verification.test.mjs` from `codeforge-frontend`. [Cases](../codeforge-frontend/tests/evidence-verification.test.mjs) |
 | TypeScript and production build | **Passed**. A clean frontend copy, local API address and no deploy credentials were used for the build. | `npx tsc --noEmit --incremental false` and `npm run build` from `codeforge-frontend`. |
 | Verification Lab browser | Existing desktop and mobile UI regression checks exercised the authenticated route with fixture responses, including rejected input and successful evidence. | [Fixture screenshot](images/verification-lab-fixture.png), [state and flow guide](DEMONSTRATION.md). This browser capture predates the backend-only changes in this review. |
 
-These are **55 automated cases** when counted once per case, including the integration scenario. The live public GitHub check below is separate.
+These are **59 automated cases** when counted once per case. The live public GitHub check below is separate.
 
-The [submission branch CI run](https://github.com/phosphy-ll/CodeForge/actions/runs/48942707401) verified code commit `0ae41dd`. All three jobs passed, including the frontend build on Node.js 22 and the staging scenario on PostgreSQL 16.
+The [previous submission branch run](https://github.com/phosphy-ll/CodeForge/actions/runs/48942707401) verified code commit `0ae41dd`. All three jobs passed. See the [academic release](https://github.com/phosphy-ll/CodeForge/releases/tag/v1.0.0-academic) for the CI run attached to the tagged code.
 
 ## Isolated PostgreSQL integration
 
@@ -30,12 +30,16 @@ On 12 December 2026, direct calls to `VerificationService` confirmed the [demo c
 - [Week 14 run](https://github.com/phosphy-ll/CodeForge/actions/runs/47103226334) at `75d5da9` passed the three backend, frontend and staging jobs. Final defense slide 12 records **42 + 9 + 1** and a successful frontend build. This is the run cited in the slide deck.
 - Follow the [Actions runs for the submission branch](https://github.com/phosphy-ll/CodeForge/actions/workflows/verification-strategy-tests.yml?query=branch%3ACodeForge-V2_UI) for checks following these changes.
 
-## Database setup and migration limit
+## Database setup and migration checks
 
-For a **new disposable local database**, configure a local PostgreSQL URL in `.env`, then load the application model registry and create the current schema. This is the same metadata approach as the staging test. Run from the repository root with the development Python environment activated.
+For a **new local PostgreSQL database**, set `DATABASE_URL` in `.env` to the local database and use a development environment. Run from the repository root with the development Python environment activated.
 
 ```powershell
-python -c "import asyncio; import app.main; from app.db.session import init_db; asyncio.run(init_db())"
+python -m alembic upgrade head
+python -m alembic current
+python -m alembic check
 ```
 
-A separate `python -m alembic upgrade head` trial on a blank PostgreSQL 18.3 database failed at [revision `8d18594ce3cf`](../alembic/versions/8d18594ce3cf_why_not_verified.py). The first revision adds columns to `task_submissions`, which it expects to exist. The isolated schema setup above is for evaluation. An upgrade from a copy of the deployment database still requires validation before rollout.
+On a blank database, the legacy root [`8d18594ce3cf`](../alembic/versions/8d18594ce3cf_why_not_verified.py) expected `task_submissions` to exist. The online CLI now loads a [frozen PostgreSQL schema](../alembic/baseline_90f34c663ad8.sql) for `90f34c663ad8` and records that revision in the same transaction. This automatic path requires loopback, a development or test environment and an empty database. Versioned databases use the existing migration graph. Populated databases with no recorded revision are rejected for manual investigation.
+
+The new tests cover empty initialization and repeatability, parity with the SQLAlchemy models, an upgrade from the preceding version while preserving a sentinel record, and rejection of both unversioned populated databases and an empty database configured as production. The predecessor test reconstructs an isolated fixture because the historical analytics downgrade is a no-op. Production upgrades, historical downgrades and offline SQL replay remain outside the tested scope. [Alembic entry point](../alembic/env.py) · [Regression tests](../tests/test_alembic_bootstrap.py)

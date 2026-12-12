@@ -16,7 +16,7 @@ The [approved project plan](CodeForge_15_Week_Project_Plan_Revised.docx) commits
 | Structural | Facade | Fully Implemented | [`DashboardService.get_dashboard`](../app/services/dashboard_service.py) exposes one dashboard operation over repositories and services. |
 | Structural | Flyweight | Not Implemented | The application has no shared pool that separates intrinsic object state from per-use state. |
 | Structural | Proxy | Framework-based Implementation | [AuthGuard](../codeforge-frontend/src/components/auth/auth-guard.tsx) provides proxy-like access control around routed content using React and Next.js. The API performs the actual authorization. |
-| Behavioral | Chain of Responsibility | Framework-based Implementation | [FastAPI middleware](../app/core/middleware.py) delegates with `call_next`. [Axios interceptors](../codeforge-frontend/src/lib/api.ts) handle requests and authentication responses. |
+| Behavioral | Chain of Responsibility | Framework-based Implementation | [FastAPI middleware](../app/core/middleware.py) defines a `call_next` handler that is currently unregistered. Active [Axios interceptors](../codeforge-frontend/src/lib/api.ts) handle requests and authentication responses. |
 | Behavioral | Command | Not Implemented | Route handlers and button callbacks run actions directly. They do not create command objects for a common invoker. |
 | Behavioral | Interpreter | Not Implemented | [Evidence validation](../app/verification/strategy.py) parses URL structure. It does not implement a language interpreter. |
 | Behavioral | Iterator | Not Implemented | Collection traversal uses the host language and libraries. There is no application-defined iterator abstraction. |
@@ -28,54 +28,248 @@ The [approved project plan](CodeForge_15_Week_Project_Plan_Revised.docx) commits
 | Behavioral | Template Method | Not Implemented | The two GitHub strategies share a transport helper. The base class does not define a verification skeleton that subclasses complete. |
 | Behavioral | Visitor | Not Implemented | There is no double-dispatch visit operation over a collection of element types. |
 
-## Strategy and Adapter
+## Strategy
 
-Strategy solves algorithm selection without scattering special cases across submission handling and the evidence API. The [report includes the UML, four roles and request flow](verification-strategy.md#strategy-uml). The AI path also needs structural adaptation because `SubmissionService` expects a legacy feedback dictionary. The adapter lives in `VerificationService`; it uses the AI Strategy and then converts its result back to that contract.
+**Behavioral · Fully Implemented.** The evidence endpoint selects a verification algorithm at runtime. The asynchronous protocol keeps algorithm selection in one place while each strategy owns its decision. The AI, commit, Actions and manual implementations share the same context and result types.
 
-```python
+~~~python
+async def verify(self, strategy: str, context: VerificationContext) -> VerificationResult:
+    implementation = self.strategies.get(strategy)
+    if implementation is None:
+        raise ValueError("Unknown verification strategy")
+    return await implementation.verify(context)
+~~~
+
+~~~mermaid
+classDiagram
+    class VerificationStrategy {
+        <<interface>>
+        +verify(context) VerificationResult
+    }
+    VerificationService --> VerificationStrategy : selects and calls
+    VerificationStrategy <|.. AIReviewStrategy
+    VerificationStrategy <|.. GitHubEvidenceStrategy
+    VerificationStrategy <|.. AutomatedTestsEvidenceStrategy
+    VerificationStrategy <|.. ManualReviewStrategy
+~~~
+
+**In use.** Selecting Actions in Verification Lab sends the strategy key and evidence context. The service delegates to the Actions implementation, which checks the run and its commit. The API turns the result into the evidence response. The same context also delegates AI scoring from the separate submission path.
+
+**Limits and evidence.** Adding a public strategy means updating the registry, API schema and browser response validator. GitHub evidence only establishes metadata. Unit cases verify selection and result states, and staging exercises the endpoint with JWT and PostgreSQL. [Implementation](../app/verification/strategy.py) · [Endpoint](../app/api/v1/verification.py) · [Tests](../tests/test_verification_strategy.py) · [Staging](../tests/test_verification_staging.py)
+
+## Adapter
+
+**Structural · Fully Implemented.** The established submission service expects a dictionary of review values. The compatibility method converts its existing inputs into a Strategy context and maps the scored result back into the established shape. The adapter role lives in the verification service.
+
+~~~python
 async def review_submission(self, **kwargs: Any) -> dict[str, Any]:
     """Compatibility adapter for CodeForge's existing AI review code path."""
     outcome = await self.verify("ai", VerificationContext(**kwargs))
     return outcome.to_legacy_review()
-```
+~~~
 
-```mermaid
+~~~mermaid
 sequenceDiagram
     participant S as SubmissionService
     participant V as VerificationService adapter
     participant A as AIReviewStrategy
-    S->>V: review_submission with existing fields
+    S->>V: review_submission with legacy arguments
     V->>A: verify with VerificationContext
-    A-->>V: VerificationResult
+    A-->>V: Scored VerificationResult
     V-->>S: Legacy review dictionary
-```
+~~~
 
-When a learner sends a submission, the service calls the adapter and receives the established review fields. This keeps callers compatible while isolating algorithm selection. The extra mapping boundary requires tests for both directions, including refusal to convert evidence-only results into grades. [Source](../app/verification/strategy.py) · [Compatibility tests](../tests/test_verification_strategy.py) · [Staging check](../tests/test_verification_staging.py)
+**In use.** On AI review, the submission service receives the same mapping it already uses for scores and feedback. Proof inspection stays on the separate evidence serializer. The compatibility method for precheck forwards that operation to the existing AI service.
+
+**Limits and evidence.** The mapping is coupled to both contracts, so new review fields need compatibility coverage. An evidence-only result raises an error if passed to the legacy grade conversion. The unit suite verifies mapping and precheck behavior, and staging exercises the adapter with a deterministic AI fixture. [Adapter](../app/verification/strategy.py) · [Caller](../app/services/submission_service.py) · [Tests](../tests/test_verification_strategy.py)
 
 ## Facade
 
-The dashboard needs several progress and account values together. The endpoint calls one facade operation, `DashboardService.get_dashboard`, which gathers the data and returns the model used by the frontend. This gives the UI one request to make. The aggregation service owns the query cost and the response schema.
+**Structural · Fully Implemented.** The dashboard API presents one operation for an overview assembled from user, rank, streak, goal and daily-plan data. The endpoint delegates the orchestration to a service.
 
-```mermaid
+~~~python
+@router.get("/dashboard")
+async def get_dashboard(
+    db: DbSession,
+    current_user: Annotated[User, Depends(get_current_user)],
+):
+    service = DashboardService(db)
+    return await service.get_dashboard(current_user.id)
+~~~
+
+~~~mermaid
 classDiagram
-    class DashboardService {
-        +get_dashboard(user_id)
-    }
-    DashboardRoute --> DashboardService : calls
-    DashboardService --> DailyService : gets plans
+    DashboardRoute --> DashboardService : delegates
+    DashboardService --> DailyService : assembles plans
     DashboardService --> StreakService : syncs progress
-```
+    DashboardService --> RankService : updates rank
+    DashboardService --> StreakRepository : reads streak
+~~~
 
-The existing dashboard browser check used fixture responses. The verification suite has no dedicated test of dashboard aggregation. [Route](../app/api/v1/dashboard.py) · [Facade source](../app/services/dashboard_service.py) · [Test scope](TESTING.md)
+**In use.** The dashboard opens with one API request. The facade resolves the user's date and plan, syncs the streak and rank, and assembles the dashboard response.
 
-## State-related logic
+**Limits and evidence.** Aggregation puts query cost and sequencing in one service. The call also updates rank and streak, so consumers should understand the side effects. The prior browser check used a fixture response. There is no focused aggregation test in the verification suite. [Route](../app/api/v1/dashboard.py) · [Facade](../app/services/dashboard_service.py) · [Testing scope](TESTING.md)
 
-Submission review uses explicit labels such as `needs_revision` and `verified`. `apply_review_explanations` applies state-dependent rules when a review finishes. For example, a successful follow-up clears obsolete failure fields and preserves the original question and its answer. Keeping these rules in a shared helper prevents divergence between review paths. Adding new states can still require changes to conditional logic because state-specific behavior is not encapsulated in objects.
+## State
 
-```mermaid
+**Behavioral · Partially Implemented.** Submission status controls which feedback is retained or shown when review completes. The shared helper codifies the transitions. The state is a stored label, with conditional rules in the service and helper.
+
+~~~python
+if status == "verified":
+    submission.why_not_verified = None
+    submission.improvement_steps = None
+else:
+    submission.why_not_verified = why_not_verified
+~~~
+
+~~~mermaid
 stateDiagram-v2
-    [*] --> needs_revision : review requests changes
-    needs_revision --> verified : successful follow-up
-```
+    submitted --> needs_revision : further proof needed
+    submitted --> verified : passing review
+    needs_revision --> verified : passing follow-up
+    needs_revision --> needs_revision : further revision needed
+~~~
 
-[Transition helper](../app/verification/review_state.py) · [Submission service](../app/services/submission_service.py) · [Follow-up regression cases](../tests/test_verification_strategy.py)
+**In use.** When a follow-up passes, the helper clears obsolete failure explanations and preserves the original question paired with the stored answer. The task detail page displays the updated status and history.
+
+**Limits and evidence.** There are no interchangeable state objects or a context that delegates state-specific operations to them. A new state can require changes in more than one branch. Unit cases cover first review and follow-up transitions. [Helper](../app/verification/review_state.py) · [Review service](../app/services/submission_service.py) · [Regression tests](../tests/test_verification_strategy.py)
+
+## Singleton
+
+**Creational · Framework-based Implementation.** The settings accessor uses the Python standard library's cache to share a settings object across callers in one process. Services get consistent environment-derived configuration without reparsing it on each call.
+
+~~~python
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+~~~
+
+~~~mermaid
+sequenceDiagram
+    participant A as API module
+    participant C as Cached settings accessor
+    participant S as Settings
+    participant D as Database session module
+    A->>C: get_settings()
+    C->>S: Construct on cache miss
+    C-->>A: Settings object
+    D->>C: get_settings()
+    C-->>D: Cached settings object
+~~~
+
+**In use.** The API and database modules load the same configuration accessor. Staging starts a separate test process with its own configuration before importing the application.
+
+**Limits and evidence.** The cache is process-local. Separate workers hold separate instances, callers can construct `Settings` directly, and environment changes after initialization require a fresh process or explicit cache management. Staging exercises test-only loading. There is no direct identity test in the current suite. [Accessor](../app/core/config.py) · [Database configuration](../app/db/session.py) · [CI settings](../.github/workflows/verification-strategy-tests.yml)
+
+## Proxy
+
+**Structural · Framework-based Implementation.** The React `AuthGuard` stands between a user and routed workspace children. It uses Next.js navigation and an authentication request to decide whether to render the children or send the user to sign in.
+
+~~~tsx
+const token = getAccessToken();
+
+if (!token) {
+  router.replace("/login");
+  return;
+}
+
+try {
+  await getMe();
+  setLoading(false);
+} catch {
+  logout();
+}
+~~~
+
+~~~mermaid
+sequenceDiagram
+    participant U as Browser
+    participant G as AuthGuard
+    participant A as Authentication API
+    participant P as Protected page
+    U->>G: Open workspace route
+    alt Missing token
+        G-->>U: Redirect to login
+    else Token available
+        G->>A: getMe
+        A-->>G: Account or rejection
+        opt Account accepted
+            G->>P: Render children
+        end
+    end
+~~~
+
+**In use.** Opening Today directly first passes through the guard. The workspace renders once the account check resolves. API routes validate their own JWT and permissions independently.
+
+**Limits and evidence.** Client routing is a presentation boundary. The server authorization dependency provides protection for direct API calls. The browser regression covered the sign-in redirect, and staging covers rejected missing, invalid and inactive-user credentials at the evidence endpoint. [Guard](../codeforge-frontend/src/components/auth/auth-guard.tsx) · [Server dependency](../app/api/deps.py) · [Staging](../tests/test_verification_staging.py)
+
+## Chain of Responsibility
+
+**Behavioral · Framework-based Implementation.** The browser HTTP client registers handlers with Axios. Each handler accepts the current request or response and returns it, rejects it, or retries it. Axios composes the registered handlers.
+
+~~~ts
+api.interceptors.request.use(
+  (config) => {
+    const token = getAccessToken();
+
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+~~~
+
+~~~mermaid
+sequenceDiagram
+    participant UI as Workspace page
+    participant Q as Axios request handler
+    participant API as FastAPI
+    participant R as Axios response handler
+    UI->>Q: Request
+    Q->>API: Request with Bearer token when available
+    API-->>R: Response or error
+    alt Eligible 401
+        R->>API: Refresh and retry once
+    else Ordinary response or final failure
+        R-->>UI: Forward outcome
+    end
+~~~
+
+**In use.** A request from Verification Lab gains a Bearer header. The response interceptor only handles eligible authentication failures. It excludes its own refresh request from recursive retry and shares the result of a refresh with queued callers.
+
+**Limits and evidence.** The chain is Axios infrastructure and the refresh queue lives in the current client instance. There is no dedicated interceptor-order or refresh-race test in the academic suite. The repository also defines a Starlette `call_next` example in `RequestContextMiddleware`, which the current application does not register. [Active interceptors](../codeforge-frontend/src/lib/api.ts) · [Middleware definition](../app/core/middleware.py) · [App assembly](../app/main.py)
+
+## Observer
+
+**Behavioral · Framework-based Implementation.** The browser's `window` event target lets the goal workflow notify interested components without calling or importing them. The app shell registers its own callback and removes it when the effect ends.
+
+~~~ts
+window.addEventListener("codeforge:goal-created", loadGoalState);
+window.addEventListener("codeforge:goal-updated", loadGoalState);
+window.addEventListener("codeforge:goal-deleted", loadGoalState);
+
+return () => {
+  window.removeEventListener("codeforge:goal-created", loadGoalState);
+  window.removeEventListener("codeforge:goal-updated", loadGoalState);
+  window.removeEventListener("codeforge:goal-deleted", loadGoalState);
+};
+~~~
+
+~~~mermaid
+sequenceDiagram
+    participant G as Goal wizard
+    participant W as Window EventTarget
+    participant S as AppShell observer
+    S->>W: Subscribe to goal events
+    G->>W: Dispatch goal-created
+    W->>S: Invoke loadGoalState
+    S->>S: Refresh active goal state
+    S->>W: Remove listeners on cleanup
+~~~
+
+**In use.** Creating a goal dispatches a notification. The open app shell refreshes goal state, which controls the onboarding experience. The publisher need not know which subscribers exist.
+
+**Limits and evidence.** Events reach listeners on that window, have no replay guarantee, and depend on shared event names. The setup flow was exercised with browser fixtures. The academic test suite has no isolated event-dispatch test. [Publisher](../codeforge-frontend/src/app/goals/new/page.tsx) · [Subscriber](../codeforge-frontend/src/components/layout/app-shell.tsx) · [Testing scope](TESTING.md)

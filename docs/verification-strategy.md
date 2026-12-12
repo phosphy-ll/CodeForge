@@ -52,4 +52,4 @@ The [15-week matrix](PROJECT_TIMELINE.md) maps the approved proposal to code, te
 
 ## Limitations
 
-The [security notes](SECURITY.md#remaining-limits) summarize evidence semantics, multi-worker rate limiting and provider scope. The [migration report](TESTING.md#database-setup-and-migration-limit) records the legacy baseline problem and the disposable schema approach used in staging. [Draft PR #2](https://github.com/phosphy-ll/CodeForge/pull/2) contains the original Strategy development history.
+The [security notes](SECURITY.md#remaining-limits) summarize evidence semantics, multi-worker rate limiting and provider scope. The [migration report](TESTING.md#database-setup-and-migration-checks) records the legacy baseline problem and the tested Alembic fix. [PR #2](https://github.com/phosphy-ll/CodeForge/pull/2) contains the original Strategy development history.
