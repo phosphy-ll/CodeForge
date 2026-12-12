@@ -14,6 +14,8 @@ Local checks on 12 December 2026 used Windows and Python 3.12.5. Frontend tests 
 
 These are **55 automated cases** when counted once per case, including the integration scenario. The live public GitHub check below is separate.
 
+The [submission branch CI run](https://github.com/phosphy-ll/CodeForge/actions/runs/48942707401) verified code commit `0ae41dd`. All three jobs passed, including the frontend build on Node.js 22 and the staging scenario on PostgreSQL 16.
+
 ## Isolated PostgreSQL integration
 
 CI provisions a fresh PostgreSQL 16 service with test-only environment variables. The guard requires the staging opt-in, `staging-test` environment, loopback host, `codeforge_staging` database and `codeforge_test` user. The suite creates test users, calls the actual FastAPI route through ASGI with valid and invalid JWTs, and uses deterministic GitHub and AI fixtures. It exercises three evidence strategies over HTTP and the AI adapter in the same environment. It checks quota isolation and verifies that submission counts and user rating stay the same. [Integration test](../tests/test_verification_staging.py) · [CI workflow](../.github/workflows/verification-strategy-tests.yml)
