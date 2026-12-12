@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowLeft, Shield, FileText, Receipt } from "lucide-react";
 
 interface LegalLayoutProps {
@@ -32,21 +33,14 @@ export function LegalLayout({
   updatedAt,
   children,
 }: LegalLayoutProps) {
+  const pathname = usePathname();
+
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[var(--cf-bg)] text-[var(--cf-text)]">
-      {/* background */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(124,92,255,0.18),transparent_28%)]" />
-
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(168,85,247,0.10),transparent_34%)]" />
-
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent,rgba(0,0,0,0.35))]" />
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 md:px-8 md:py-14">
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:px-8 md:py-14">
+      <div>
         {/* top */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div>
+          <div className="cf-feature min-w-0 flex-1 p-5 sm:p-8">
             <Link
               href="/subscription"
               className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-bold text-[var(--cf-text-secondary)] backdrop-blur-xl transition hover:border-[var(--cf-primary)]/40 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
@@ -78,12 +72,12 @@ export function LegalLayout({
 
           {/* desktop nav */}
           <aside className="hidden lg:sticky lg:top-8 lg:block">
-            <div className="w-[240px] rounded-xl border border-white/10 bg-[rgba(18,18,28,0.72)] p-4 backdrop-blur-2xl">
+            <div className="cf-panel w-[240px] p-4">
               <p className="px-3 pb-3 text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-text-muted)]">
                 Documents
               </p>
 
-              <nav className="space-y-2">
+              <nav aria-label="Legal documents" className="space-y-2">
                 {legalLinks.map((item) => {
                   const Icon = item.icon;
 
@@ -91,6 +85,7 @@ export function LegalLayout({
                     <Link
                       key={item.href}
                       href={item.href}
+                      aria-current={pathname === item.href ? "page" : undefined}
                       className="group flex items-center gap-3 rounded-2xl border border-transparent px-4 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/30 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
                     >
                       <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] transition group-hover:border-[var(--cf-primary)]/30 group-hover:bg-[var(--cf-primary)]/10">
@@ -107,29 +102,24 @@ export function LegalLayout({
         </div>
 
         {/* mobile nav */}
-        <div className="mt-8 flex gap-2 overflow-x-auto pb-1 lg:hidden">
+        <nav aria-label="Legal documents" className="mt-8 flex flex-wrap gap-2 lg:hidden">
           {legalLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
               className="shrink-0 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-[var(--cf-text-secondary)] backdrop-blur-xl transition hover:border-[var(--cf-primary)]/40 hover:text-[var(--cf-accent)]"
             >
               {item.label}
             </Link>
           ))}
-        </div>
+        </nav>
 
         {/* content */}
         <div className="mt-8 lg:pr-[280px]">
-          <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[rgba(18,18,28,0.72)] backdrop-blur-2xl">
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.01))]" />
-
-            <div className="relative z-10 p-5 sm:p-7 md:p-10 lg:p-14">
-              <article className="legal-content space-y-10 text-[15px] leading-8 text-[var(--cf-text-secondary)] md:text-base md:leading-9">
-                {children}
-              </article>
-            </div>
-          </div>
+          <article className="cf-panel legal-content space-y-10 p-5 text-[15px] leading-8 sm:p-7 md:p-10 md:text-base md:leading-9 lg:p-14">
+            {children}
+          </article>
 
           {/* footer */}
           <footer className="mt-8 border-t border-white/10 pt-6">

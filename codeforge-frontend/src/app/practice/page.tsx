@@ -169,7 +169,7 @@ export default function PracticePage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="relative overflow-hidden cf-feature p-7">
 
 
         <div className="relative grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
@@ -226,7 +226,7 @@ export default function PracticePage() {
       {learnError ? <ErrorBox text={learnError} /> : null}
 
       {learning ? (
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+        <section className="cf-panel p-6">
           <p className="text-sm text-[var(--cf-text-secondary)]">
             Learn Mode is generating...
           </p>
@@ -238,7 +238,7 @@ export default function PracticePage() {
       ) : null}
 
       {stats.total === 0 ? (
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+        <section className="cf-panel p-8">
           <ShieldCheck className="h-8 w-8 text-[var(--cf-accent)]" />
 
           <h2 className="mt-5 text-3xl font-black text-[var(--cf-text)]">
@@ -300,7 +300,7 @@ function DrillSection({
   onLearn: (skillName: string) => void;
 }) {
   return (
-    <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+    <section className="cf-panel p-6">
       <div className="flex items-start gap-3">
         <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
           {icon}
@@ -324,7 +324,7 @@ function DrillSection({
           ))}
         </div>
       ) : (
-        <p className="mt-6 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4 text-sm text-[var(--cf-text-secondary)]">
+        <p className="mt-6 cf-inset rounded-2xl border p-4 text-sm text-[var(--cf-text-secondary)]">
           {empty}
         </p>
       )}
@@ -386,7 +386,7 @@ function DrillCard({
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => onLearn(drill.skill_name)}
-              className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-2 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
+              className="cf-inset rounded-2xl border px-4 py-2 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
             >
               Learn first
             </button>
@@ -439,7 +439,7 @@ function LearnPanel({
 
           <button
             onClick={onClose}
-            className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-2 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
+            className="cf-inset rounded-2xl border px-4 py-2 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
           >
             Close
           </button>
@@ -496,7 +496,7 @@ function InfoBlock({ title, text }: { title: string; text: string }) {
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-4">
+    <div className="cf-inset rounded-2xl border px-5 py-4">
       <p className="text-xs text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-2 text-2xl font-black text-[var(--cf-text)]">{value}</p>
     </div>
@@ -558,7 +558,7 @@ function getTierConfig(tier: string) {
   if (tier === "good") {
     return {
       cardClass: "border-emerald-500/20 bg-emerald-500/8",
-      badgeClass: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
+      badgeClass: "cf-verified",
     };
   }
 

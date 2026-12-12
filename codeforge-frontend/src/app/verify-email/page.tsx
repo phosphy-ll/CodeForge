@@ -101,11 +101,8 @@ export default function VerifyEmailPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--cf-bg)] px-6 py-10 text-white">
-
-
-      <div className="relative w-full max-w-md overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-xl">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(255,255,255,0.015))]" />
+    <main className="cf-entry-page">
+      <div className="cf-panel cf-feature cf-entry-card">
 
         <div className="relative z-10">
           <div className="mb-8 text-center">
@@ -155,13 +152,13 @@ export default function VerifyEmailPage() {
             </div>
 
             {errorText ? (
-              <div className="rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+              <div role="alert" className="rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">
                 {errorText}
               </div>
             ) : null}
 
             {successText ? (
-              <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
+              <div role="status" className="cf-verified rounded-2xl border px-4 py-3 text-sm">
                 {successText}
               </div>
             ) : null}
@@ -169,7 +166,7 @@ export default function VerifyEmailPage() {
             <button
               type="submit"
               disabled={loading || code.length !== 6}
-              className="w-full rounded-2xl border border-white/15 bg-violet-600/80 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-60"
+              className="cf-primary-action w-full rounded-2xl px-4 py-3.5 text-sm transition disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Verifying..." : "Verify email"}
             </button>

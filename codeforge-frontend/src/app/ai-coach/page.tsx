@@ -153,7 +153,7 @@ export default function AICoachPage() {
     return {
       label: "Stable execution state",
       color:
-        "border-emerald-500/20 bg-emerald-500/10 text-emerald-300",
+        "cf-verified",
       icon: <ShieldAlert className="h-5 w-5" />,
     };
   }, [coach]);
@@ -239,7 +239,7 @@ export default function AICoachPage() {
             </div>
           </section>
 
-          <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="relative overflow-hidden cf-panel p-6">
 
 
             <div className="relative">
@@ -297,7 +297,7 @@ export default function AICoachPage() {
                 ))}
 
                 {chatLoading ? (
-                  <div className="mr-auto max-w-[520px] rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 text-sm text-[var(--cf-text-secondary)]">
+                  <div className="mr-auto max-w-[520px] cf-inset rounded-2xl border p-5 text-sm text-[var(--cf-text-secondary)]">
                     Coach is analyzing...
                   </div>
                 ) : null}
@@ -314,7 +314,7 @@ export default function AICoachPage() {
                     }
                   }}
                   placeholder="Ask: what should I do next today?"
-                  className="min-h-[52px] flex-1 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 text-sm text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
+                  className="min-h-[52px] flex-1 cf-inset rounded-2xl border px-5 text-sm text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
                 />
 
                 <LiquidGlassButton
@@ -386,7 +386,7 @@ export default function AICoachPage() {
                   coach.next_actions.map((action, index) => (
                     <div
                       key={`${action.title}-${index}`}
-                      className="group relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 transition-all duration-300 hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/8"
+                      className="group relative overflow-hidden cf-inset rounded-2xl border p-5 transition-all duration-300 hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/8"
                     >
                       <div className="pointer-events-none absolute inset-0 overflow-hidden">
                         <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
@@ -488,7 +488,7 @@ function GlassCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+    <section className="relative overflow-hidden cf-panel p-6">
 
 
       <div className="relative">
@@ -517,7 +517,7 @@ function Badge({
 }) {
   const styles =
     color === "emerald"
-      ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+      ? "cf-verified"
       : color === "rose"
       ? "border-rose-500/25 bg-rose-500/10 text-rose-300"
       : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]";

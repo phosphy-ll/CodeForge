@@ -19,8 +19,8 @@ const methods: { id: EvidenceStrategy; name: string; index: string; description:
   { id: "manual", name: "Manual review", index: "03", description: "Show when a human decision is needed." },
 ];
 
-const panel = "rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5 sm:p-7";
-const field = "w-full rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3 text-sm text-[var(--cf-text)] outline-none transition focus:border-[var(--cf-primary)] disabled:opacity-60";
+const panel = "cf-panel p-5 sm:p-7";
+const field = "w-full cf-inset rounded-2xl border px-4 py-3 text-sm text-[var(--cf-text)] outline-none transition focus:border-[var(--cf-primary)] disabled:opacity-60";
 const secondaryButton = "rounded-xl border border-[var(--cf-border)] px-3 py-2 text-xs font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)] hover:text-[var(--cf-text)] disabled:opacity-50";
 
 export default function VerificationPage() {
@@ -78,7 +78,7 @@ export default function VerificationPage() {
   const confirmed = result?.evidence_confirmed === true;
   const needsReview = result?.state === "requires_review";
   const StatusIcon = confirmed ? CheckCircle2 : needsReview ? Clock : AlertTriangle;
-  const statusColor = confirmed ? "text-emerald-400" : needsReview ? "text-amber-400" : "text-[var(--cf-text)]";
+  const statusColor = confirmed ? "text-[var(--cf-mint)]" : needsReview ? "text-amber-400" : "text-[var(--cf-text)]";
   const repository = typeof result?.details.repository === "string" ? result.details.repository : null;
   const commit = typeof result?.details.commit === "string" ? result.details.commit : null;
   const returnedRun = typeof result?.details.run_id === "number" ? result.details.run_id : null;
@@ -137,11 +137,11 @@ export default function VerificationPage() {
                 <p className="text-xs leading-5 text-[var(--cf-text-muted)]">Examples fill the fields only. Results come from the API when you run a check.</p>
               </>
             ) : (
-              <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4 text-sm leading-6 text-[var(--cf-text-secondary)]">
+              <div className="cf-inset rounded-2xl border p-4 text-sm leading-6 text-[var(--cf-text-secondary)]">
                 This strategy reports that a human review is required. It does not create a review request, submit a task, or assign a grade.
               </div>
             )}
-            <button type="submit" disabled={loading} className="w-full rounded-2xl bg-[var(--cf-primary)] px-4 py-3.5 text-sm font-black text-white transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60">
+            <button type="submit" disabled={loading} className="cf-primary-action w-full rounded-2xl px-4 py-3.5 text-sm transition disabled:cursor-wait disabled:opacity-60">
               {loading ? "Checking evidence..." : "Run evidence check"}
             </button>
           </form>
@@ -162,7 +162,7 @@ export default function VerificationPage() {
             </div>
           ) : result ? (
             <>
-              <div className="mt-5 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+              <div className={`mt-5 rounded-2xl border p-4 ${confirmed ? "cf-verified" : "cf-inset"}`}>
                 <div className={"flex items-center gap-2 text-lg font-black " + statusColor}>
                   <StatusIcon className="h-6 w-6 shrink-0" /> {evidenceStatusLabel(result.state)}
                 </div>
@@ -186,26 +186,26 @@ export default function VerificationPage() {
           )}
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+            <div className="cf-inset rounded-2xl border p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--cf-text-muted)]">Evidence confirmed</p>
               <p className={"mt-2 text-2xl font-black " + (confirmed ? "text-emerald-400" : "text-[var(--cf-text)]")}>{result ? (confirmed ? "Yes" : "No") : "—"}</p>
             </div>
-            <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+            <div className="cf-inset rounded-2xl border p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--cf-text-muted)]">Task verified</p>
               <p className="mt-2 text-2xl font-black text-[var(--cf-text)]">{result ? "No" : "—"}</p>
             </div>
-            <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+            <div className="cf-inset rounded-2xl border p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--cf-text-muted)]">Score</p>
               <p className="mt-2 text-lg font-black text-[var(--cf-text)]">{result ? "Not graded" : "—"}</p>
             </div>
-            <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+            <div className="cf-inset rounded-2xl border p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--cf-text-muted)]">Points awarded</p>
               <p className="mt-2 text-2xl font-black text-[var(--cf-text)]">{result ? result.points_awarded : "—"}</p>
             </div>
           </div>
 
           {result && (
-            <details className="mt-5 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+            <details className="cf-inset mt-5 rounded-2xl border p-4">
               <summary className="cursor-pointer text-sm font-bold text-[var(--cf-accent)]">View raw API response</summary>
               <pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-all text-xs leading-5 text-[var(--cf-text-secondary)]">{JSON.stringify(result, null, 2)}</pre>
             </details>

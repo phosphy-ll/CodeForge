@@ -182,7 +182,7 @@ export default function WeaknessMapPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="relative overflow-hidden cf-feature p-7">
 
 
         <div className="relative grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
@@ -215,7 +215,7 @@ export default function WeaknessMapPage() {
       </section>
 
       {stats.items.length === 0 ? (
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+        <section className="cf-panel p-8">
           <ShieldCheck className="h-8 w-8 text-[var(--cf-accent)]" />
 
           <h2 className="mt-5 text-3xl font-black text-[var(--cf-text)]">
@@ -229,7 +229,7 @@ export default function WeaknessMapPage() {
         </section>
       ) : (
         <>
-          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5">
+          <section className="cf-panel p-5">
             <div className="flex flex-wrap gap-3">
               {FILTERS.map((filter) => {
                 const active = activeFilter === filter.value;
@@ -276,7 +276,7 @@ export default function WeaknessMapPage() {
                   return (
                     <section
                       key={tier}
-                      className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5"
+                      className="cf-panel p-5"
                     >
                       <button
                         onClick={() =>
@@ -333,7 +333,7 @@ export default function WeaknessMapPage() {
                   ))}
                 </div>
               ) : (
-                <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+                <section className="cf-panel p-8">
                   <h2 className="text-2xl font-black text-[var(--cf-text)]">
                     No skills in this filter.
                   </h2>
@@ -471,7 +471,7 @@ function GlassCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+    <section className="relative overflow-hidden cf-panel p-6">
 
 
       <div className="relative">
@@ -493,7 +493,7 @@ function GlassCard({
 
 function Action({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4 text-sm leading-6 text-[var(--cf-text-secondary)]">
+    <div className="cf-inset rounded-2xl border p-4 text-sm leading-6 text-[var(--cf-text-secondary)]">
       {text}
     </div>
   );
@@ -501,7 +501,7 @@ function Action({ text }: { text: string }) {
 
 function RiskRow({ label, text }: { label: string; text: string }) {
   return (
-    <div className="flex items-start justify-between gap-4 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+    <div className="flex items-start justify-between gap-4 cf-inset rounded-2xl border p-4">
       <p className="text-sm font-black text-[var(--cf-text)]">{label}</p>
       <p className="text-right text-sm text-[var(--cf-text-secondary)]">{text}</p>
     </div>
@@ -510,7 +510,7 @@ function RiskRow({ label, text }: { label: string; text: string }) {
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-4">
+    <div className="cf-inset rounded-2xl border px-5 py-4">
       <p className="text-xs text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-2 text-2xl font-black text-[var(--cf-text)]">{value}</p>
     </div>
@@ -589,7 +589,7 @@ function getTierConfig(tier: WeaknessTier): TierConfig {
       description: "stable skill",
       icon: <Sparkles className="h-4 w-4" />,
       cardClass: "border-emerald-500/20 bg-emerald-500/8",
-      badgeClass: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
+      badgeClass: "cf-verified",
       barClass: "bg-[linear-gradient(90deg,#10B981,#34D399)]",
       priority: 4,
     },

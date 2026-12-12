@@ -9,6 +9,7 @@ import AuthGuard from "@/components/auth/auth-guard";
 import PublicRoute from "@/components/auth/public-route";
 import NotificationBell from "@/components/notifications/notification-bell";
 import { api } from "@/lib/api";
+import "./workspace.css";
 
 type AppShellProps = {
   children: React.ReactNode;
@@ -83,7 +84,7 @@ export default function AppShell({ children }: AppShellProps) {
     };
   }, [isLandingPage, isLegalPage, isAuthPage, loadGoalState]);
 
-  if (isLandingPage || isLegalPage) {
+  if (isLandingPage) {
     return (
       <div className="min-h-screen bg-[var(--cf-bg)] text-[var(--cf-text)]">
         {children}
@@ -91,19 +92,27 @@ export default function AppShell({ children }: AppShellProps) {
     );
   }
 
+  if (isLegalPage) {
+    return <div className="cf-screen cf-documents">{children}</div>;
+  }
+
   if (isAuthPage) {
-    return <PublicRoute>{children}</PublicRoute>;
+    return (
+      <div className="cf-screen cf-entry">
+        <PublicRoute>{children}</PublicRoute>
+      </div>
+    );
   }
 
   return (
-    <AuthGuard>
-      <div className="min-h-screen bg-[var(--cf-bg)] text-[var(--cf-text)]">
+    <div className="cf-screen cf-workspace">
+      <AuthGuard>
+        <a className="cf-skip" href="#workspace">Skip to workspace</a>
         <Sidebar />
         <NotificationBell />
 
-        <a className="cf-skip" href="#workspace">Skip to workspace</a>
-        <div id="workspace" tabIndex={-1} className="pb-24 md:pl-[12rem] md:pb-0">
-          <div className="mx-auto max-w-[78rem] px-4 pb-8 pt-16 sm:px-6 lg:px-8 lg:pt-10">{children}</div>
+        <div id="workspace" tabIndex={-1} className="cf-workspace-content">
+          <div className="cf-workspace-inner">{children}</div>
         </div>
 
         {hasActiveGoal !== null ? (
@@ -111,7 +120,7 @@ export default function AppShell({ children }: AppShellProps) {
         ) : null}
 
         <MobileBottomNav />
-      </div>
-    </AuthGuard>
+      </AuthGuard>
+    </div>
   );
 }

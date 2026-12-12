@@ -249,7 +249,7 @@ export default function TaskDetailPage() {
 
   if (!task) {
     return (
-      <main className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+      <main className="cf-panel p-8">
         <h1 className="text-2xl font-black text-[var(--cf-text)]">Task not found</h1>
         <div className="mt-6">
           <LiquidGlassButton onClick={() => router.push("/today")}>
@@ -272,7 +272,7 @@ export default function TaskDetailPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="relative overflow-hidden cf-feature p-7">
 
 
         <div className="relative flex flex-col gap-7 xl:flex-row xl:items-start xl:justify-between">
@@ -293,7 +293,7 @@ export default function TaskDetailPage() {
             </p>
 
             {task.status === "locked" && task.unlock_condition_text ? (
-              <div className="mt-5 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4 text-sm text-[var(--cf-text-secondary)]">
+              <div className="mt-5 cf-inset rounded-2xl border p-4 text-sm text-[var(--cf-text-secondary)]">
                 Locked: {task.unlock_condition_text}
               </div>
             ) : null}
@@ -307,7 +307,7 @@ export default function TaskDetailPage() {
             </div>
           </div>
 
-          <div className="w-full rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 xl:w-[320px]">
+          <div className="w-full cf-inset rounded-2xl border p-5 xl:w-[320px]">
             <div className="flex items-center gap-3">
               <ShieldCheck className="h-5 w-5 text-[var(--cf-accent)]" />
               <h2 className="text-lg font-black text-[var(--cf-text)]">
@@ -335,7 +335,7 @@ export default function TaskDetailPage() {
       </section>
 
       <section className="grid gap-5 xl:grid-cols-[0.9fr_1.1fr]">
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+        <section className="cf-panel p-6">
           <div className="flex items-center gap-3">
             <Brain className="h-5 w-5 text-[var(--cf-accent)]" />
             <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -358,7 +358,7 @@ export default function TaskDetailPage() {
           {learn ? <LearnCard learn={learn} /> : null}
         </section>
 
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+        <section className="cf-panel p-6">
           <div className="flex items-center gap-3">
             <Target className="h-5 w-5 text-[var(--cf-accent)]" />
             <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -375,7 +375,7 @@ export default function TaskDetailPage() {
       </section>
 
       {canSubmit ? (
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+        <section className="cf-panel p-7">
           <div className="flex items-center gap-3">
             <Zap className="h-5 w-5 text-[var(--cf-accent)]" />
             <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -425,7 +425,7 @@ export default function TaskDetailPage() {
                   setPrecheck(null);
                 }}
                 placeholder="Optional: GitHub, demo, docs, screenshot link..."
-                className="w-full rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-4 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
+                className="w-full cf-inset rounded-2xl border px-5 py-4 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
               />
             </div>
 
@@ -449,7 +449,7 @@ export default function TaskDetailPage() {
           </div>
         </section>
       ) : (
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+        <section className="cf-panel p-6">
           <h2 className="text-xl font-black text-[var(--cf-text)]">
             Submission closed
           </h2>
@@ -459,7 +459,7 @@ export default function TaskDetailPage() {
         </section>
       )}
 
-      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="cf-panel p-7">
         <div className="flex items-center gap-3">
           <MessageSquare className="h-5 w-5 text-[var(--cf-accent)]" />
           <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -508,7 +508,7 @@ function LearnCard({ learn }: { learn: LearnTask }) {
         <ListBlock title="Common mistakes" items={learn.common_mistakes} />
       </div>
 
-      <div className="mt-5 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+      <div className="mt-5 cf-inset rounded-2xl border p-4">
         <p className="text-sm font-black text-[var(--cf-text)]">Mini example</p>
         <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-[var(--cf-text-secondary)]">
           {learn.mini_example}
@@ -541,14 +541,19 @@ function SubmissionCard({
     !submission.followup_answer;
 
   return (
-    <article className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+    <article className="cf-inset rounded-2xl border p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs text-[var(--cf-text-muted)]">
             Attempt #{submission.attempt_number}
           </p>
           <h3 className="mt-1 text-xl font-black text-[var(--cf-text)]">
-            {format(submission.status)}
+            {submission.status === "verified" ? (
+              <span className="cf-verified inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm">
+                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                {format(submission.status)}
+              </span>
+            ) : format(submission.status)}
           </h3>
         </div>
 
@@ -584,7 +589,7 @@ function SubmissionCard({
           </p>
 
           {submission.followup_answer ? (
-            <p className="mt-3 rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-3 text-sm text-[var(--cf-text-secondary)]">
+            <p className="mt-3 cf-panel p-3 text-sm text-[var(--cf-text-secondary)]">
               Answered: {submission.followup_answer}
             </p>
           ) : null}
@@ -676,7 +681,7 @@ function ProofTextarea({
         rows={rows}
         placeholder={placeholder}
         className={[
-          "w-full resize-none rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-4 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50",
+          "w-full resize-none cf-inset rounded-2xl border px-5 py-4 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50",
           mono ? "font-mono text-sm" : "",
         ].join(" ")}
       />
@@ -686,7 +691,7 @@ function ProofTextarea({
 
 function Requirement({ icon, text }: { icon: React.ReactNode; text: string }) {
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+    <div className="flex items-start gap-3 cf-inset rounded-2xl border p-4">
       <span className="mt-0.5 text-[var(--cf-accent)]">{icon}</span>
       <p className="text-sm leading-6 text-[var(--cf-text-secondary)]">{text}</p>
     </div>
@@ -708,7 +713,7 @@ function ListBlock({ title, items }: { title: string; items: string[] }) {
 
 function Info({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+    <div className="cf-inset rounded-2xl border px-4 py-3">
       <p className="text-[11px] text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-sm font-black text-[var(--cf-text)]">{value}</p>
     </div>
@@ -726,7 +731,7 @@ function Badge({ children }: { children: React.ReactNode }) {
 function StatusBadge({ status }: { status: string }) {
   const className =
     status === "verified"
-      ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+      ? "cf-verified"
       : status === "needs_revision" || status === "failed"
       ? "border-amber-500/25 bg-amber-500/10 text-amber-300"
       : status === "submitted"

@@ -170,7 +170,7 @@ export default function TasksPage() {
       <div className="space-y-8">
         <Header />
 
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+        <section className="cf-panel p-8">
           <h2 className="text-2xl font-semibold text-[var(--cf-text)]">No goal yet</h2>
 
           <p className="mt-3 text-sm leading-7 text-[var(--cf-text-secondary)]">
@@ -192,7 +192,7 @@ export default function TasksPage() {
     <div className="space-y-8">
       <Header />
 
-      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+      <section className="cf-panel p-6">
         <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
           <div>
             <p className="text-sm uppercase tracking-wide text-[var(--cf-text-secondary)]">
@@ -210,14 +210,14 @@ export default function TasksPage() {
 
           <button
             onClick={() => router.push("/roadmap")}
-            className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-3 text-sm font-semibold text-[var(--cf-text-secondary)] transition hover:bg-violet-500/20 hover:text-[var(--cf-text)]"
+            className="cf-inset rounded-2xl border px-5 py-3 text-sm font-semibold text-[var(--cf-text-secondary)] transition hover:bg-violet-500/20 hover:text-[var(--cf-text)]"
           >
             Open roadmap
           </button>
         </div>
       </section>
 
-      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+      <section className="cf-panel p-6">
         <div className="space-y-5">
           <div>
             <h2 className="text-xl font-semibold text-[var(--cf-text)]">Milestones</h2>
@@ -228,7 +228,7 @@ export default function TasksPage() {
           </div>
 
           {milestones.length === 0 ? (
-            <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+            <div className="cf-inset rounded-2xl border p-5">
               <p className="text-sm text-[var(--cf-text-secondary)]">
                 No milestones found for this goal. Open roadmap to create and organize them first.
               </p>
@@ -275,7 +275,7 @@ export default function TasksPage() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+      <section className="cf-panel p-6">
         <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
           <div>
             <p className="text-sm uppercase tracking-wide text-[var(--cf-text-secondary)]">
@@ -308,7 +308,7 @@ export default function TasksPage() {
             <div className="h-40 animate-pulse rounded-xl bg-white/5" />
           </>
         ) : tasks.length === 0 ? (
-          <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+          <div className="cf-panel p-8">
             <h2 className="text-2xl font-semibold text-[var(--cf-text)]">No tasks yet</h2>
 
             <p className="mt-3 text-sm leading-7 text-[var(--cf-text-secondary)]">
@@ -352,7 +352,7 @@ function TaskCard({ task, onOpen }: { task: Task; onOpen: () => void }) {
   const locked = task.status === "locked";
 
   return (
-    <article className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+    <article className="cf-panel p-6">
       <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -382,7 +382,7 @@ function TaskCard({ task, onOpen }: { task: Task; onOpen: () => void }) {
           )}
 
           {locked && task.unlock_condition_text && (
-            <p className="mt-4 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3 text-sm text-[var(--cf-text-secondary)]">
+            <p className="mt-4 cf-inset rounded-2xl border px-4 py-3 text-sm text-[var(--cf-text-secondary)]">
               Locked: {task.unlock_condition_text}
             </p>
           )}
@@ -417,7 +417,7 @@ function TaskCard({ task, onOpen }: { task: Task; onOpen: () => void }) {
 
 function MiniStat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+    <div className="cf-inset rounded-2xl border px-4 py-3">
       <p className="text-xs text-[var(--cf-text-secondary)]">{label}</p>
       <p className="mt-1 text-lg font-semibold text-[var(--cf-text)]">{value}</p>
     </div>
@@ -426,7 +426,7 @@ function MiniStat({ label, value }: { label: string; value: number }) {
 
 function MiniInfo({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+    <div className="cf-inset rounded-2xl border px-4 py-3">
       <p className="text-xs text-[var(--cf-text-secondary)]">{label}</p>
       <p className="mt-1 text-sm font-semibold text-[var(--cf-text-secondary)]">{value}</p>
     </div>
@@ -444,7 +444,7 @@ function Badge({ children }: { children: React.ReactNode }) {
 function StatusBadge({ status }: { status: string }) {
   const color =
     status === "verified"
-      ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-200"
+      ? "cf-verified"
       : status === "needs_revision"
       ? "border-amber-500/20 bg-amber-500/10 text-amber-200"
       : status === "failed"

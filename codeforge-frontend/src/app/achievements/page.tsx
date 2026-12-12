@@ -118,7 +118,7 @@ export default function AchievementsPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="relative overflow-hidden cf-feature p-7">
 
 
         <div className="relative flex flex-wrap items-start justify-between gap-6">
@@ -172,7 +172,7 @@ export default function AchievementsPage() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-4">
+      <section className="cf-panel p-4">
         <div className="flex flex-wrap gap-3">
           {CATEGORIES.map((item) => {
             const active = category === item;
@@ -322,7 +322,7 @@ function MetricCard({
   value: string;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+    <div className="cf-inset rounded-2xl border p-5">
       <div className="flex items-center gap-3 text-[var(--cf-accent)]">
         {icon}
         <p className="text-xs font-black uppercase tracking-[0.16em]">{label}</p>
@@ -354,7 +354,7 @@ function Badge({
 }) {
   const cls =
     variant === "success"
-      ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200"
+      ? "cf-verified"
       : variant === "muted"
       ? "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-muted)]"
       : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]";
@@ -368,7 +368,7 @@ function Badge({
 
 function EmptyState({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+    <div className="cf-panel p-8">
       <Award className="h-7 w-7 text-[var(--cf-accent)]" />
       <h2 className="mt-4 text-2xl font-black text-[var(--cf-text)]">{title}</h2>
       <p className="mt-2 text-sm text-[var(--cf-text-secondary)]">{text}</p>

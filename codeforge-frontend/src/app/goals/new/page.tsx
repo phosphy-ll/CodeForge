@@ -355,7 +355,7 @@ export default function NewGoalPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-4">
+        <div className="cf-panel p-4">
           <p className="text-xs text-[var(--cf-text-muted)]">Step</p>
           <p className="mt-1 text-2xl font-black text-[var(--cf-text)]">
             {step}/{TOTAL_STEPS}
@@ -363,10 +363,10 @@ export default function NewGoalPage() {
         </div>
       </header>
 
-      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-2">
+      <section className="cf-panel p-2">
         <div className="h-3 overflow-hidden rounded-full bg-[var(--cf-bg-secondary)]">
           <div
-            className="h-full rounded-full bg-[linear-gradient(90deg,#7C5CFF,#A78BFA,#C4B5FD)] transition-all duration-700"
+            className="h-full rounded-full bg-gradient-to-r from-violet-500 via-violet-400 to-fuchsia-300 transition-all duration-700"
             style={{ width: `${(step / TOTAL_STEPS) * 100}%` }}
           />
         </div>
@@ -374,7 +374,7 @@ export default function NewGoalPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="relative overflow-hidden cf-panel p-7">
 
 
         <div className="relative">
@@ -572,7 +572,7 @@ function StepTimeline({
       />
 
       <div className="grid gap-5 xl:grid-cols-[0.9fr_1.1fr]">
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-6">
+        <section className="cf-inset rounded-2xl border p-6">
           <p className="text-sm text-[var(--cf-text-muted)]">
             Selected duration
           </p>
@@ -602,7 +602,7 @@ function StepTimeline({
           )}
         </section>
 
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-6">
+        <section className="cf-inset rounded-2xl border p-6">
           <Label>Preset duration</Label>
 
           <div className="mt-4 flex flex-wrap gap-3">
@@ -675,7 +675,7 @@ function StepConfirm({
       />
 
       <div className="grid gap-5 xl:grid-cols-[1.15fr_0.85fr]">
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-6">
+        <section className="cf-inset rounded-2xl border p-6">
           <p className="text-xs font-black uppercase tracking-[0.24em] text-[var(--cf-accent)]">
             New goal
           </p>

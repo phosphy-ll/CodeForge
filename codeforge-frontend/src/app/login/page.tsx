@@ -54,16 +54,12 @@ export default function LoginPage() {
         <BootScreen onComplete={() => router.replace("/dashboard")} />
       ) : null}
 
-      <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--cf-bg)] px-6 py-10">
-
-
-
+      <div className="cf-entry-page">
         <div className="relative w-full max-w-md">
-          <div className="absolute inset-0 rounded-xl bg-[var(--cf-primary)]/5 blur-3xl" />
 
-          <div className="relative rounded-xl border border-[var(--cf-border)] bg-[linear-gradient(180deg,rgba(255,255,255,0.045),rgba(255,255,255,0.02))] p-8 backdrop-blur-xl">
+          <div className="cf-panel cf-feature cf-entry-card">
             <div className="mb-8 flex flex-col items-center text-center">
-              <div className="relative mb-6 flex h-40 w-40 items-center justify-center rounded-xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10">
+              <div className="cf-entry-mark">
                 <Image
                   src="/logo.svg"
                   alt="CodeForge"
@@ -134,10 +130,8 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="group relative w-full overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3.5 text-sm font-semibold text-white backdrop-blur-xl transition duration-300 hover:border-violet-400/40 hover:bg-violet-500/15 hover:shadow-[0_0_35px_rgba(139,92,246,0.28)] disabled:cursor-not-allowed disabled:opacity-60"
+                className="cf-primary-action w-full rounded-2xl px-4 py-3.5 text-sm transition disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.22),rgba(255,255,255,0.02))]" />
-                <div className="absolute -left-10 top-0 h-full w-12 rotate-12 bg-white/10 blur-xl transition-all duration-700 group-hover:left-[120%]" />
 
                 <span className="relative z-10">
                   {loading ? "Authenticating..." : "Log in"}

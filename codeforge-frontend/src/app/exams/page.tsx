@@ -40,7 +40,7 @@ export default function ExamsPage() {
         </p>
       </header>
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[linear-gradient(135deg,rgba(17,17,26,0.98),rgba(32,22,58,0.82),rgba(8,8,13,0.98))] p-5 md:p-8">
+      <section className="relative overflow-hidden cf-feature p-5 md:p-8">
 
         <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-emerald-300" />
 
@@ -144,7 +144,7 @@ export default function ExamsPage() {
       </section>
 
       <section className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
+        <section className="cf-panel p-6 md:p-7">
           <div className="flex items-center gap-3">
             <ShieldAlert className="h-5 w-5 text-[var(--cf-accent)]" />
             <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -179,7 +179,7 @@ export default function ExamsPage() {
           </div>
         </section>
 
-        <section className="relative overflow-hidden rounded-xl border border-[var(--cf-primary)]/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.16),rgba(17,17,26,0.96))] p-6 md:p-7">
+        <section className="relative overflow-hidden cf-feature p-6 md:p-7">
 
 
           <div className="relative">
@@ -314,7 +314,7 @@ function StatusRow({
   value: string;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+    <div className="flex items-center justify-between gap-4 cf-inset rounded-2xl border p-4">
       <div className="flex items-center gap-3">
         <div className="text-[var(--cf-accent)]">{icon}</div>
         <p className="text-sm font-bold text-[var(--cf-text-secondary)]">
@@ -361,7 +361,7 @@ function BadgeSoft({
 }) {
   const cls =
     tone === "green"
-      ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200"
+      ? "cf-verified"
       : tone === "amber"
       ? "border-amber-300/25 bg-amber-300/10 text-amber-200"
       : tone === "rose"

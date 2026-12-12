@@ -143,7 +143,7 @@ export default function QuizSessionPage() {
           </h1>
         </header>
 
-        <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+        <section className="relative overflow-hidden cf-panel p-8">
 
 
           <div className="relative">
@@ -205,7 +205,7 @@ export default function QuizSessionPage() {
 
               <button
                 onClick={() => router.push("/exams")}
-                className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-6 py-4 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-text)]"
+                className="cf-inset rounded-2xl border px-6 py-4 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-text)]"
               >
                 Back to exams
               </button>
@@ -240,7 +240,7 @@ export default function QuizSessionPage() {
           </h1>
         </div>
 
-        <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] px-5 py-4">
+        <div className="cf-panel px-5 py-4">
           <p className="text-xs text-[var(--cf-text-muted)]">
             Question
           </p>
@@ -251,7 +251,7 @@ export default function QuizSessionPage() {
         </div>
       </header>
 
-      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-2">
+      <section className="cf-panel p-2">
         <div className="h-3 overflow-hidden rounded-full bg-[var(--cf-bg-secondary)]">
           <div
             className="h-full rounded-full bg-[linear-gradient(90deg,#7C5CFF,#A78BFA,#C4B5FD)] transition-all duration-500"
@@ -262,7 +262,7 @@ export default function QuizSessionPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+      <section className="relative overflow-hidden cf-panel p-8">
 
 
         <div className="relative">

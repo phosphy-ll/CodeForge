@@ -101,7 +101,7 @@ export default function PracticeSessionPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5">
+        <div className="cf-panel p-5">
           <p className="text-xs text-[var(--cf-text-muted)]">Mode</p>
           <p className="mt-1 text-xl font-black text-[var(--cf-text)]">
             {format(actionType)}
@@ -111,7 +111,7 @@ export default function PracticeSessionPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="relative overflow-hidden cf-panel p-7">
 
 
         <div className="relative grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
@@ -151,7 +151,7 @@ export default function PracticeSessionPage() {
                 onChange={(event) => setContentText(event.target.value)}
                 rows={8}
                 placeholder="Explain what you did, why it works, and what edge cases matter..."
-                className="mt-4 w-full resize-none rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-4 text-sm leading-7 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
+                className="mt-4 w-full resize-none cf-inset rounded-2xl border px-5 py-4 text-sm leading-7 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
               />
             </div>
 
@@ -265,7 +265,7 @@ function InfoCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+    <div className="cf-inset rounded-2xl border p-5">
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
           {icon}

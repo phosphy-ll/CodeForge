@@ -151,7 +151,7 @@ export default function BootScreen({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+        <div className="cf-panel p-6">
           <div className="space-y-3 font-mono text-sm">
             {steps.map((step, index) => {
               const done = completedSteps.includes(index);
@@ -163,7 +163,7 @@ export default function BootScreen({
                   className={[
                     "flex items-start justify-between gap-4 rounded-2xl border px-4 py-3 transition-all duration-300",
                     done
-                      ? "border-emerald-500/20 bg-emerald-500/8 text-emerald-300"
+                      ? "cf-verified"
                       : active
                         ? "border-[var(--cf-primary)]/40 bg-[var(--cf-primary)]/10 text-[var(--cf-text)]"
                         : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-muted)]",
@@ -198,7 +198,7 @@ export default function BootScreen({
 
             <div className="h-3 overflow-hidden rounded-full border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)]">
               <div
-                className="h-full rounded-full bg-[var(--cf-primary)] transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-300 transition-all duration-500"
                 style={{ width: `${progress}%` }}
               />
             </div>

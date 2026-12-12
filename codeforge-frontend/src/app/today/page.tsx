@@ -157,7 +157,7 @@ export default function TodayPage() {
     return (
       <main className="space-y-6">
         <Header />
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+        <section className="cf-panel p-8">
           <h2 className="text-2xl font-black text-[var(--cf-text)]">
             No execution plan.
           </h2>
@@ -180,7 +180,7 @@ export default function TodayPage() {
       {error ? <ErrorBox text={error} /> : null}
 
       {stats.topTask ? (
-        <section className="relative overflow-hidden rounded-xl border border-[var(--cf-primary)]/35 bg-[var(--cf-primary)]/10 p-7">
+        <section className="relative overflow-hidden cf-feature p-7">
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_40%)]" />
 
           <div className="relative">
@@ -248,7 +248,7 @@ export default function TodayPage() {
         </section>
       )}
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="relative overflow-hidden cf-feature p-7">
 
 
         <div className="relative flex flex-col gap-7 xl:flex-row xl:items-end xl:justify-between">
@@ -277,7 +277,7 @@ export default function TodayPage() {
         ].join(" ")}
       >
         <div className="flex items-start gap-4">
-          <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-3">
+          <div className="cf-inset rounded-2xl border p-3">
             {stats.missingPoints > 0 ? (
               <ShieldAlert className="h-6 w-6 text-amber-300" />
             ) : (
@@ -333,7 +333,7 @@ export default function TodayPage() {
         </div>
 
         <aside className="space-y-5">
-          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="cf-panel p-6">
             <div className="flex items-center gap-3">
               <Brain className="h-5 w-5 text-[var(--cf-accent)]" />
               <h3 className="text-xl font-black text-[var(--cf-text)]">
@@ -354,7 +354,7 @@ export default function TodayPage() {
             </button>
           </section>
 
-          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="cf-panel p-6">
             <div className="flex items-center gap-3">
               <RefreshCw className="h-5 w-5 text-[var(--cf-accent)]" />
               <h3 className="text-xl font-black text-[var(--cf-text)]">
@@ -382,7 +382,7 @@ export default function TodayPage() {
             </p>
           </section>
 
-          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="cf-panel p-6">
             <div className="flex items-center gap-3">
               <Flame className="h-5 w-5 text-[var(--cf-accent)]" />
               <h3 className="text-xl font-black text-[var(--cf-text)]">
@@ -477,7 +477,7 @@ function DailyTaskCard({
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-[110px] rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+    <div className="min-w-[110px] cf-inset rounded-2xl border px-4 py-3">
       <p className="text-xs text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-xl font-black text-[var(--cf-text)]">{value}</p>
     </div>
@@ -486,7 +486,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 
 function Info({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+    <div className="cf-inset rounded-2xl border px-4 py-3">
       <p className="text-[11px] text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-sm font-black text-[var(--cf-text)]">{value}</p>
     </div>
@@ -516,7 +516,7 @@ function SlotBadge({ slot }: { slot: string }) {
 function StatusBadge({ status }: { status: string }) {
   const className =
     status === "verified"
-      ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+      ? "cf-verified"
       : status === "needs_revision" || status === "failed"
       ? "border-amber-500/25 bg-amber-500/10 text-amber-300"
       : status === "submitted"
@@ -540,7 +540,7 @@ function SmallBadge({ children }: { children: React.ReactNode }) {
 
 function EmptyCard({ text }: { text: string }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 text-sm text-[var(--cf-text-secondary)]">
+    <div className="cf-panel p-6 text-sm text-[var(--cf-text-secondary)]">
       {text}
     </div>
   );

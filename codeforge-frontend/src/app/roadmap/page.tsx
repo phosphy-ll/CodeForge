@@ -166,7 +166,7 @@ export default function RoadmapPage() {
       <main data-tour="roadmap-main" className="space-y-8">
         <Header />
 
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+        <section className="cf-panel p-8">
           <Map className="h-9 w-9 text-[var(--cf-accent)]" />
 
           <h2 className="mt-5 text-3xl font-black text-[var(--cf-text)]">
@@ -194,7 +194,7 @@ export default function RoadmapPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="relative overflow-hidden cf-feature p-7">
 
 
         <div className="relative flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
@@ -220,7 +220,7 @@ export default function RoadmapPage() {
 
               <button
                 onClick={() => router.push("/goals/new")}
-                className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
+                className="cf-inset rounded-2xl border px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
               >
                 Create new goal
               </button>
@@ -237,7 +237,7 @@ export default function RoadmapPage() {
 
       <section className="grid gap-5 xl:grid-cols-[0.75fr_1.25fr]">
         <aside className="space-y-5">
-          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="cf-panel p-6">
             <div className="flex items-center gap-3">
               <Target className="h-5 w-5 text-[var(--cf-accent)]" />
               <h2 className="text-xl font-black text-[var(--cf-text)]">
@@ -279,7 +279,7 @@ export default function RoadmapPage() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="cf-panel p-6">
             <div className="flex items-center gap-3">
               <Trophy className="h-5 w-5 text-[var(--cf-accent)]" />
               <h2 className="text-xl font-black text-[var(--cf-text)]">
@@ -334,7 +334,7 @@ export default function RoadmapPage() {
               />
             ))
           ) : (
-            <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+            <section className="cf-panel p-8">
               <h2 className="text-2xl font-black text-[var(--cf-text)]">
                 No milestones yet.
               </h2>
@@ -377,7 +377,7 @@ function MilestoneCard({
   const progress = taskCount ? Math.round((verifiedCount / taskCount) * 100) : 0;
 
   return (
-    <article className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+    <article className="relative overflow-hidden cf-panel p-6">
 
 
       <div className="relative flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
@@ -481,7 +481,7 @@ function StatusIcon({ status }: { status: string }) {
 function StatusBadge({ status }: { status: string }) {
   const className =
     status === "verified"
-      ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+      ? "cf-verified"
       : status === "needs_revision" || status === "failed"
       ? "border-amber-500/25 bg-amber-500/10 text-amber-300"
       : status === "submitted"
@@ -499,7 +499,7 @@ function StatusBadge({ status }: { status: string }) {
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-[105px] rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+    <div className="min-w-[105px] cf-inset rounded-2xl border px-4 py-3">
       <p className="text-xs text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-lg font-black text-[var(--cf-text)]">{value}</p>
     </div>
@@ -508,7 +508,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 
 function StatusRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+    <div className="flex items-center justify-between cf-inset rounded-2xl border p-4">
       <p className="text-sm text-[var(--cf-text-secondary)]">{label}</p>
       <p className="text-sm font-black text-[var(--cf-text)]">{value}</p>
     </div>

@@ -185,7 +185,7 @@ export default function SettingsPage() {
           title="Profile"
           subtitle="Current authenticated operator."
         >
-          <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+          <div className="cf-inset rounded-2xl border p-4">
             <div className="flex items-center gap-4">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10 text-lg font-black text-[var(--cf-accent)]">
                 {user?.username?.slice(0, 2).toUpperCase() || "CF"}
@@ -247,7 +247,7 @@ export default function SettingsPage() {
           title="Subscription"
           subtitle="Execution depth depends on plan."
         >
-          <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+          <div className="cf-inset rounded-2xl border p-4">
             <p className="text-sm text-[var(--cf-text-muted)]">Current plan</p>
 
             <p className="mt-1 text-4xl font-black text-[var(--cf-text)]">
@@ -277,7 +277,7 @@ export default function SettingsPage() {
           subtitle="Protect access. Remove weak points."
         >
           <div className="space-y-3">
-            <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+            <div className="cf-inset rounded-2xl border p-4">
               <p className="font-bold text-[var(--cf-text)]">Password reset</p>
               <p className="mt-1 text-sm leading-6 text-[var(--cf-text-secondary)]">
                 Send a reset link to your current email.
@@ -301,7 +301,7 @@ export default function SettingsPage() {
               ) : null}
             </div>
 
-            <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+            <div className="cf-inset rounded-2xl border p-4">
               <p className="font-bold text-[var(--cf-text)]">Session</p>
               <p className="mt-1 text-sm leading-6 text-[var(--cf-text-secondary)]">
                 Close this device session safely.
@@ -513,7 +513,7 @@ export default function SettingsPage() {
 
             <a
               href="mailto:codeforgesupport@codeforgeapp.com"
-              className="flex items-center justify-between rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-4 text-sm font-bold text-[var(--cf-text)] transition hover:border-[var(--cf-primary)]/40 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
+              className="flex items-center justify-between cf-inset rounded-2xl border px-4 py-4 text-sm font-bold text-[var(--cf-text)] transition hover:border-[var(--cf-primary)]/40 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
             >
               <span className="flex items-center gap-3">
                 <Mail className="h-4 w-4" />
@@ -525,7 +525,7 @@ export default function SettingsPage() {
           </div>
         </Card>
 
-        <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+        <section className="cf-panel p-6">
           <h2 className="text-2xl font-black text-[var(--cf-text)]">
             Tutorial
           </h2>
@@ -603,7 +603,7 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5 md:p-6">
+    <div className="cf-panel p-5 md:p-6">
       <div className="mb-5 flex items-start gap-4">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
           {icon}
@@ -662,7 +662,7 @@ function ChoiceButton({
 
 function InfoPill({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] px-3 py-2">
+    <div className="cf-panel px-3 py-2">
       <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
         {label}
       </p>
@@ -701,7 +701,7 @@ function ToggleRow({
     <button
       onClick={() => onChange(!enabled)}
       disabled={loading}
-      className="flex w-full items-center justify-between gap-4 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4 text-left transition hover:border-[var(--cf-primary)]/40 disabled:cursor-wait disabled:opacity-70"
+      className="flex w-full items-center justify-between gap-4 cf-inset rounded-2xl border p-4 text-left transition hover:border-[var(--cf-primary)]/40 disabled:cursor-wait disabled:opacity-70"
     >
       <div>
         <p className="font-bold text-[var(--cf-text)]">{title}</p>
@@ -735,7 +735,7 @@ function LegalLink({ href, title }: { href: string; title: string }) {
   return (
     <Link
       href={href}
-      className="flex items-center justify-between rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-4 text-sm font-bold text-[var(--cf-text)] transition hover:border-[var(--cf-primary)]/40 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
+      className="flex items-center justify-between cf-inset rounded-2xl border px-4 py-4 text-sm font-bold text-[var(--cf-text)] transition hover:border-[var(--cf-primary)]/40 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
     >
       <span className="flex items-center gap-3">
         <FileText className="h-4 w-4" />
@@ -761,14 +761,14 @@ function SelectRow({
   onChange: (value: string) => void;
 }) {
   return (
-    <label className="block rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+    <label className="block cf-inset rounded-2xl border p-4">
       <p className="text-sm font-bold text-[var(--cf-text)]">{label}</p>
 
       <select
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-3 w-full rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] px-3 py-3 text-sm font-bold text-[var(--cf-text)] outline-none transition focus:border-[var(--cf-primary)]/50 disabled:cursor-wait disabled:opacity-60"
+        className="mt-3 w-full cf-panel px-3 py-3 text-sm font-bold text-[var(--cf-text)] outline-none transition focus:border-[var(--cf-primary)]/50 disabled:cursor-wait disabled:opacity-60"
       >
         {options.map((option) => (
           <option key={option} value={option}>
@@ -792,7 +792,7 @@ function HourRow({
   onChange: (value: number) => void;
 }) {
   return (
-    <label className="block rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+    <label className="block cf-inset rounded-2xl border p-4">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-bold text-[var(--cf-text)]">{label}</p>
         <p className="text-sm font-black text-[var(--cf-accent)]">
@@ -847,7 +847,7 @@ function EditProfileModal({
         aria-label="Close edit profile"
       />
 
-      <div className="relative w-full max-w-lg rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+      <div className="relative w-full max-w-lg cf-panel p-6">
         <div className="mb-6">
           <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-accent)]">
             Profile
@@ -862,7 +862,7 @@ function EditProfileModal({
           </p>
         </div>
 
-        <div className="mb-5 flex items-center gap-4 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+        <div className="mb-5 flex items-center gap-4 cf-inset rounded-2xl border p-4">
           <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/10 text-xl font-black text-[var(--cf-accent)]">
             {avatarPreview ? (
               <img
@@ -893,7 +893,7 @@ function EditProfileModal({
               onChange={(event) =>
                 onChange({ ...form, username: event.target.value })
               }
-              className="mt-2 w-full rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3 text-sm font-semibold text-[var(--cf-text)] outline-none transition focus:border-[var(--cf-primary)]/50"
+              className="mt-2 w-full cf-inset rounded-2xl border px-4 py-3 text-sm font-semibold text-[var(--cf-text)] outline-none transition focus:border-[var(--cf-primary)]/50"
               placeholder="Your username"
             />
           </label>
@@ -907,7 +907,7 @@ function EditProfileModal({
               }
               rows={4}
               maxLength={300}
-              className="mt-2 w-full resize-none rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3 text-sm font-semibold text-[var(--cf-text)] outline-none transition focus:border-[var(--cf-primary)]/50"
+              className="mt-2 w-full resize-none cf-inset rounded-2xl border px-4 py-3 text-sm font-semibold text-[var(--cf-text)] outline-none transition focus:border-[var(--cf-primary)]/50"
               placeholder="Short profile description..."
             />
             <p className="mt-1 text-xs text-[var(--cf-text-muted)]">
@@ -924,7 +924,7 @@ function EditProfileModal({
               onChange={(event) =>
                 onChange({ ...form, avatar_url: event.target.value })
               }
-              className="mt-2 w-full rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3 text-sm font-semibold text-[var(--cf-text)] outline-none transition focus:border-[var(--cf-primary)]/50"
+              className="mt-2 w-full cf-inset rounded-2xl border px-4 py-3 text-sm font-semibold text-[var(--cf-text)] outline-none transition focus:border-[var(--cf-primary)]/50"
               placeholder="https://example.com/avatar.png"
             />
           </label>
@@ -941,7 +941,7 @@ function EditProfileModal({
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="flex-1 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/30 hover:text-[var(--cf-text)] disabled:cursor-wait disabled:opacity-60"
+            className="flex-1 cf-inset rounded-2xl border px-4 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/30 hover:text-[var(--cf-text)] disabled:cursor-wait disabled:opacity-60"
           >
             Cancel
           </button>

@@ -48,7 +48,7 @@ export default function MobileBottomNav() {
 
         <div
           className={[
-            "absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto rounded-t-[32px] border-t border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5 pb-[calc(env(safe-area-inset-bottom)+92px)] shadow-[0_-20px_80px_rgba(0,0,0,0.55)] transition-all duration-300",
+            "cf-mobile-sheet absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto rounded-t-[32px] border-t border-[var(--cf-border)] p-5 pb-[calc(env(safe-area-inset-bottom)+92px)] shadow-[0_-20px_80px_rgba(0,0,0,0.55)] transition-all duration-300",
             open ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0",
           ].join(" ")}
         >
@@ -92,7 +92,7 @@ export default function MobileBottomNav() {
                     <SidebarIcon src={item.iconSrc} active={active} />
                   </div>
 
-                  <span className="min-w-0 truncate text-sm font-bold">
+                  <span className="min-w-0 text-sm font-bold [overflow-wrap:anywhere]">
                     {item.name}
                   </span>
                 </Link>
@@ -104,7 +104,7 @@ export default function MobileBottomNav() {
         </div>
       </div>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--cf-border)] bg-[var(--cf-bg-secondary)]/95 px-2 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur-xl md:hidden">
+      <nav aria-label="Workspace" className="cf-mobile-nav fixed bottom-0 left-0 right-0 z-50 border-t border-[var(--cf-border)] px-2 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur-xl md:hidden">
         <div className="grid grid-cols-5 gap-1">
           {mainItems.map((item) => {
             const active =
@@ -133,6 +133,7 @@ export default function MobileBottomNav() {
 
           <button
             type="button"
+            aria-expanded={open}
             onClick={() => setOpen(true)}
             className={[
               "flex min-h-[62px] flex-col items-center justify-center gap-1 rounded-2xl text-[10px] font-bold transition active:bg-[var(--cf-card)]",

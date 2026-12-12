@@ -119,7 +119,7 @@ export default function LeaderboardPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[linear-gradient(135deg,rgba(17,17,26,0.98),rgba(32,22,58,0.82),rgba(8,8,13,0.98))] p-5 md:p-8">
+      <section className="relative overflow-hidden cf-feature p-5 md:p-8">
 
         <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-emerald-300" />
 
@@ -185,7 +185,7 @@ export default function LeaderboardPage() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-3">
+      <section className="cf-panel p-3">
         <div className="grid gap-2 sm:grid-cols-3">
           {PERIODS.map((item) => {
             const active = period === item.value;
@@ -243,7 +243,7 @@ export default function LeaderboardPage() {
         <aside className="space-y-5">
           <CurrentUserCard entry={current} period={period} />
 
-          <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+          <section className="cf-panel p-6">
             <div className="flex items-center gap-3 text-[var(--cf-accent)]">
               <Shield className="h-5 w-5" />
               <p className="text-sm font-black uppercase tracking-[0.18em]">
@@ -259,7 +259,7 @@ export default function LeaderboardPage() {
             </div>
           </section>
 
-          <section className="relative overflow-hidden rounded-xl border border-[var(--cf-primary)]/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.16),rgba(17,17,26,0.96))] p-6">
+          <section className="relative overflow-hidden cf-feature p-6">
 
 
             <div className="relative">
@@ -401,7 +401,7 @@ function CurrentUserCard({
   const displayName = entry ? getDisplayName(entry) : "Not ranked yet";
 
   return (
-    <section className="relative overflow-hidden rounded-xl border border-[var(--cf-primary)]/30 bg-[linear-gradient(135deg,rgba(124,92,255,0.16),rgba(17,17,26,0.96))] p-6">
+    <section className="relative overflow-hidden cf-feature p-6">
 
 
       <div className="relative">
@@ -454,7 +454,7 @@ function MiniStat({ label, value }: { label: string; value: string }) {
 
 function Rule({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4 text-sm leading-6 text-[var(--cf-text-secondary)]">
+    <div className="cf-inset rounded-2xl border p-4 text-sm leading-6 text-[var(--cf-text-secondary)]">
       {text}
     </div>
   );
@@ -477,7 +477,7 @@ function BadgeSoft({
 }) {
   const cls =
     tone === "green"
-      ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200"
+      ? "cf-verified"
       : tone === "amber"
       ? "border-amber-300/25 bg-amber-300/10 text-amber-200"
       : tone === "rose"
@@ -498,7 +498,7 @@ function BadgeSoft({
 
 function EmptyState({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+    <div className="cf-panel p-8">
       <Medal className="h-7 w-7 text-[var(--cf-accent)]" />
       <h2 className="mt-4 text-2xl font-black text-[var(--cf-text)]">
         {title}

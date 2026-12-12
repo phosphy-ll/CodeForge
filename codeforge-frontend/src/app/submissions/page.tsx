@@ -109,7 +109,7 @@ export default function SubmissionsPage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="relative overflow-hidden cf-feature p-7">
 
 
         <div className="relative">
@@ -167,7 +167,7 @@ export default function SubmissionsPage() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-4">
+      <section className="cf-panel p-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="mr-2 flex items-center gap-2 text-[var(--cf-text-muted)]">
             <Filter className="h-4 w-4" />
@@ -332,7 +332,7 @@ function MetricCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+    <div className="cf-inset rounded-2xl border p-5">
       <div className="flex items-center gap-3 text-[var(--cf-accent)]">
         {icon}
         <p className="text-xs font-black uppercase tracking-[0.16em]">
@@ -358,7 +358,7 @@ function MiniStat({ label, value }: { label: string; value: string }) {
 
 function DetailPill({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+    <div className="cf-inset rounded-2xl border px-4 py-3">
       <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
         {label}
       </p>
@@ -384,7 +384,7 @@ function Badge({ text, className }: { text: string; className: string }) {
 
 function EmptyState({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-8">
+    <div className="cf-panel p-8">
       <Clock className="h-7 w-7 text-[var(--cf-accent)]" />
       <h2 className="mt-4 text-2xl font-black text-[var(--cf-text)]">{title}</h2>
       <p className="mt-2 text-sm text-[var(--cf-text-secondary)]">{text}</p>
@@ -441,7 +441,7 @@ function getTone(item: FeedItem) {
     return {
       card: "border-violet-400/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.15),rgba(17,17,26,0.96))]",
       badge: "border-violet-400/25 bg-violet-400/10 text-violet-200",
-      statusBadge: "border-emerald-400/25 bg-emerald-400/10 text-emerald-200",
+      statusBadge: "cf-verified",
     };
   }
 

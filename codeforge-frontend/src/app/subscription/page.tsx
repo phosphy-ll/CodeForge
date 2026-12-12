@@ -273,7 +273,7 @@ export default function SubscriptionPage() {
         onCheckout={() => openCheckout("beta")}
       />
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-5 md:rounded-xl md:p-7">
+      <section className="relative overflow-hidden cf-panel p-5 md:rounded-xl md:p-7">
 
 
         <div className="relative flex flex-wrap items-start justify-between gap-5">
@@ -596,7 +596,7 @@ function BooleanFeature({ enabled, text }: { enabled: boolean; text: string }) {
       className={[
         "flex items-center gap-2 rounded-2xl border px-3 py-2 text-xs md:text-sm",
         enabled
-          ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-200"
+          ? "cf-verified"
           : "border-[var(--cf-border)] bg-black/15 text-[var(--cf-text-muted)]",
       ].join(" ")}
     >
@@ -620,7 +620,7 @@ function Badge({
         variant === "gold"
           ? "border-amber-300/30 bg-amber-300/10 text-amber-200"
           : variant === "success"
-          ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200"
+          ? "cf-verified"
           : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]",
       ].join(" ")}
     >

@@ -142,7 +142,7 @@ export default function QuizGeneratePage() {
 
       {error ? <ErrorBox text={error} /> : null}
 
-      <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-7">
+      <section className="relative overflow-hidden cf-panel p-7">
 
 
         <div className="relative grid gap-7 xl:grid-cols-[0.9fr_1.1fr]">
@@ -167,7 +167,7 @@ export default function QuizGeneratePage() {
                 value={skillName}
                 onChange={(event) => setSkillName(event.target.value)}
                 placeholder="Example: strings, functions, FastAPI routing..."
-                className="mt-3 w-full rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-4 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
+                className="mt-3 w-full cf-inset rounded-2xl border px-5 py-4 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
               />
             </div>
 
@@ -269,10 +269,10 @@ function LanguageSelector({
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder="Or type any language..."
-          className="mt-3 w-full rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-4 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
+          className="mt-3 w-full cf-inset rounded-2xl border px-5 py-4 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
         />
       ) : (
-        <p className="mt-3 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4 text-sm text-[var(--cf-text-secondary)]">
+        <p className="mt-3 cf-inset rounded-2xl border p-4 text-sm text-[var(--cf-text-secondary)]">
           Custom quiz languages unlock on Ultra.
         </p>
       )}
@@ -290,7 +290,7 @@ function InfoCard({
   text: string;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-5">
+    <div className="cf-inset rounded-2xl border p-5">
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
           {icon}

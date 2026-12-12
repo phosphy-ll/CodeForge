@@ -164,7 +164,7 @@ export default function AdminMetricsPage() {
         </MiniPanel>
       </section>
 
-      <section className="overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)]">
+      <section className="overflow-hidden cf-panel">
         <div className="flex items-center gap-3 border-b border-[var(--cf-border)] px-6 py-5">
           <BarChart3 className="h-5 w-5 text-[var(--cf-accent)]" />
           <div>
@@ -256,7 +256,7 @@ function MetricCard({
   sub: string;
 }) {
   return (
-    <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+    <section className="cf-panel p-6">
       <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]">
         {icon}
       </div>
@@ -282,7 +282,7 @@ function MiniPanel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6">
+    <section className="cf-panel p-6">
       <h2 className="text-xl font-black text-[var(--cf-text)]">{title}</h2>
       <div className="mt-5 space-y-3">{children}</div>
     </section>
@@ -291,7 +291,7 @@ function MiniPanel({
 
 function Row({ label, value }: { label: string; value: number }) {
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+    <div className="flex items-center justify-between cf-inset rounded-2xl border px-4 py-3">
       <span className="text-sm text-[var(--cf-text-secondary)]">{label}</span>
       <span className="text-sm font-black text-[var(--cf-text)]">{value}</span>
     </div>

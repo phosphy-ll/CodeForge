@@ -361,7 +361,7 @@ function HeroPanel({
   const secured = state === "secured";
 
   return (
-    <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[linear-gradient(135deg,rgba(17,17,26,0.98),rgba(32,22,58,0.82),rgba(8,8,13,0.98))] p-5 md:p-8">
+    <section className="relative overflow-hidden cf-feature p-5 md:p-8">
 
       <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-emerald-300" />
 
@@ -527,7 +527,7 @@ function NextExecutionCard({
   }
 
   return (
-    <section className="relative overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
+    <section className="relative overflow-hidden cf-panel p-6 md:p-7">
 
 
       <div className="relative">
@@ -626,7 +626,7 @@ function DailyStatusCard({
   estimatedMinutesLeft: number;
 }) {
   return (
-    <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
+    <section className="cf-panel p-6 md:p-7">
       <div className="flex items-center gap-3">
         <Activity className="h-5 w-5 text-[var(--cf-accent)]" />
         <h2 className="text-2xl font-black text-[var(--cf-text)]">
@@ -690,7 +690,7 @@ function GoalCard({
   }
 
   return (
-    <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
+    <section className="cf-panel p-6 md:p-7">
       <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-text-muted)]">
         Selected goal
       </p>
@@ -708,7 +708,7 @@ function GoalCard({
         <button
           type="button"
           onClick={onOpenRoadmap}
-          className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
+          className="cf-inset rounded-2xl border px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
         >
           Open roadmap
         </button>
@@ -716,7 +716,7 @@ function GoalCard({
         <button
           type="button"
           onClick={onOpenTasks}
-          className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
+          className="cf-inset rounded-2xl border px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
         >
           Browse tasks
         </button>
@@ -727,7 +727,7 @@ function GoalCard({
           {activeGoals.map((goal) => (
             <div
               key={goal.goal_id}
-              className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4"
+              className="cf-inset rounded-2xl border p-4"
             >
               <p className="font-black text-[var(--cf-text)]">{goal.title}</p>
               <p className="mt-2 text-sm text-[var(--cf-text-secondary)]">
@@ -753,7 +753,7 @@ function ExecutionChainCard({
   const preview = tasks.slice(0, 5);
 
   return (
-    <section className="rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 md:p-7">
+    <section className="cf-panel p-6 md:p-7">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="flex items-center gap-3">
@@ -784,13 +784,13 @@ function ExecutionChainCard({
               key={`${task.id}-${task.task_id}`}
               type="button"
               onClick={() => onOpenTask(task.task_id)}
-              className="group flex w-full items-center gap-4 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4 text-left transition hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/8"
+              className="group flex w-full items-center gap-4 cf-inset rounded-2xl border p-4 text-left transition hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/8"
             >
               <div
                 className={[
                   "flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border text-xs font-black",
                   task.status === "verified"
-                    ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200"
+                    ? "cf-verified"
                     : task.is_required
                     ? "border-amber-300/25 bg-amber-300/10 text-amber-200"
                     : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]",
@@ -878,7 +878,7 @@ function StatCard({
       : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]";
 
   return (
-    <div className="group rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] p-6 transition hover:-translate-y-0.5 hover:border-[var(--cf-primary)]/30">
+    <div className="group cf-panel p-6 transition hover:-translate-y-0.5 hover:border-[var(--cf-primary)]/30">
       <div
         className={[
           "flex h-11 w-11 items-center justify-center rounded-2xl border transition group-hover:scale-105",
@@ -911,7 +911,7 @@ function EmptyActionCard({
   onAction: () => void;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-xl border border-[var(--cf-primary)]/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.14),rgba(17,17,26,0.96))] p-7">
+    <section className="relative overflow-hidden cf-feature p-7">
 
 
       <div className="relative">
@@ -974,7 +974,7 @@ function EmptyInline({
 
 function Info({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3">
+    <div className="cf-inset rounded-2xl border px-4 py-3">
       <p className="text-[11px] text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-sm font-black text-[var(--cf-text)]">{value}</p>
     </div>
@@ -991,7 +991,7 @@ function StatusRow({
   good: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-4">
+    <div className="flex items-center justify-between gap-4 cf-inset rounded-2xl border p-4">
       <div className="flex items-center gap-3">
         {good ? (
           <CheckCircle2 className="h-4 w-4 text-emerald-300" />
@@ -1018,7 +1018,7 @@ function BadgeSoft({
 }) {
   const cls =
     tone === "green"
-      ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200"
+      ? "cf-verified"
       : tone === "amber"
       ? "border-amber-300/25 bg-amber-300/10 text-amber-200"
       : tone === "rose"
