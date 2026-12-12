@@ -228,6 +228,7 @@ export default function SettingsPage() {
               active={currentTheme === "dark"}
               title="Dark"
               subtitle="Default execution mode"
+              disabled={!user}
               loading={savingKey === "theme-dark"}
               onClick={() => updateSettings({ theme: "dark" }, "theme-dark")}
             />
@@ -236,6 +237,7 @@ export default function SettingsPage() {
               active={currentTheme === "light"}
               title="Light"
               subtitle="Clean focus mode"
+              disabled={!user}
               loading={savingKey === "theme-light"}
               onClick={() => updateSettings({ theme: "light" }, "theme-light")}
             />
@@ -626,19 +628,21 @@ function ChoiceButton({
   active,
   title,
   subtitle,
+  disabled,
   loading,
   onClick,
 }: {
   active: boolean;
   title: string;
   subtitle: string;
+  disabled?: boolean;
   loading?: boolean;
   onClick: () => void;
 }) {
   return (
     <button
       onClick={onClick}
-      disabled={loading}
+      disabled={disabled || loading}
       aria-pressed={active}
       className={[
         "cf-setting-choice group relative overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 disabled:cursor-wait disabled:opacity-70 md:p-4",
