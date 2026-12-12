@@ -2,6 +2,10 @@
 
 The [approved project plan](CodeForge_15_Week_Project_Plan_Revised.docx) commits to **Strategy**. This inventory also records patterns and related structures in the existing application. *Framework-based* means runtime or library infrastructure provides the mechanism. *Partially implemented* means the code has part of the GoF structure but omits a defining element.
 
+- **Fully implemented** — [Strategy](#strategy), [Adapter](#adapter), [Facade](#facade).
+- **Partially implemented** — [State](#state).
+- **Framework-based** — [Singleton](#singleton), [Proxy](#proxy), [Chain of Responsibility](#chain-of-responsibility), [Observer](#observer).
+
 | Category | GoF pattern | Status | Evidence and rationale |
 | --- | --- | --- | --- |
 | Creational | Factory Method | Not Implemented | The [Strategy registry](../app/verification/strategy.py) constructs concrete objects directly. There is no overridable product-creation method. |
@@ -55,6 +59,8 @@ classDiagram
 
 **In use.** Selecting Actions in Verification Lab sends the strategy key and evidence context. The service delegates to the Actions implementation, which checks the run and its commit. The API turns the result into the evidence response. The same context also delegates AI scoring from the separate submission path.
 
+**Advantages.** Selection is isolated from verification. Each algorithm can be tested with its own inputs and provider fixtures, and a change to the Actions check leaves the AI algorithm independent.
+
 **Limits and evidence.** Adding a public strategy means updating the registry, API schema and browser response validator. GitHub evidence only establishes metadata. Unit cases verify selection and result states, and staging exercises the endpoint with JWT and PostgreSQL. [Implementation](../app/verification/strategy.py) · [Endpoint](../app/api/v1/verification.py) · [Tests](../tests/test_verification_strategy.py) · [Staging](../tests/test_verification_staging.py)
 
 ## Adapter
@@ -80,6 +86,8 @@ sequenceDiagram
 ~~~
 
 **In use.** On AI review, the submission service receives the same mapping it already uses for scores and feedback. Proof inspection stays on the separate evidence serializer. The compatibility method for precheck forwards that operation to the existing AI service.
+
+**Advantages.** Existing callers retain their review contract while verification algorithms share a typed result. The conversion also gives the backend a single place to enforce the grading boundary.
 
 **Limits and evidence.** The mapping is coupled to both contracts, so new review fields need compatibility coverage. An evidence-only result raises an error if passed to the legacy grade conversion. The unit suite verifies mapping and precheck behavior, and staging exercises the adapter with a deterministic AI fixture. [Adapter](../app/verification/strategy.py) · [Caller](../app/services/submission_service.py) · [Tests](../tests/test_verification_strategy.py)
 
@@ -108,6 +116,8 @@ classDiagram
 
 **In use.** The dashboard opens with one API request. The facade resolves the user's date and plan, syncs the streak and rank, and assembles the dashboard response.
 
+**Advantages.** Clients depend on one overview contract and can render a coordinated result without issuing separate requests for goals, plans, rank and streak.
+
 **Limits and evidence.** Aggregation puts query cost and sequencing in one service. The call also updates rank and streak, so consumers should understand the side effects. The prior browser check used a fixture response. There is no focused aggregation test in the verification suite. [Route](../app/api/v1/dashboard.py) · [Facade](../app/services/dashboard_service.py) · [Testing scope](TESTING.md)
 
 ## State
@@ -131,6 +141,8 @@ stateDiagram-v2
 ~~~
 
 **In use.** When a follow-up passes, the helper clears obsolete failure explanations and preserves the original question paired with the stored answer. The task detail page displays the updated status and history.
+
+**Advantages.** Sharing the transition rules gives first reviews and follow-ups consistent feedback fields. Explicit status labels make the history intelligible in both storage and the UI.
 
 **Limits and evidence.** There are no interchangeable state objects or a context that delegates state-specific operations to them. A new state can require changes in more than one branch. Unit cases cover first review and follow-up transitions. [Helper](../app/verification/review_state.py) · [Review service](../app/services/submission_service.py) · [Regression tests](../tests/test_verification_strategy.py)
 
@@ -158,6 +170,8 @@ sequenceDiagram
 ~~~
 
 **In use.** The API and database modules load the same configuration accessor. Staging starts a separate test process with its own configuration before importing the application.
+
+**Advantages.** Callers read the same validated configuration within a worker, and the process avoids repeatedly loading and validating environment settings.
 
 **Limits and evidence.** The cache is process-local. Separate workers hold separate instances, callers can construct `Settings` directly, and environment changes after initialization require a fresh process or explicit cache management. Staging exercises test-only loading. There is no direct identity test in the current suite. [Accessor](../app/core/config.py) · [Database configuration](../app/db/session.py) · [CI settings](../.github/workflows/verification-strategy-tests.yml)
 
@@ -201,6 +215,8 @@ sequenceDiagram
 
 **In use.** Opening Today directly first passes through the guard. The workspace renders once the account check resolves. API routes validate their own JWT and permissions independently.
 
+**Advantages.** Workspace pages share sign-in and loading behavior, so individual pages can focus on the workspace feature.
+
 **Limits and evidence.** Client routing is a presentation boundary. The server authorization dependency provides protection for direct API calls. The browser regression covered the sign-in redirect, and staging covers rejected missing, invalid and inactive-user credentials at the evidence endpoint. [Guard](../codeforge-frontend/src/components/auth/auth-guard.tsx) · [Server dependency](../app/api/deps.py) · [Staging](../tests/test_verification_staging.py)
 
 ## Chain of Responsibility
@@ -240,6 +256,8 @@ sequenceDiagram
 
 **In use.** A request from Verification Lab gains a Bearer header. The response interceptor only handles eligible authentication failures. It excludes its own refresh request from recursive retry and shares the result of a refresh with queued callers.
 
+**Advantages.** Header injection and token refresh work through one HTTP client. Screens use ordinary request calls, and the refresh queue can share one refresh result among concurrent failures.
+
 **Limits and evidence.** The chain is Axios infrastructure and the refresh queue lives in the current client instance. There is no dedicated interceptor-order or refresh-race test in the academic suite. The repository also defines a Starlette `call_next` example in `RequestContextMiddleware`, which the current application does not register. [Active interceptors](../codeforge-frontend/src/lib/api.ts) · [Middleware definition](../app/core/middleware.py) · [App assembly](../app/main.py)
 
 ## Observer
@@ -271,5 +289,7 @@ sequenceDiagram
 ~~~
 
 **In use.** Creating a goal dispatches a notification. The open app shell refreshes goal state, which controls the onboarding experience. The publisher need not know which subscribers exist.
+
+**Advantages.** Goal mutations and app-shell refreshes stay decoupled. Components can subscribe when they mount and remove their listeners when they no longer need updates.
 
 **Limits and evidence.** Events reach listeners on that window, have no replay guarantee, and depend on shared event names. The setup flow was exercised with browser fixtures. The academic test suite has no isolated event-dispatch test. [Publisher](../codeforge-frontend/src/app/goals/new/page.tsx) · [Subscriber](../codeforge-frontend/src/components/layout/app-shell.tsx) · [Testing scope](TESTING.md)

@@ -20,9 +20,23 @@ Learners can submit code, explanations and project links. A commit or successful
 | Review the test evidence | [Testing, CI and database safety](docs/TESTING.md) |
 | Use the pinned submission | [Academic release](https://github.com/phosphy-ll/CodeForge/releases/tag/v1.0.0-academic) |
 
-[System](#system) · [Verification Lab preview](#verification-lab-preview) · [Local setup](#run-locally-on-windows) · [Release and deployment](#assessment-and-release-boundaries)
+[Architecture](#architecture) · [Design patterns](#design-patterns) · [Screenshots](#screenshots) · [Test results](#test-results) · [Local setup](#run-locally-on-windows)
 
-## System
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser[Next.js workspace] -->|Bearer JWT and JSON| API[FastAPI]
+    API --> Evidence[Evidence inspection]
+    API --> Review[Submission review]
+    API --> Workspace[Goals, plans and dashboard]
+    Evidence --> Strategy[VerificationService]
+    Review --> Strategy
+    Strategy -->|Read-only metadata| GitHub[GitHub API]
+    Strategy -->|Existing grading provider| AI[AI review]
+    Review --> DB[(PostgreSQL)]
+    Workspace --> DB
+```
 
 | Layer | Technology and responsibilities |
 | --- | --- |
@@ -32,11 +46,49 @@ Learners can submit code, explanations and project links. A commit or successful
 
 See [system architecture](docs/ARCHITECTURE.md), the [course-pattern inventory](docs/DESIGN_PATTERNS.md) and the [security boundaries](docs/SECURITY.md). [The public site](https://codeforgeapp.com/) is the product reference. Use the [academic branch](https://github.com/phosphy-ll/CodeForge/tree/CodeForge-V2_UI) to review the work in this README.
 
-## Verification Lab preview
+## Design patterns
+
+| Pattern | Implementation status | Role in CodeForge |
+| --- | --- | --- |
+| [Strategy](docs/DESIGN_PATTERNS.md#strategy) | Fully implemented | Selects one of four verification algorithms through a shared contract. |
+| [Adapter](docs/DESIGN_PATTERNS.md#adapter) | Fully implemented | Converts Strategy results to the existing submission review contract. |
+| [Facade](docs/DESIGN_PATTERNS.md#facade) | Fully implemented | Assembles goals, plans, rank and streak data for the dashboard endpoint. |
+| [State](docs/DESIGN_PATTERNS.md#state) | Partial | Applies review and feedback rules through explicit submission states. |
+| [Singleton](docs/DESIGN_PATTERNS.md#singleton) | Framework-based | Shares validated settings through a process-local cache. |
+| [Proxy](docs/DESIGN_PATTERNS.md#proxy) | Framework-based | Gates routed workspace content through the React auth guard. |
+| [Chain of Responsibility](docs/DESIGN_PATTERNS.md#chain-of-responsibility) | Framework-based | Composes Axios request and response handlers. |
+| [Observer](docs/DESIGN_PATTERNS.md#observer) | Framework-based | Uses browser events to refresh goal state in subscribed components. |
+
+## Screenshots
 
 ![Verification Lab with an isolated GitHub evidence fixture, task verification stays No and points stay zero](docs/images/verification-lab-fixture.png)
 
-The screenshot is from the local `CodeForge-V2_UI` browser check with fixture API responses. The [live strategy check](docs/TESTING.md#public-github-check) and [isolated staging scenario](docs/TESTING.md#isolated-postgresql-integration) provide separate runtime evidence.
+*Verification Lab distinguishes confirmed evidence from task grading. This capture uses an isolated API fixture.*
+
+<details>
+<summary>Public landing and authenticated workspace</summary>
+
+![Public CodeForge landing with the Backend roadmap preview](docs/images/landing.png)
+
+*Public landing at desktop width.*
+
+![Execution dashboard showing progress, daily proof and next actions using test data](docs/images/dashboard-fixture.png)
+
+*Execution dashboard using isolated test data.*
+
+</details>
+
+## Test results
+
+| Check | Result |
+| --- | --- |
+| Backend Strategy and review-state cases | 45 passed |
+| Frontend evidence contracts | 9 passed |
+| Isolated FastAPI, JWT and PostgreSQL integration | 1 scenario passed |
+| Alembic PostgreSQL regression cases | 4 passed |
+| TypeScript and Next.js production build | Passed |
+
+The [CI run for the release](https://github.com/phosphy-ll/CodeForge/actions/runs/48944879188) covers all 59 cases and the frontend build. The [test report](docs/TESTING.md) explains the fixtures, live GitHub checks and migration safeguards.
 
 ## Run locally on Windows
 
