@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import LogoutButton from "@/components/ui/logout-button";
 import { getMe } from "@/lib/user";
 import SidebarIcon from "@/components/layout/sidebar-icon";
-import { useTheme } from "@/components/theme/theme-provider";
+import ThemeLogo from "@/components/theme/theme-logo";
 
 const navSections = [
   {
@@ -54,7 +53,6 @@ type MeUser = {
 };
 
 export default function Sidebar() {
-  const { theme } = useTheme();
   const pathname = usePathname();
 
 
@@ -85,7 +83,7 @@ export default function Sidebar() {
   return (
     <aside className="cf-rail fixed inset-y-0 left-0 z-50 hidden w-48 flex-col border-r border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] md:flex">
       <Link href="/today" className="flex h-14 shrink-0 items-center gap-3 border-b border-[var(--cf-border)] px-5 font-bold">
-        <Image className="cf-brand-mark" src={theme === "dark" ? "/logo-dark.svg" : "/logo-light.svg"} alt="" width={25} height={25} /> CodeForge
+        <ThemeLogo className="cf-brand-mark" size={25} /> CodeForge
       </Link>
       <nav aria-label="Workspace" className="custom-sidebar-scroll flex-1 overflow-auto px-3 py-4">
         {navSections.map(section => (

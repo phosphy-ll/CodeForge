@@ -254,7 +254,7 @@ export default function QuizSessionPage() {
       <section className="cf-panel p-2">
         <div className="h-3 overflow-hidden rounded-full bg-[var(--cf-bg-secondary)]">
           <div
-            className="h-full rounded-full bg-[linear-gradient(90deg,#7C5CFF,#A78BFA,#C4B5FD)] transition-all duration-500"
+            className="h-full rounded-full bg-[image:var(--cf-progress)] transition-all duration-500"
             style={{
               width: `${progress}%`,
             }}
@@ -294,7 +294,7 @@ export default function QuizSessionPage() {
                   ].join(" ")}
                 >
                   <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                    <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+                    <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
                   </div>
 
                   <div className="relative flex items-center justify-between gap-4">

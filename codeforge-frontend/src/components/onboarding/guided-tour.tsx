@@ -403,7 +403,7 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
 
   if (preparingToday) {
     return (
-      <div className="fixed inset-0 z-[160] flex items-center justify-center bg-[#050509]/92 px-4 backdrop-blur-2xl">
+      <div className="fixed inset-0 z-[160] flex items-center justify-center bg-[var(--cf-backdrop)] px-4 backdrop-blur-2xl">
         <div className="w-full max-w-md rounded-xl border border-[var(--cf-primary)]/25 bg-[var(--cf-card)] p-7 text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl border border-[var(--cf-primary)]/30 bg-[var(--cf-primary)]/12">
             <Sparkles className="h-7 w-7 animate-pulse text-[var(--cf-accent)]" />
@@ -417,7 +417,7 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
             CodeForge is turning your roadmap into focused daily tasks.
           </p>
 
-          <div className="mt-6 h-2 overflow-hidden rounded-full bg-black/30">
+          <div className="mt-6 h-2 overflow-hidden rounded-full bg-shade/30">
             <div className="h-full w-2/3 animate-pulse rounded-full bg-[var(--cf-primary)]" />
           </div>
         </div>
@@ -433,7 +433,7 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
       <div
         className={[
           "pointer-events-none absolute inset-0 transition-all duration-300",
-          isGoalPage ? "bg-black/0" : "bg-black/18",
+          isGoalPage ? "bg-black/0" : "bg-shade/18",
         ].join(" ")}
       />
 
@@ -458,8 +458,8 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
         <div
           className="
             pointer-events-auto relative max-h-[36vh] overflow-y-auto rounded-xl
-            border border-white/12
-            bg-[rgba(18,18,28,0.68)]
+            border border-chrome/12
+            bg-[var(--cf-popup)]
             p-4 text-[var(--cf-text)]
 
             backdrop-blur-2xl
@@ -484,7 +484,7 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
               <button
                 type="button"
                 onClick={skip}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-[var(--cf-text-muted)] backdrop-blur-xl transition hover:text-[var(--cf-text)]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-chrome/10 bg-sheen/5 text-[var(--cf-text-muted)] backdrop-blur-xl transition hover:text-[var(--cf-text)]"
                 aria-label="Skip setup guide"
               >
                 <X size={17} />
@@ -496,7 +496,7 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
             </p>
 
             {hint ? (
-              <p className="mt-3 rounded-2xl border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-200">
+              <p className="mt-3 rounded-2xl border border-warning-line/20 bg-warning-fill/10 px-3 py-2 text-xs font-bold text-warning">
                 {hint}
               </p>
             ) : null}
@@ -509,7 +509,7 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
                     "h-2 flex-1 rounded-full transition",
                     index <= stepIndex
                       ? "bg-[var(--cf-primary)]"
-                      : "bg-black/35",
+                      : "bg-shade/35",
                   ].join(" ")}
                 />
               ))}
@@ -519,7 +519,7 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
               <button
                 type="button"
                 onClick={skip}
-                className="flex-1 rounded-2xl border border-white/10 bg-black/25 px-4 py-3 text-sm font-bold text-[var(--cf-text-secondary)] backdrop-blur-xl transition hover:text-[var(--cf-text)]"
+                className="flex-1 rounded-2xl border border-chrome/10 bg-shade/25 px-4 py-3 text-sm font-bold text-[var(--cf-text-secondary)] backdrop-blur-xl transition hover:text-[var(--cf-text)]"
               >
                 Skip
               </button>

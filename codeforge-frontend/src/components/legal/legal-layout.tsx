@@ -43,7 +43,7 @@ export function LegalLayout({
           <div className="cf-feature min-w-0 flex-1 p-5 sm:p-8">
             <Link
               href="/subscription"
-              className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-bold text-[var(--cf-text-secondary)] backdrop-blur-xl transition hover:border-[var(--cf-primary)]/40 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
+              className="inline-flex items-center gap-2 rounded-2xl border border-chrome/10 bg-sheen/[0.03] px-4 py-2 text-sm font-bold text-[var(--cf-text-secondary)] backdrop-blur-xl transition hover:border-[var(--cf-primary)]/40 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back
@@ -64,7 +64,7 @@ export function LegalLayout({
                 and data handling.
               </p>
 
-              <div className="mt-5 inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--cf-text-muted)]">
+              <div className="mt-5 inline-flex items-center rounded-full border border-chrome/10 bg-sheen/[0.03] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--cf-text-muted)]">
                 Last updated • {updatedAt}
               </div>
             </div>
@@ -88,7 +88,7 @@ export function LegalLayout({
                       aria-current={pathname === item.href ? "page" : undefined}
                       className="group flex items-center gap-3 rounded-2xl border border-transparent px-4 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/30 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
                     >
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] transition group-hover:border-[var(--cf-primary)]/30 group-hover:bg-[var(--cf-primary)]/10">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-chrome/10 bg-sheen/[0.03] transition group-hover:border-[var(--cf-primary)]/30 group-hover:bg-[var(--cf-primary)]/10">
                         <Icon className="h-4 w-4" />
                       </div>
 
@@ -108,7 +108,7 @@ export function LegalLayout({
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
-              className="shrink-0 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-[var(--cf-text-secondary)] backdrop-blur-xl transition hover:border-[var(--cf-primary)]/40 hover:text-[var(--cf-accent)]"
+              className="shrink-0 rounded-2xl border border-chrome/10 bg-sheen/[0.03] px-4 py-3 text-xs font-black uppercase tracking-[0.14em] text-[var(--cf-text-secondary)] backdrop-blur-xl transition hover:border-[var(--cf-primary)]/40 hover:text-[var(--cf-accent)]"
             >
               {item.label}
             </Link>
@@ -122,7 +122,7 @@ export function LegalLayout({
           </article>
 
           {/* footer */}
-          <footer className="mt-8 border-t border-white/10 pt-6">
+          <footer className="mt-8 border-t border-chrome/10 pt-6">
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <div>
                 <p className="text-sm font-black text-[var(--cf-text)]">

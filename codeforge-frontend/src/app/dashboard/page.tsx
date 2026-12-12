@@ -181,11 +181,11 @@ export default function DashboardPage() {
       <main className="space-y-6">
         <Header refreshing={refreshing} onRefresh={() => loadDashboard(true)} />
 
-        <section className="relative overflow-hidden rounded-xl border border-rose-400/20 bg-rose-500/10 p-8">
+        <section className="relative overflow-hidden rounded-xl border border-negative-line/20 bg-negative-fill/10 p-8">
 
 
           <div className="relative">
-            <AlertTriangle className="h-8 w-8 text-rose-200" />
+            <AlertTriangle className="h-8 w-8 text-negative" />
 
             <h2 className="mt-4 text-3xl font-black text-[var(--cf-text)]">
               Dashboard failed to load.
@@ -327,7 +327,7 @@ function Header({
         type="button"
         onClick={onRefresh}
         disabled={refreshing}
-        className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)] disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex items-center justify-center rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-4 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)] disabled:cursor-not-allowed disabled:opacity-60"
       >
         <RefreshCw
           className={[
@@ -363,7 +363,7 @@ function HeroPanel({
   return (
     <section className="relative overflow-hidden cf-feature p-5 md:p-8">
 
-      <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-emerald-300" />
+      <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-positive-line" />
 
       <div className="relative grid gap-8 xl:grid-cols-[1.15fr_0.85fr] xl:items-center">
         <div>
@@ -396,14 +396,14 @@ function HeroPanel({
             <button
               type="button"
               onClick={onOpenCoach}
-              className="rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
+              className="rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
             >
               AI Coach
             </button>
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-black/20 p-5 backdrop-blur-xl">
+        <div className="rounded-xl border border-chrome/10 bg-shade/20 p-5 backdrop-blur-xl">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-accent)]">
@@ -453,12 +453,12 @@ function PressureBanner({
   onOpenToday: () => void;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-xl border border-amber-400/25 bg-amber-400/10 p-6">
+    <section className="relative overflow-hidden rounded-xl border border-warning-line/25 bg-warning-fill/10 p-6">
 
 
       <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <div className="flex items-start gap-4">
-          <ShieldAlert className="mt-1 h-6 w-6 shrink-0 text-amber-300" />
+          <ShieldAlert className="mt-1 h-6 w-6 shrink-0 text-warning" />
 
           <div>
             <h2 className="text-xl font-black text-[var(--cf-text)]">
@@ -478,7 +478,7 @@ function PressureBanner({
         <button
           type="button"
           onClick={onOpenToday}
-          className="rounded-2xl border border-amber-300/25 bg-amber-300/10 px-5 py-3 text-sm font-black text-amber-100 transition hover:bg-amber-300/15"
+          className="rounded-2xl border border-warning-line/25 bg-warning-fill/10 px-5 py-3 text-sm font-black text-warning transition hover:bg-warning-fill/15"
         >
           Clear pressure
         </button>
@@ -589,7 +589,7 @@ function NextExecutionCard({
               <button
                 type="button"
                 onClick={onOpenToday}
-                className="rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
+                className="rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
               >
                 View daily plan
               </button>
@@ -771,7 +771,7 @@ function ExecutionChainCard({
         <button
           type="button"
           onClick={onOpenToday}
-          className="rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-2 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
+          className="rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-4 py-2 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:text-[var(--cf-accent)]"
         >
           Open Today
         </button>
@@ -792,7 +792,7 @@ function ExecutionChainCard({
                   task.status === "verified"
                     ? "cf-verified"
                     : task.is_required
-                    ? "border-amber-300/25 bg-amber-300/10 text-amber-200"
+                    ? "border-warning-line/25 bg-warning-fill/10 text-warning"
                     : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]",
                 ].join(" ")}
               >
@@ -836,7 +836,7 @@ function ProgressOrb({ progress }: { progress: number }) {
     <div
       className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full p-[3px]"
       style={{
-        background: `conic-gradient(rgb(168 85 247) ${progress}%, rgba(255,255,255,0.08) 0)`,
+        background: `conic-gradient(var(--cf-progress-fill) ${progress}%, var(--cf-progress-track) 0)`,
       }}
     >
       <div className="flex h-full w-full items-center justify-center rounded-full bg-[var(--cf-bg)]">
@@ -850,7 +850,7 @@ function ProgressOrb({ progress }: { progress: number }) {
 
 function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.035] px-3 py-3">
+    <div className="rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-3 py-3">
       <p className="text-[11px] text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-lg font-black text-[var(--cf-text)]">{value}</p>
     </div>
@@ -872,9 +872,9 @@ function StatCard({
 }) {
   const toneClass =
     tone === "gold"
-      ? "border-amber-300/25 bg-amber-300/10 text-amber-200"
+      ? "border-warning-line/25 bg-warning-fill/10 text-warning"
       : tone === "hot"
-      ? "border-orange-300/25 bg-orange-400/10 text-orange-200"
+      ? "border-warning-line/25 bg-warning-fill/10 text-warning"
       : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]";
 
   return (
@@ -994,9 +994,9 @@ function StatusRow({
     <div className="flex items-center justify-between gap-4 cf-inset rounded-2xl border p-4">
       <div className="flex items-center gap-3">
         {good ? (
-          <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+          <CheckCircle2 className="h-4 w-4 text-positive" />
         ) : (
-          <AlertTriangle className="h-4 w-4 text-amber-300" />
+          <AlertTriangle className="h-4 w-4 text-warning" />
         )}
 
         <p className="text-sm font-bold text-[var(--cf-text-secondary)]">
@@ -1020,9 +1020,9 @@ function BadgeSoft({
     tone === "green"
       ? "cf-verified"
       : tone === "amber"
-      ? "border-amber-300/25 bg-amber-300/10 text-amber-200"
+      ? "border-warning-line/25 bg-warning-fill/10 text-warning"
       : tone === "rose"
-      ? "border-rose-400/25 bg-rose-500/10 text-rose-200"
+      ? "border-negative-line/25 bg-negative-fill/10 text-negative"
       : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]";
 
   return (

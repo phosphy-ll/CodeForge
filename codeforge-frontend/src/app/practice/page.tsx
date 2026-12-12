@@ -349,7 +349,7 @@ function DrillCard({
       ].join(" ")}
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
       </div>
 
       <div className="relative">
@@ -367,7 +367,7 @@ function DrillCard({
           {drill.description}
         </p>
 
-        <div className="mt-4 rounded-2xl border border-[var(--cf-border)] bg-black/10 p-4">
+        <div className="mt-4 rounded-2xl border border-[var(--cf-border)] bg-shade/10 p-4">
           <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--cf-text-muted)]">
             Generated because
           </p>
@@ -462,7 +462,7 @@ function LearnPanel({
 
 function MiniList({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-black/10 p-5">
+    <div className="rounded-xl border border-[var(--cf-border)] bg-shade/10 p-5">
       <h3 className="font-black text-[var(--cf-text)]">{title}</h3>
 
       <div className="mt-4 space-y-2">
@@ -485,7 +485,7 @@ function MiniList({ title, items }: { title: string; items: string[] }) {
 
 function InfoBlock({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-xl border border-[var(--cf-border)] bg-black/10 p-5">
+    <div className="rounded-xl border border-[var(--cf-border)] bg-shade/10 p-5">
       <h3 className="font-black text-[var(--cf-text)]">{title}</h3>
       <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-[var(--cf-text-secondary)]">
         {text || "No data."}
@@ -524,7 +524,7 @@ function Badge({
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );
@@ -543,29 +543,29 @@ function PracticeSkeleton() {
 function getTierConfig(tier: string) {
   if (tier === "high") {
     return {
-      cardClass: "border-rose-500/25 bg-rose-500/10",
-      badgeClass: "border-rose-500/25 bg-rose-500/10 text-rose-300",
+      cardClass: "border-negative-line/25 bg-negative-fill/10",
+      badgeClass: "border-negative-line/25 bg-negative-fill/10 text-negative",
     };
   }
 
   if (tier === "medium") {
     return {
-      cardClass: "border-amber-500/25 bg-amber-500/10",
-      badgeClass: "border-amber-500/25 bg-amber-500/10 text-amber-300",
+      cardClass: "border-warning-line/25 bg-warning-fill/10",
+      badgeClass: "border-warning-line/25 bg-warning-fill/10 text-warning",
     };
   }
 
   if (tier === "good") {
     return {
-      cardClass: "border-emerald-500/20 bg-emerald-500/8",
+      cardClass: "border-positive-line/20 bg-positive-fill/8",
       badgeClass: "cf-verified",
     };
   }
 
   if (tier === "master") {
     return {
-      cardClass: "border-yellow-400/25 bg-yellow-400/8",
-      badgeClass: "border-yellow-400/30 bg-yellow-400/10 text-yellow-300",
+      cardClass: "border-warning-line/25 bg-warning-fill/8",
+      badgeClass: "border-warning-line/30 bg-warning-fill/10 text-warning",
     };
   }
 

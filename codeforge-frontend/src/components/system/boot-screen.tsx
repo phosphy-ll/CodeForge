@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Sparkles } from "lucide-react";
+import ThemeLogo from "@/components/theme/theme-logo";
 
 type BootScreenMode = "boot" | "today-plan";
 
@@ -127,11 +128,7 @@ export default function BootScreen({
             {mode === "today-plan" ? (
               <Sparkles className="h-7 w-7 animate-pulse text-[var(--cf-accent)]" />
             ) : (
-              <img
-                src="/logo-dark.svg"
-                alt="CodeForge"
-                className="h-10 w-10 object-contain"
-              />
+              <ThemeLogo size={40} className="object-contain" />
             )}
           </div>
 
@@ -198,7 +195,7 @@ export default function BootScreen({
 
             <div className="h-3 overflow-hidden rounded-full border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-300 transition-all duration-500"
+                className="h-full rounded-full bg-[image:var(--cf-progress-brand)] transition-all duration-500"
                 style={{ width: `${progress}%` }}
               />
             </div>

@@ -571,8 +571,8 @@ function SubmissionCard({
       ) : null}
 
       {submission.status !== "verified" && submission.why_not_verified ? (
-        <div className="mt-4 rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4">
-          <p className="text-sm font-black text-amber-300">Why not verified</p>
+        <div className="mt-4 rounded-2xl border border-warning-line/20 bg-warning-fill/10 p-4">
+          <p className="text-sm font-black text-warning">Why not verified</p>
           <p className="mt-2 text-sm leading-7 text-[var(--cf-text-secondary)]">
             {submission.why_not_verified}
           </p>
@@ -622,15 +622,15 @@ function PrecheckCard({ data }: { data: Precheck }) {
       className={[
         "rounded-xl border p-5",
         danger
-          ? "border-amber-500/25 bg-amber-500/10"
-          : "border-emerald-500/20 bg-emerald-500/10",
+          ? "border-warning-line/25 bg-warning-fill/10"
+          : "border-positive-line/20 bg-positive-fill/10",
       ].join(" ")}
     >
       <div className="flex items-center gap-3">
         {danger ? (
-          <AlertTriangle className="h-5 w-5 text-amber-300" />
+          <AlertTriangle className="h-5 w-5 text-warning" />
         ) : (
-          <CheckCircle2 className="h-5 w-5 text-emerald-300" />
+          <CheckCircle2 className="h-5 w-5 text-positive" />
         )}
         <h3 className="text-lg font-black text-[var(--cf-text)]">
           Precheck result
@@ -733,9 +733,9 @@ function StatusBadge({ status }: { status: string }) {
     status === "verified"
       ? "cf-verified"
       : status === "needs_revision" || status === "failed"
-      ? "border-amber-500/25 bg-amber-500/10 text-amber-300"
+      ? "border-warning-line/25 bg-warning-fill/10 text-warning"
       : status === "submitted"
-      ? "border-cyan-500/25 bg-cyan-500/10 text-cyan-300"
+      ? "border-info-line/25 bg-info-fill/10 text-info"
       : status === "locked"
       ? "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-muted)]"
       : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]";
@@ -749,7 +749,7 @@ function StatusBadge({ status }: { status: string }) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );

@@ -19,22 +19,22 @@ export default function StreakProgressBar({
       <div className="relative">
         {/* MARKERS */}
         <div className="relative mb-2 h-4">
-          <span className="absolute left-1/3 -translate-x-1/2 text-[10px] font-bold uppercase tracking-[0.25em] text-white/35">
+          <span className="absolute left-1/3 -translate-x-1/2 text-[10px] font-bold uppercase tracking-[0.25em] text-ink-quiet">
             +1
           </span>
 
-          <span className="absolute right-0 text-[10px] font-bold uppercase tracking-[0.25em] text-white/35">
+          <span className="absolute right-0 text-[10px] font-bold uppercase tracking-[0.25em] text-ink-quiet">
             +2
           </span>
         </div>
 
         {/* BAR */}
-        <div className="relative h-10 overflow-hidden rounded-full border border-white/10 bg-white/[0.03] p-[4px] backdrop-blur-xl">
+        <div className="relative h-10 overflow-hidden rounded-full border border-chrome/10 bg-sheen/[0.03] p-[4px] backdrop-blur-xl">
           {/* glass bg */}
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02)_45%,rgba(255,255,255,0.06))]" />
 
           {/* 100 marker */}
-          <div className="absolute left-1/3 top-0 z-20 h-full w-px bg-white/20" />
+          <div className="absolute left-1/3 top-0 z-20 h-full w-px bg-sheen/20" />
 
           {/* progress */}
           <div
@@ -46,8 +46,8 @@ export default function StreakProgressBar({
               width: `${totalPercent}%`,
               background:
                 safeCurrent < 100
-                  ? "linear-gradient(90deg,#A78BFA,#C4B5FD,#DDD6FE)"
-                  : "linear-gradient(90deg,#8B5CF6,#A855F7,#C084FC)",
+                  ? "var(--cf-progress-secured)"
+                  : "var(--cf-progress-bonus)",
               boxShadow:
                 safeCurrent < 100
                   ? "0 0 24px rgba(196,181,253,0.35)"
@@ -62,7 +62,7 @@ export default function StreakProgressBar({
                   h-[180%]
                   w-[35%]
                   rotate-12
-                  bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.45),transparent)]
+                  bg-[image:var(--cf-progress-glint)]
                   blur-lg
                   animate-[glassFlow_2.8s_linear_infinite]
                 "
@@ -70,7 +70,7 @@ export default function StreakProgressBar({
             </div>
 
             {/* gloss */}
-            <div className="absolute inset-0 rounded-full bg-[linear-gradient(180deg,rgba(255,255,255,0.30),rgba(255,255,255,0.08)_45%,rgba(255,255,255,0.18))]" />
+            <div className="absolute inset-0 rounded-full bg-[image:var(--cf-progress-gloss)]" />
           </div>
         </div>
 
@@ -79,13 +79,13 @@ export default function StreakProgressBar({
           <div className="flex items-center gap-2">
             <div
               className={`h-2 w-2 rounded-full ${
-                secured ? "bg-violet-400" : "bg-white/20"
+                secured ? "bg-special-line" : "bg-sheen/20"
               }`}
             />
 
             <span
               className={
-                secured ? "text-violet-200" : "text-white/35"
+                secured ? "text-special" : "text-ink-quiet"
               }
             >
               Base streak secured
@@ -95,13 +95,13 @@ export default function StreakProgressBar({
           <div className="flex items-center gap-2">
             <div
               className={`h-2 w-2 rounded-full ${
-                bonus ? "bg-fuchsia-400" : "bg-white/20"
+                bonus ? "bg-highlight-line" : "bg-sheen/20"
               }`}
             />
 
             <span
               className={
-                bonus ? "text-fuchsia-200" : "text-white/35"
+                bonus ? "text-highlight" : "text-ink-quiet"
               }
             >
               Bonus streak
@@ -112,7 +112,7 @@ export default function StreakProgressBar({
 
       {/* bottom numbers */}
       <div className="flex items-center justify-between">
-        <p className="text-sm text-white/45">
+        <p className="text-sm text-ink-quiet">
           {safeCurrent < 100
             ? `${100 - safeCurrent} pts until streak`
             : safeCurrent < 300
@@ -120,7 +120,7 @@ export default function StreakProgressBar({
             : "Maximum streak bonus secured"}
         </p>
 
-        <p className="text-xl font-black text-white">
+        <p className="text-xl font-black text-ink-strong">
           {safeCurrent}/300
         </p>
       </div>

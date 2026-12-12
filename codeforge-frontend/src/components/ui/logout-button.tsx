@@ -25,7 +25,7 @@ export default function LogoutButton({
         onClick={() => setConfirmOpen(true)}
         className={
           mobile
-            ? "mt-4 flex w-full items-center justify-center gap-3 rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-4 text-sm font-bold text-rose-300 transition-all duration-300 hover:bg-rose-500/20 active:scale-[0.98]"
+            ? "mt-4 flex w-full items-center justify-center gap-3 rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-4 text-sm font-bold text-negative transition-all duration-300 hover:bg-negative-fill/20 active:scale-[0.98]"
             : "flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] px-4 py-3 text-sm font-semibold text-[var(--cf-text)] transition-all duration-200 hover:border-[var(--cf-primary)]/40 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
         }
       >
@@ -34,6 +34,7 @@ export default function LogoutButton({
       </button>
 
       <div
+        inert={!confirmOpen}
         className={[
           "fixed inset-0 z-[120] flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm transition-all duration-300",
           confirmOpen
@@ -49,7 +50,7 @@ export default function LogoutButton({
               : "translate-y-4 scale-[0.96] opacity-0",
           ].join(" ")}
         >
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-rose-500/20 bg-rose-500/10 text-rose-300">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-negative-line/20 bg-negative-fill/10 text-negative">
             <LogOut className="h-6 w-6" />
           </div>
 
@@ -73,7 +74,7 @@ export default function LogoutButton({
             <button
               type="button"
               onClick={handleLogout}
-              className="flex-1 rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm font-bold text-rose-300 transition hover:bg-rose-500/20"
+              className="flex-1 rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm font-bold text-negative transition hover:bg-negative-fill/20"
             >
               Logout
             </button>

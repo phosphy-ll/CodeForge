@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../components/layout/theme.css";
 
 :root,
 html[data-theme="dark"] {
@@ -16,24 +17,6 @@ html[data-theme="dark"] {
   --cf-text-muted: #6b6b7a;
 
   --cf-glow: rgba(124, 92, 255, 0.35);
-}
-
-html[data-theme="light"] {
-  --cf-bg: #f6f6fb;
-  --cf-bg-secondary: #eeeeF7;
-  --cf-card: #ffffff;
-  --cf-border: #e4e4ef;
-
-  --cf-primary: #7C5CFF;
-  --cf-primary-strong: #6A48FF;
-  --cf-primary-soft: #AFA0FF;
-  --cf-ai: #0891b2;
-
-  --cf-text: #0a0a0f;
-  --cf-text-secondary: #5c5c70;
-  --cf-text-muted: #7a7a8d;
-
-  --cf-glow: rgba(124, 92, 255, 0.18);
 }
 
 html,
@@ -177,7 +160,6 @@ textarea {
   --cf-accent: #bbaaff;
   --cf-glow: transparent;
 }
-html[data-theme="light"] { --cf-accent: #5535ac; --cf-text-muted: #575e69; --cf-glow: transparent; }
 body { font-family: system-ui, sans-serif; }
 :focus-visible { outline: 3px solid var(--cf-accent); outline-offset: 3px; }
 .cf-skip { position: fixed; top: .5rem; left: .5rem; z-index: 100; padding: .7rem; background: var(--cf-card); transform: translateY(-150%); }

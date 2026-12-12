@@ -166,7 +166,7 @@ export default function AchievementsPage() {
 
         <div className="relative mt-7 h-4 overflow-hidden rounded-full bg-[var(--cf-bg-secondary)]">
           <div
-            className="h-full rounded-full bg-[linear-gradient(90deg,#7C5CFF,#A78BFA,#C4B5FD)] transition-all duration-700"
+            className="h-full rounded-full bg-[image:var(--cf-progress)] transition-all duration-700"
             style={{ width: `${completionPercent}%` }}
           />
         </div>
@@ -229,14 +229,14 @@ function AchievementCard({
       className={[
         "group relative overflow-hidden rounded-xl border p-6 transition-all duration-300",
         item.is_completed
-          ? "border-[var(--cf-primary)]/35 bg-[linear-gradient(135deg,rgba(124,92,255,0.16),rgba(17,17,26,0.96))]"
+          ? "border-[var(--cf-primary)]/35 bg-[linear-gradient(135deg,rgba(124,92,255,0.16),var(--cf-tinted-surface))]"
           : "border-[var(--cf-border)] bg-[var(--cf-card)] opacity-75",
       ].join(" ")}
     >
 
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
       </div>
 
       <div className="relative">
@@ -300,7 +300,7 @@ function AchievementCard({
               className={[
                 "h-full rounded-full transition-all duration-700",
                 item.is_completed
-                  ? "bg-[linear-gradient(90deg,#7C5CFF,#A78BFA,#C4B5FD)]"
+                  ? "bg-[image:var(--cf-progress)]"
                   : "bg-[rgba(124,92,255,0.35)]",
               ].join(" ")}
               style={{ width: `${item.progress_percent}%` }}
@@ -334,7 +334,7 @@ function MetricCard({
 
 function Detail({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-black/15 p-4">
+    <div className="rounded-2xl border border-[var(--cf-border)] bg-shade/15 p-4">
       <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
         {label}
       </p>
@@ -378,7 +378,7 @@ function EmptyState({ title, text }: { title: string; text: string }) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );

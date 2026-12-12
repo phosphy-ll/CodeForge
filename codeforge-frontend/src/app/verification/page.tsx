@@ -78,7 +78,7 @@ export default function VerificationPage() {
   const confirmed = result?.evidence_confirmed === true;
   const needsReview = result?.state === "requires_review";
   const StatusIcon = confirmed ? CheckCircle2 : needsReview ? Clock : AlertTriangle;
-  const statusColor = confirmed ? "text-[var(--cf-mint)]" : needsReview ? "text-amber-400" : "text-[var(--cf-text)]";
+  const statusColor = confirmed ? "text-[var(--cf-mint)]" : needsReview ? "text-warning" : "text-[var(--cf-text)]";
   const repository = typeof result?.details.repository === "string" ? result.details.repository : null;
   const commit = typeof result?.details.commit === "string" ? result.details.commit : null;
   const returnedRun = typeof result?.details.run_id === "number" ? result.details.run_id : null;
@@ -156,8 +156,8 @@ export default function VerificationPage() {
           <h2 className="mt-2 text-2xl font-black text-[var(--cf-text)]">Verification result</h2>
 
           {error ? (
-            <div role="alert" className="mt-5 flex items-start gap-3 rounded-2xl border border-red-500/35 bg-red-500/10 p-4">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
+            <div role="alert" className="mt-5 flex items-start gap-3 rounded-2xl border border-negative-line/35 bg-negative-fill/10 p-4">
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-negative" />
               <div><p className="font-bold text-[var(--cf-text)]">Check not completed</p><p className="mt-1 text-sm leading-6 text-[var(--cf-text-secondary)]">{error}</p></div>
             </div>
           ) : result ? (
@@ -188,7 +188,7 @@ export default function VerificationPage() {
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <div className="cf-inset rounded-2xl border p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--cf-text-muted)]">Evidence confirmed</p>
-              <p className={"mt-2 text-2xl font-black " + (confirmed ? "text-emerald-400" : "text-[var(--cf-text)]")}>{result ? (confirmed ? "Yes" : "No") : "—"}</p>
+              <p className={"mt-2 text-2xl font-black " + (confirmed ? "text-positive" : "text-[var(--cf-text)]")}>{result ? (confirmed ? "Yes" : "No") : "—"}</p>
             </div>
             <div className="cf-inset rounded-2xl border p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--cf-text-muted)]">Task verified</p>

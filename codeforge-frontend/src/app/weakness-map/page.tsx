@@ -242,8 +242,8 @@ export default function WeaknessMapPage() {
                     className={[
                       "group relative overflow-hidden rounded-2xl border px-5 py-3 text-sm font-black backdrop-blur-xl transition-all duration-300",
                       active
-                        ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.20),rgba(124,92,255,0.08))] text-[var(--cf-text)]"
-                        : "border-[var(--cf-border)] bg-white/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-white/[0.045] hover:text-[var(--cf-text)]",
+                        ? "border-[var(--cf-primary)]/40 bg-[image:var(--cf-selected-wash)] text-[var(--cf-text)]"
+                        : "border-[var(--cf-border)] bg-sheen/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-sheen/[0.045] hover:text-[var(--cf-text)]",
                     ].join(" ")}
                   >
                     <span className="relative z-10">
@@ -254,7 +254,7 @@ export default function WeaknessMapPage() {
                     </span>
 
                     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                      <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+                      <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
                     </div>
                   </button>
                 );
@@ -407,7 +407,7 @@ function WeaknessCard({
       ].join(" ")}
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
       </div>
 
       <div className="relative flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
@@ -451,8 +451,8 @@ function WeaknessCard({
               ].join(" ")}
               style={{ width: `${Math.max(item.percent, 4)}%` }}
             >
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.34),rgba(255,255,255,0.06)_45%,rgba(255,255,255,0.16))]" />
-              <div className="absolute -left-1/2 top-[-50%] h-[200%] w-[45%] rotate-12 animate-[glassFlow_2.8s_linear_infinite] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent)] blur-md" />
+              <div className="absolute inset-0 bg-[image:var(--cf-progress-gloss)]" />
+              <div className="absolute -left-1/2 top-[-50%] h-[200%] w-[45%] rotate-12 animate-[glassFlow_2.8s_linear_infinite] bg-[image:var(--cf-progress-glint)] blur-md" />
             </div>
           </div>
         </div>
@@ -519,7 +519,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );
@@ -554,9 +554,9 @@ function getTierConfig(tier: WeaknessTier): TierConfig {
       shortLabel: "High",
       description: "blocking progress",
       icon: <Flame className="h-4 w-4" />,
-      cardClass: "border-rose-500/25 bg-rose-500/10",
-      badgeClass: "border-rose-500/25 bg-rose-500/10 text-rose-300",
-      barClass: "bg-[linear-gradient(90deg,#F43F5E,#FB7185)]",
+      cardClass: "border-negative-line/25 bg-negative-fill/10",
+      badgeClass: "border-negative-line/25 bg-negative-fill/10 text-negative",
+      barClass: "bg-[image:var(--cf-progress-negative)]",
       priority: 1,
     },
     medium: {
@@ -565,9 +565,9 @@ function getTierConfig(tier: WeaknessTier): TierConfig {
       shortLabel: "Medium",
       description: "unstable skill",
       icon: <AlertTriangle className="h-4 w-4" />,
-      cardClass: "border-amber-500/25 bg-amber-500/10",
-      badgeClass: "border-amber-500/25 bg-amber-500/10 text-amber-300",
-      barClass: "bg-[linear-gradient(90deg,#F59E0B,#FBBF24)]",
+      cardClass: "border-warning-line/25 bg-warning-fill/10",
+      badgeClass: "border-warning-line/25 bg-warning-fill/10 text-warning",
+      barClass: "bg-[image:var(--cf-progress-warning)]",
       priority: 2,
     },
     low: {
@@ -579,7 +579,7 @@ function getTierConfig(tier: WeaknessTier): TierConfig {
       cardClass: "border-[var(--cf-border)] bg-[var(--cf-card)]",
       badgeClass:
         "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]",
-      barClass: "bg-[linear-gradient(90deg,#7C5CFF,#A78BFA,#C4B5FD)]",
+      barClass: "bg-[image:var(--cf-progress)]",
       priority: 3,
     },
     good: {
@@ -588,9 +588,9 @@ function getTierConfig(tier: WeaknessTier): TierConfig {
       shortLabel: "Good",
       description: "stable skill",
       icon: <Sparkles className="h-4 w-4" />,
-      cardClass: "border-emerald-500/20 bg-emerald-500/8",
+      cardClass: "border-positive-line/20 bg-positive-fill/8",
       badgeClass: "cf-verified",
-      barClass: "bg-[linear-gradient(90deg,#10B981,#34D399)]",
+      barClass: "bg-[image:var(--cf-progress-positive)]",
       priority: 4,
     },
     master: {
@@ -599,9 +599,9 @@ function getTierConfig(tier: WeaknessTier): TierConfig {
       shortLabel: "Master",
       description: "strong and stable",
       icon: <Award className="h-4 w-4" />,
-      cardClass: "border-yellow-400/25 bg-yellow-400/8",
-      badgeClass: "border-yellow-400/30 bg-yellow-400/10 text-yellow-300",
-      barClass: "bg-[linear-gradient(90deg,#F59E0B,#FDE68A)]",
+      cardClass: "border-warning-line/25 bg-warning-fill/8",
+      badgeClass: "border-warning-line/30 bg-warning-fill/10 text-warning",
+      barClass: "bg-[image:var(--cf-progress-unrated)]",
       priority: 5,
     },
   };

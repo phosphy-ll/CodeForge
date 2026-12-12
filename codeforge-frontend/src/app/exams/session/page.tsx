@@ -375,7 +375,7 @@ export default function ExamSessionPage() {
                   onChange={(event) => setContentCode(event.target.value)}
                   rows={10}
                   placeholder="Paste your code here..."
-                  className="mt-3 w-full resize-none rounded-2xl border border-[var(--cf-border)] bg-black/25 px-5 py-4 font-mono text-sm leading-7 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[rgba(124,92,255,0.35)] hover:scrollbar-thumb-[rgba(167,139,250,0.55)]"
+                  className="mt-3 w-full resize-none rounded-2xl border border-[var(--cf-border)] bg-shade/25 px-5 py-4 font-mono text-sm leading-7 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-[rgba(124,92,255,0.35)] hover:scrollbar-thumb-[rgba(167,139,250,0.55)]"
                 />
               </div>
             </div>
@@ -589,7 +589,7 @@ function Label({ children }: { children: React.ReactNode }) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );

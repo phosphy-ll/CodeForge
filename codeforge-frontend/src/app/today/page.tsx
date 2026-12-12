@@ -238,8 +238,8 @@ export default function TodayPage() {
           </div>
         </section>
       ) : (
-        <section className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-7">
-          <h2 className="text-2xl font-black text-emerald-300">
+        <section className="rounded-xl border border-positive-line/20 bg-positive-fill/10 p-7">
+          <h2 className="text-2xl font-black text-positive">
             No executable tasks left.
           </h2>
           <p className="mt-3 text-sm text-[var(--cf-text-secondary)]">
@@ -272,16 +272,16 @@ export default function TodayPage() {
         className={[
           "rounded-xl border p-6",
           stats.missingPoints > 0
-            ? "border-amber-500/20 bg-amber-500/8"
-            : "border-emerald-500/20 bg-emerald-500/8",
+            ? "border-warning-line/20 bg-warning-fill/8"
+            : "border-positive-line/20 bg-positive-fill/8",
         ].join(" ")}
       >
         <div className="flex items-start gap-4">
           <div className="cf-inset rounded-2xl border p-3">
             {stats.missingPoints > 0 ? (
-              <ShieldAlert className="h-6 w-6 text-amber-300" />
+              <ShieldAlert className="h-6 w-6 text-warning" />
             ) : (
-              <CheckCircle2 className="h-6 w-6 text-emerald-300" />
+              <CheckCircle2 className="h-6 w-6 text-positive" />
             )}
           </div>
 
@@ -431,11 +431,11 @@ function DailyTaskCard({
       className={[
         "group rounded-xl border bg-[var(--cf-card)] p-5 transition-all duration-300",
         verified
-          ? "border-emerald-500/20 bg-emerald-500/8"
+          ? "border-positive-line/20 bg-positive-fill/8"
           : needsRevision
-          ? "border-amber-500/25 bg-amber-500/8"
+          ? "border-warning-line/25 bg-warning-fill/8"
           : submitted
-          ? "border-cyan-500/20 bg-cyan-500/8"
+          ? "border-info-line/20 bg-info-fill/8"
           : "border-[var(--cf-border)] hover:border-[var(--cf-primary)]/35 hover:shadow-[0_18px_50px_var(--cf-glow)]",
       ].join(" ")}
     >
@@ -518,9 +518,9 @@ function StatusBadge({ status }: { status: string }) {
     status === "verified"
       ? "cf-verified"
       : status === "needs_revision" || status === "failed"
-      ? "border-amber-500/25 bg-amber-500/10 text-amber-300"
+      ? "border-warning-line/25 bg-warning-fill/10 text-warning"
       : status === "submitted"
-      ? "border-cyan-500/25 bg-cyan-500/10 text-cyan-300"
+      ? "border-info-line/25 bg-info-fill/10 text-info"
       : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)]";
 
   return (
@@ -548,7 +548,7 @@ function EmptyCard({ text }: { text: string }) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );

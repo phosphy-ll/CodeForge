@@ -366,7 +366,7 @@ export default function NewGoalPage() {
       <section className="cf-panel p-2">
         <div className="h-3 overflow-hidden rounded-full bg-[var(--cf-bg-secondary)]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-violet-500 via-violet-400 to-fuchsia-300 transition-all duration-700"
+            className="h-full rounded-full bg-[image:var(--cf-progress-brand)] transition-all duration-700"
             style={{ width: `${(step / TOTAL_STEPS) * 100}%` }}
           />
         </div>
@@ -592,11 +592,11 @@ function StepTimeline({
           </p>
 
           {tooAggressive ? (
-            <div className="mt-5 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-4 text-sm leading-7 text-amber-200">
+            <div className="mt-5 rounded-2xl border border-warning-line/25 bg-warning-fill/10 p-4 text-sm leading-7 text-warning">
               This timeline is ambitious. Expect a faster pace and more weekly workload.
             </div>
           ) : (
-            <div className="mt-5 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm leading-7 text-emerald-200">
+            <div className="mt-5 rounded-2xl border border-positive-line/20 bg-positive-fill/10 p-4 text-sm leading-7 text-positive">
               This timeline gives you enough room to build steady long-term consistency.
             </div>
           )}
@@ -641,7 +641,7 @@ function StepTimeline({
               step={1}
               value={months}
               onChange={(event) => updateMonths(Number(event.target.value))}
-              className="mt-5 w-full accent-violet-500"
+              className="mt-5 w-full accent-special-fill"
             />
 
             <div className="mt-2 flex justify-between text-xs text-[var(--cf-text-muted)]">
@@ -754,12 +754,12 @@ function OptionGrid<T extends string>({
               className={[
                 "group relative overflow-hidden rounded-2xl border p-3 text-left backdrop-blur-xl transition-all duration-300 md:rounded-3xl md:p-5",
                 active
-                  ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),rgba(124,92,255,0.08))] text-[var(--cf-text)]"
-                  : "border-[var(--cf-border)] bg-white/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-white/[0.045] hover:text-[var(--cf-text)]",
+                  ? "border-[var(--cf-primary)]/40 bg-[image:var(--cf-selected-wash)] text-[var(--cf-text)]"
+                  : "border-[var(--cf-border)] bg-sheen/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-sheen/[0.045] hover:text-[var(--cf-text)]",
               ].join(" ")}
             >
               <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+                <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
               </div>
 
               <div className="relative">
@@ -820,12 +820,12 @@ function LanguageSelector({
               className={[
                 "group relative overflow-hidden rounded-2xl border p-3 text-left backdrop-blur-xl transition-all duration-300 md:rounded-3xl md:p-5",
                 active
-                  ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),rgba(124,92,255,0.08))] text-[var(--cf-text)]"
-                  : "border-[var(--cf-border)] bg-white/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-white/[0.045] hover:text-[var(--cf-text)]",
+                  ? "border-[var(--cf-primary)]/40 bg-[image:var(--cf-selected-wash)] text-[var(--cf-text)]"
+                  : "border-[var(--cf-border)] bg-sheen/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-sheen/[0.045] hover:text-[var(--cf-text)]",
               ].join(" ")}
             >
               <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+                <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
               </div>
 
               <div className="relative">
@@ -917,7 +917,7 @@ function Label({ children }: { children: React.ReactNode }) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );

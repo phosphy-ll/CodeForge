@@ -105,7 +105,7 @@ export default function LeaderboardPage() {
           type="button"
           onClick={() => loadLeaderboard(period)}
           disabled={loading}
-          className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center justify-center rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-4 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <RefreshCw
             className={[
@@ -121,7 +121,7 @@ export default function LeaderboardPage() {
 
       <section className="relative overflow-hidden cf-feature p-5 md:p-8">
 
-        <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-emerald-300" />
+        <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-positive-line" />
 
         <div className="relative grid gap-8 xl:grid-cols-[1.15fr_0.85fr] xl:items-center">
           <div>
@@ -153,7 +153,7 @@ export default function LeaderboardPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-black/20 p-5 backdrop-blur-xl">
+          <div className="rounded-xl border border-chrome/10 bg-shade/20 p-5 backdrop-blur-xl">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-accent)]">
@@ -304,16 +304,16 @@ function LeaderboardCard({
       className={[
         "group relative overflow-hidden rounded-xl border p-5 transition-all duration-300 hover:-translate-y-0.5 md:p-6",
         isCurrentUser
-          ? "border-[var(--cf-primary)]/45 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),rgba(17,17,26,0.96))]"
+          ? "border-[var(--cf-primary)]/45 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),var(--cf-tinted-surface))]"
           : index < 3
-          ? "border-[var(--cf-primary)]/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.10),rgba(17,17,26,0.96))]"
+          ? "border-[var(--cf-primary)]/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.10),var(--cf-tinted-surface))]"
           : "border-[var(--cf-border)] bg-[var(--cf-card)]",
       ].join(" ")}
     >
 
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
       </div>
 
       <div className="relative">
@@ -323,7 +323,7 @@ function LeaderboardCard({
               className={[
                 "flex h-16 w-16 shrink-0 items-center justify-center rounded-3xl border text-xl font-black",
                 index === 0
-                  ? "border-amber-300/35 bg-amber-300/10 text-amber-200"
+                  ? "border-warning-line/35 bg-warning-fill/10 text-warning"
                   : isCurrentUser
                   ? "border-[var(--cf-primary)]/35 bg-[var(--cf-primary)]/12 text-[var(--cf-accent)]"
                   : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)]",
@@ -353,7 +353,7 @@ function LeaderboardCard({
                     </span>
 
                     {isCurrentUser ? (
-                      <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-emerald-200">
+                      <span className="rounded-full border border-positive-line/20 bg-positive-fill/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-positive">
                         You
                       </span>
                     ) : null}
@@ -377,7 +377,7 @@ function LeaderboardCard({
 
           <div className="h-3 overflow-hidden rounded-full bg-[var(--cf-bg-secondary)]">
             <div
-              className="h-full rounded-full bg-[linear-gradient(90deg,#7C5CFF,#A78BFA,#C4B5FD)] transition-all duration-700"
+              className="h-full rounded-full bg-[image:var(--cf-progress)] transition-all duration-700"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -434,7 +434,7 @@ function CurrentUserCard({
 
 function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.035] px-3 py-3">
+    <div className="rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-3 py-3">
       <p className="text-[11px] text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-lg font-black text-[var(--cf-text)]">{value}</p>
     </div>
@@ -443,7 +443,7 @@ function MiniMetric({ label, value }: { label: string; value: string }) {
 
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-black/18 p-3">
+    <div className="rounded-2xl border border-[var(--cf-border)] bg-shade/18 p-3">
       <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
         {label}
       </p>
@@ -479,9 +479,9 @@ function BadgeSoft({
     tone === "green"
       ? "cf-verified"
       : tone === "amber"
-      ? "border-amber-300/25 bg-amber-300/10 text-amber-200"
+      ? "border-warning-line/25 bg-warning-fill/10 text-warning"
       : tone === "rose"
-      ? "border-rose-400/25 bg-rose-500/10 text-rose-200"
+      ? "border-negative-line/25 bg-negative-fill/10 text-negative"
       : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]";
 
   return (
@@ -510,7 +510,7 @@ function EmptyState({ title, text }: { title: string; text: string }) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );

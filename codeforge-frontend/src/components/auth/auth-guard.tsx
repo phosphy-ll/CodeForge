@@ -55,7 +55,7 @@ export default function AuthGuard({ children }: AuthGuardProps) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#07070a] text-sm text-white/55">
+      <div className="flex min-h-screen items-center justify-center cf-route-loading text-sm">
         Loading CodeForge...
       </div>
     );

@@ -11,18 +11,18 @@ type TaskCardProps = {
 
 export default function TaskCard({ task, onOpen, onSkip }: TaskCardProps) {
   return (
-    <article className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:border-violet-500/20 hover:bg-white/[0.045]">
+    <article className="rounded-3xl border border-chrome/10 bg-sheen/[0.03] p-5 transition-all duration-300 hover:border-special-line/20 hover:bg-sheen/[0.045]">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-semibold text-white">{task.title}</h3>
+            <h3 className="text-lg font-semibold text-ink-strong">{task.title}</h3>
             <TaskStatusBadge status={task.status} />
-            <span className="rounded-2xl border border-white/10 bg-black/20 px-3 py-1 text-xs text-white/55">
+            <span className="rounded-2xl border border-chrome/10 bg-shade/20 px-3 py-1 text-xs text-ink-muted">
               {task.is_required ? "Required" : "Optional"}
             </span>
           </div>
 
-          <p className="mt-3 line-clamp-3 text-sm leading-6 text-white/55">
+          <p className="mt-3 line-clamp-3 text-sm leading-6 text-ink-muted">
             {task.description || "No description yet."}
           </p>
         </div>
@@ -57,15 +57,15 @@ export default function TaskCard({ task, onOpen, onSkip }: TaskCardProps) {
       </div>
 
       {task.unlock_condition_text ? (
-        <div className="mt-4 rounded-2xl border border-amber-500/15 bg-amber-500/5 px-4 py-3 text-sm text-amber-100/80">
+        <div className="mt-4 rounded-2xl border border-warning-line/15 bg-warning-fill/5 px-4 py-3 text-sm text-warning">
           Locked reason: {task.unlock_condition_text}
         </div>
       ) : null}
 
       {task.last_submission_feedback ? (
-        <div className="mt-4 rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
-          <p className="text-xs uppercase tracking-[0.18em] text-white/35">Latest feedback</p>
-          <p className="mt-2 line-clamp-3 text-sm leading-6 text-white/60">
+        <div className="mt-4 rounded-2xl border border-chrome/10 bg-shade/20 px-4 py-3">
+          <p className="text-xs uppercase tracking-[0.18em] text-ink-quiet">Latest feedback</p>
+          <p className="mt-2 line-clamp-3 text-sm leading-6 text-ink-muted">
             {task.last_submission_feedback}
           </p>
         </div>
@@ -78,8 +78,8 @@ export default function TaskCard({ task, onOpen, onSkip }: TaskCardProps) {
           className={[
             "rounded-2xl px-4 py-3 text-sm font-semibold transition-all duration-300",
             task.can_submit
-              ? "bg-violet-500/15 text-violet-200 ring-1 ring-violet-500/20 hover:bg-violet-500/25 hover:text-white"
-              : "cursor-not-allowed bg-white/5 text-white/30 ring-1 ring-white/5",
+              ? "bg-special-fill/15 text-special ring-1 ring-special-line/20 hover:bg-special-fill/25 hover:text-ink-strong"
+              : "cursor-not-allowed bg-sheen/5 text-ink-quiet ring-1 ring-chrome/5",
           ].join(" ")}
         >
           {task.status === "needs_revision" || task.status === "failed" ? "Retry task" : "Open task"}
@@ -88,7 +88,7 @@ export default function TaskCard({ task, onOpen, onSkip }: TaskCardProps) {
         {task.can_skip ? (
           <button
             onClick={() => onSkip?.(task)}
-            className="rounded-2xl bg-white/5 px-4 py-3 text-sm font-semibold text-white/65 ring-1 ring-white/10 transition-all duration-300 hover:bg-white/10 hover:text-white"
+            className="rounded-2xl bg-sheen/5 px-4 py-3 text-sm font-semibold text-ink-muted ring-1 ring-chrome/10 transition-all duration-300 hover:bg-sheen/10 hover:text-ink-strong"
           >
             Skip
           </button>
@@ -96,7 +96,7 @@ export default function TaskCard({ task, onOpen, onSkip }: TaskCardProps) {
 
         {task.can_request_manual_review ? (
           <button
-            className="rounded-2xl bg-black/20 px-4 py-3 text-sm font-semibold text-white/55 ring-1 ring-white/10 transition-all duration-300 hover:text-white"
+            className="rounded-2xl bg-shade/20 px-4 py-3 text-sm font-semibold text-ink-muted ring-1 ring-chrome/10 transition-all duration-300 hover:text-ink-strong"
           >
             Manual review
           </button>
@@ -108,9 +108,9 @@ export default function TaskCard({ task, onOpen, onSkip }: TaskCardProps) {
 
 function MetaBadge({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-black/20 px-3 py-2 text-sm">
-      <span className="text-white/35">{label}: </span>
-      <span className="font-medium text-white/80">{value}</span>
+    <div className="rounded-2xl border border-chrome/10 bg-shade/20 px-3 py-2 text-sm">
+      <span className="text-ink-quiet">{label}: </span>
+      <span className="font-medium text-ink-secondary">{value}</span>
     </div>
   );
 }
@@ -125,10 +125,10 @@ function InfoBox({
   sub: string;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3">
-      <p className="text-xs text-white/35">{label}</p>
-      <p className="mt-2 text-sm font-medium capitalize text-white">{value}</p>
-      <p className="mt-1 text-xs text-white/40">{sub}</p>
+    <div className="rounded-2xl border border-chrome/10 bg-shade/20 px-4 py-3">
+      <p className="text-xs text-ink-quiet">{label}</p>
+      <p className="mt-2 text-sm font-medium capitalize text-ink-strong">{value}</p>
+      <p className="mt-1 text-xs text-ink-quiet">{sub}</p>
     </div>
   );
 }

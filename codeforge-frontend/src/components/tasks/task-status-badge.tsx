@@ -3,18 +3,18 @@ type TaskStatusBadgeProps = {
 };
 
 const statusMap: Record<string, string> = {
-  available: "bg-white/5 text-white/70 border-white/10",
-  in_progress: "bg-violet-500/10 text-violet-200 border-violet-500/20",
-  submitted: "bg-fuchsia-500/10 text-fuchsia-200 border-fuchsia-500/20",
-  verified: "bg-emerald-500/10 text-emerald-200 border-emerald-500/20",
-  failed: "bg-rose-500/10 text-rose-200 border-rose-500/20",
-  needs_revision: "bg-amber-500/10 text-amber-200 border-amber-500/20",
-  skipped: "bg-white/5 text-white/45 border-white/10",
-  locked: "bg-white/5 text-white/35 border-white/10",
+  available: "bg-sheen/5 text-ink-secondary border-chrome/10",
+  in_progress: "bg-special-fill/10 text-special border-special-line/20",
+  submitted: "bg-highlight-fill/10 text-highlight border-highlight-line/20",
+  verified: "bg-positive-fill/10 text-positive border-positive-line/20",
+  failed: "bg-negative-fill/10 text-negative border-negative-line/20",
+  needs_revision: "bg-warning-fill/10 text-warning border-warning-line/20",
+  skipped: "bg-sheen/5 text-ink-quiet border-chrome/10",
+  locked: "bg-sheen/5 text-ink-quiet border-chrome/10",
 };
 
 export default function TaskStatusBadge({ status }: TaskStatusBadgeProps) {
-  const classes = statusMap[status] ?? "bg-white/5 text-white/60 border-white/10";
+  const classes = statusMap[status] ?? "bg-sheen/5 text-ink-muted border-chrome/10";
 
   return (
     <span

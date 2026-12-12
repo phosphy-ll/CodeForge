@@ -106,7 +106,7 @@ export default function VerifyEmailPage() {
 
         <div className="relative z-10">
           <div className="mb-8 text-center">
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-violet-300">
+            <p className="text-xs font-black uppercase tracking-[0.24em] text-special">
               CodeForge
             </p>
 
@@ -114,14 +114,14 @@ export default function VerifyEmailPage() {
               Verify your email
             </h1>
 
-            <p className="mt-3 text-sm leading-6 text-white/55">
+            <p className="mt-3 text-sm leading-6 text-ink-muted">
               Enter the 6-digit code we sent to your email. The code expires in 15 minutes.
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="mb-2 block text-sm font-semibold text-white/65">
+              <label className="mb-2 block text-sm font-semibold text-ink-muted">
                 Email
               </label>
 
@@ -130,12 +130,12 @@ export default function VerifyEmailPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-white outline-none placeholder:text-white/25 focus:border-violet-400/40"
+                className="w-full rounded-2xl border border-chrome/10 bg-sheen/[0.03] px-4 py-3.5 text-ink-strong outline-none placeholder:text-ink-quiet focus:border-special-line/40"
               />
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-white/65">
+              <label className="mb-2 block text-sm font-semibold text-ink-muted">
                 Verification code
               </label>
 
@@ -147,12 +147,12 @@ export default function VerifyEmailPage() {
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                 required
                 placeholder="123456"
-                className="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 text-center text-2xl font-black tracking-[0.35em] text-white outline-none placeholder:text-white/20 focus:border-violet-400/40"
+                className="w-full rounded-2xl border border-chrome/10 bg-sheen/[0.03] px-4 py-4 text-center text-2xl font-black tracking-[0.35em] text-ink-strong outline-none placeholder:text-ink-quiet focus:border-special-line/40"
               />
             </div>
 
             {errorText ? (
-              <div role="alert" className="rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+              <div role="alert" className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
                 {errorText}
               </div>
             ) : null}
@@ -177,7 +177,7 @@ export default function VerifyEmailPage() {
               type="button"
               onClick={handleResend}
               disabled={resending || cooldown > 0 || !email}
-              className="text-sm font-bold text-violet-300 transition hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="text-sm font-bold text-special transition hover:text-ink-strong disabled:cursor-not-allowed disabled:opacity-50"
             >
               {resending
                 ? "Sending..."

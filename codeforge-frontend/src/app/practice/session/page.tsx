@@ -168,7 +168,7 @@ export default function PracticeSessionPage() {
                 onChange={(event) => setContentCode(event.target.value)}
                 rows={10}
                 placeholder="Paste your code proof here..."
-                className="mt-4 w-full resize-none rounded-xl border border-[var(--cf-border)] bg-black/25 px-5 py-4 font-mono text-sm leading-7 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
+                className="mt-4 w-full resize-none rounded-xl border border-[var(--cf-border)] bg-shade/25 px-5 py-4 font-mono text-sm leading-7 text-[var(--cf-text)] outline-none transition placeholder:text-[var(--cf-text-muted)] hover:border-[var(--cf-primary)]/30 focus:border-[var(--cf-primary)]/50"
               />
             </div>
 
@@ -199,15 +199,15 @@ function ResultPanel({ result }: { result: PracticeResult }) {
       className={[
         "relative overflow-hidden rounded-xl border p-7",
         passed
-          ? "border-emerald-500/25 bg-emerald-500/10"
-          : "border-amber-500/25 bg-amber-500/10",
+          ? "border-positive-line/25 bg-positive-fill/10"
+          : "border-warning-line/25 bg-warning-fill/10",
       ].join(" ")}
     >
 
 
       <div className="relative grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-[var(--cf-text)]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-chrome/10 bg-sheen/5 px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-[var(--cf-text)]">
             {passed ? (
               <CheckCircle2 className="h-4 w-4" />
             ) : (
@@ -236,7 +236,7 @@ function ResultPanel({ result }: { result: PracticeResult }) {
           </p>
 
           {result.followup_question ? (
-            <div className="mt-5 rounded-2xl border border-[var(--cf-border)] bg-black/10 p-5">
+            <div className="mt-5 rounded-2xl border border-[var(--cf-border)] bg-shade/10 p-5">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-[var(--cf-accent)]" />
                 <p className="text-sm font-black text-[var(--cf-text)]">
@@ -283,7 +283,7 @@ function InfoCard({
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );

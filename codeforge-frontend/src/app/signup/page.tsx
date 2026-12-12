@@ -101,7 +101,7 @@ export default function SignupPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 placeholder="you@example.com"
-                className="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-[var(--cf-text)] outline-none transition duration-200 placeholder:text-[var(--cf-text)]/25 focus:border-violet-400/40 focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(139,92,246,0.08)]"
+                className="w-full rounded-2xl border border-chrome/10 bg-sheen/[0.03] px-4 py-3.5 text-[var(--cf-text)] outline-none transition duration-200 placeholder:text-[var(--cf-text)]/25 focus:border-special-line/40 focus:bg-sheen/[0.05] focus:shadow-[0_0_0_4px_rgba(139,92,246,0.08)]"
               />
             </div>
 
@@ -116,7 +116,7 @@ export default function SignupPage() {
                 onChange={(e) => setUsername(e.target.value)}
                 required
                 placeholder="Your username"
-                className="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-[var(--cf-text)] outline-none transition duration-200 placeholder:text-[var(--cf-text)]/25 focus:border-violet-400/40 focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(139,92,246,0.08)]"
+                className="w-full rounded-2xl border border-chrome/10 bg-sheen/[0.03] px-4 py-3.5 text-[var(--cf-text)] outline-none transition duration-200 placeholder:text-[var(--cf-text)]/25 focus:border-special-line/40 focus:bg-sheen/[0.05] focus:shadow-[0_0_0_4px_rgba(139,92,246,0.08)]"
               />
             </div>
 
@@ -132,14 +132,14 @@ export default function SignupPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   placeholder="Create a password"
-                  className="w-full rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 pr-12 text-[var(--cf-text)] outline-none transition duration-200 placeholder:text-[var(--cf-text)]/25 focus:border-violet-400/40 focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(139,92,246,0.08)]"
+                  className="w-full rounded-2xl border border-chrome/10 bg-sheen/[0.03] px-4 py-3.5 pr-12 text-[var(--cf-text)] outline-none transition duration-200 placeholder:text-[var(--cf-text)]/25 focus:border-special-line/40 focus:bg-sheen/[0.05] focus:shadow-[0_0_0_4px_rgba(139,92,246,0.08)]"
                 />
 
                 <button
                   type="button"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-white/45 transition hover:text-white"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-quiet transition hover:text-ink-strong"
                 >
                   {showPassword ? (
                     <EyeOff size={18} />
@@ -150,7 +150,7 @@ export default function SignupPage() {
               </div>
             </div>
 
-            <label className="flex items-start gap-3 rounded-2xl border border-white/8 bg-white/[0.02] px-4 py-3 text-sm text-white/65">
+            <label className="flex items-start gap-3 rounded-2xl border border-chrome/8 bg-sheen/[0.02] px-4 py-3 text-sm text-ink-muted">
               <input
                 type="checkbox"
                 checked={acceptedPolicies}
@@ -162,21 +162,21 @@ export default function SignupPage() {
                 I agree to the{" "}
                 <Link
                   href="/legal/terms"
-                  className="text-[#8b5cf6] hover:text-white"
+                  className="text-[var(--cf-accent)] hover:text-ink-strong"
                 >
                   Terms of Service
                 </Link>
                 ,{" "}
                 <Link
                   href="/legal/privacy"
-                  className="text-[#8b5cf6] hover:text-white"
+                  className="text-[var(--cf-accent)] hover:text-ink-strong"
                 >
                   Privacy Policy
                 </Link>{" "}
                 and{" "}
                 <Link
                   href="/legal/refund"
-                  className="text-[#8b5cf6] hover:text-white"
+                  className="text-[var(--cf-accent)] hover:text-ink-strong"
                 >
                   Refund Policy
                 </Link>
@@ -184,7 +184,7 @@ export default function SignupPage() {
             </label>
 
             {errorText ? (
-              <div role="alert" className="rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+              <div role="alert" className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
                 {errorText}
               </div>
             ) : null}
@@ -206,7 +206,7 @@ export default function SignupPage() {
               Already have an account?{" "}
               <Link
                 href="/login"
-                className="font-medium text-violet-300 transition hover:text-violet-200"
+                className="font-medium text-special transition hover:text-special"
               >
                 Log in
               </Link>

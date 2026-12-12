@@ -110,7 +110,7 @@ export default function AdminMetricsPage() {
       <main className="space-y-6">
         <Header onReload={loadMetrics} />
 
-        <section className="rounded-xl border border-rose-500/20 bg-rose-500/10 p-6 text-rose-200">
+        <section className="rounded-xl border border-negative-line/20 bg-negative-fill/10 p-6 text-negative">
           {errorText || "No metrics data."}
         </section>
       </main>

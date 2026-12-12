@@ -326,13 +326,13 @@ function BetaCard({
   onCheckout: () => void;
 }) {
   return (
-    <section className="relative overflow-hidden rounded-xl border border-amber-300/35 bg-[linear-gradient(135deg,rgba(251,191,36,0.14),rgba(124,92,255,0.22),rgba(17,17,26,0.98))] p-5 md:p-7">
+    <section className="relative overflow-hidden rounded-xl border border-warning-line/35 bg-[linear-gradient(135deg,rgba(251,191,36,0.14),rgba(124,92,255,0.22),var(--cf-tinted-premium))] p-5 md:p-7">
 
 
       <div className="relative grid gap-5 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-300/40 bg-amber-300/10 text-amber-200">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-warning-line/40 bg-warning-fill/10 text-warning">
               <Trophy className="h-6 w-6" />
             </div>
 
@@ -352,7 +352,7 @@ function BetaCard({
             {BETA_PACK.features.map((feature) => (
               <div
                 key={feature}
-                className="rounded-2xl border border-amber-300/15 bg-black/18 px-3 py-3 text-xs font-bold leading-5 text-amber-100/90"
+                className="rounded-2xl border border-warning-line/15 bg-shade/18 px-3 py-3 text-xs font-bold leading-5 text-warning"
               >
                 {feature}
               </div>
@@ -360,8 +360,8 @@ function BetaCard({
           </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-black/20 p-5 backdrop-blur-xl">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-200">
+        <div className="rounded-xl border border-chrome/10 bg-shade/20 p-5 backdrop-blur-xl">
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-warning">
             Beta deal
           </p>
 
@@ -373,7 +373,7 @@ function BetaCard({
               <p className="text-sm text-[var(--cf-text-muted)] line-through">
                 ${BETA_PACK.value}
               </p>
-              <p className="text-xs font-bold text-amber-200">one-time</p>
+              <p className="text-xs font-bold text-warning">one-time</p>
             </div>
           </div>
 
@@ -424,9 +424,9 @@ function PlanCard({
       className={[
         "group relative min-h-[360px] overflow-hidden rounded-xl border p-4 transition-all duration-300 md:rounded-xl md:p-5",
         isUltra
-          ? "border-amber-300/35 bg-[linear-gradient(135deg,rgba(251,191,36,0.12),rgba(124,92,255,0.18),rgba(17,17,26,0.98))]"
+          ? "border-warning-line/35 bg-[linear-gradient(135deg,rgba(251,191,36,0.12),rgba(124,92,255,0.18),var(--cf-tinted-premium))]"
           : isPopular || isCurrent
-          ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),rgba(17,17,26,0.96))]"
+          ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),var(--cf-tinted-surface))]"
           : "border-[var(--cf-border)] bg-[var(--cf-card)]",
       ].join(" ")}
     >
@@ -438,7 +438,7 @@ function PlanCard({
             className={[
               "flex h-10 w-10 items-center justify-center rounded-2xl border md:h-12 md:w-12",
               isUltra
-                ? "border-amber-300/40 bg-amber-300/10 text-amber-200"
+                ? "border-warning-line/40 bg-warning-fill/10 text-warning"
                 : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]",
             ].join(" ")}
           >
@@ -537,7 +537,7 @@ function LanguageFeature({
   isUltra: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-black/15">
+    <div className="rounded-2xl border border-[var(--cf-border)] bg-shade/15">
       <button
         type="button"
         onClick={onToggle}
@@ -558,7 +558,7 @@ function LanguageFeature({
       </button>
 
       {open ? (
-        <div className="border-t border-white/5 px-3 pb-3 pt-2">
+        <div className="border-t border-chrome/5 px-3 pb-3 pt-2">
           <div className="flex flex-wrap gap-1.5">
             {isUltra ? (
               <span className="rounded-full border border-[var(--cf-primary)]/20 bg-[var(--cf-primary)]/10 px-2 py-1 text-[10px] font-bold text-[var(--cf-accent)]">
@@ -568,7 +568,7 @@ function LanguageFeature({
               languages.map((language) => (
                 <span
                   key={language}
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-1 text-[10px] font-bold text-[var(--cf-text-secondary)]"
+                  className="rounded-full border border-chrome/10 bg-sheen/[0.03] px-2 py-1 text-[10px] font-bold text-[var(--cf-text-secondary)]"
                 >
                   {language}
                 </span>
@@ -583,7 +583,7 @@ function LanguageFeature({
 
 function CompactFeature({ icon, text }: { icon: React.ReactNode; text: string }) {
   return (
-    <div className="flex items-center gap-2 rounded-2xl border border-[var(--cf-border)] bg-black/15 px-3 py-2 text-xs text-[var(--cf-text-secondary)] md:text-sm">
+    <div className="flex items-center gap-2 rounded-2xl border border-[var(--cf-border)] bg-shade/15 px-3 py-2 text-xs text-[var(--cf-text-secondary)] md:text-sm">
       <span className="text-[var(--cf-accent)] [&>svg]:h-4 [&>svg]:w-4">{icon}</span>
       <span className="truncate">{text}</span>
     </div>
@@ -597,7 +597,7 @@ function BooleanFeature({ enabled, text }: { enabled: boolean; text: string }) {
         "flex items-center gap-2 rounded-2xl border px-3 py-2 text-xs md:text-sm",
         enabled
           ? "cf-verified"
-          : "border-[var(--cf-border)] bg-black/15 text-[var(--cf-text-muted)]",
+          : "border-[var(--cf-border)] bg-shade/15 text-[var(--cf-text-muted)]",
       ].join(" ")}
     >
       {enabled ? <CheckCircle2 className="h-4 w-4 shrink-0" /> : <Lock className="h-4 w-4 shrink-0" />}
@@ -618,7 +618,7 @@ function Badge({
       className={[
         "rounded-full border px-2 py-1 text-[10px] font-black uppercase tracking-[0.12em] md:px-3 md:text-xs",
         variant === "gold"
-          ? "border-amber-300/30 bg-amber-300/10 text-amber-200"
+          ? "border-warning-line/30 bg-warning-fill/10 text-warning"
           : variant === "success"
           ? "cf-verified"
           : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]",
@@ -645,7 +645,7 @@ function getPlanPitch(tier: string) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );
@@ -698,13 +698,13 @@ function SubscriptionStatus({
   }
 
   return (
-    <section className="relative overflow-hidden rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-4 md:p-5">
+    <section className="relative overflow-hidden rounded-xl border border-positive-line/20 bg-positive-fill/10 p-4 md:p-5">
 
 
       <div className="relative flex flex-wrap items-center justify-between gap-4">
         <div>
           {checkoutSuccess ? (
-            <p className="text-sm font-black text-emerald-200">
+            <p className="text-sm font-black text-positive">
               Upgrade successful.
             </p>
           ) : null}
@@ -732,7 +732,7 @@ function SubscriptionStatus({
             type="button"
             onClick={onCancel}
             disabled={cancelLoading}
-            className="rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-white/50 transition hover:border-rose-300/30 hover:bg-rose-500/10 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-ink-muted transition hover:border-negative-line/30 hover:bg-negative-fill/10 hover:text-negative disabled:cursor-not-allowed disabled:opacity-60"
           >
             {cancelLoading ? "Scheduling..." : "Cancel renewal"}
           </button>

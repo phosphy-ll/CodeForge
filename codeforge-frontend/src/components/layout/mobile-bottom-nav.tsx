@@ -48,7 +48,7 @@ export default function MobileBottomNav() {
 
         <div
           className={[
-            "cf-mobile-sheet absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto rounded-t-[32px] border-t border-[var(--cf-border)] p-5 pb-[calc(env(safe-area-inset-bottom)+92px)] shadow-[0_-20px_80px_rgba(0,0,0,0.55)] transition-all duration-300",
+            "cf-mobile-sheet absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto rounded-t-[32px] border-t border-[var(--cf-border)] p-5 pb-[calc(env(safe-area-inset-bottom)+92px)] shadow-[var(--cf-sheet-shadow)] transition-all duration-300",
             open ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0",
           ].join(" ")}
         >
@@ -140,15 +140,11 @@ export default function MobileBottomNav() {
               open ? "text-[var(--cf-accent)]" : "text-[var(--cf-text-muted)]",
             ].join(" ")}
           >
-            <div className="flex h-6 w-6 translate-y-[1px] items-center justify-center text-violet-300/80">
-              <img
-                src="/icons/menu.svg"
-                alt=""
-                className="h-[22px] w-[22px] object-contain opacity-90"
-              />
+            <div className="flex h-6 w-6 translate-y-[1px] items-center justify-center">
+              <SidebarIcon src="/icons/menu.svg" active={open} />
             </div>
 
-            <span className="leading-none text-violet-300/80">More</span>
+            <span className="leading-none text-special">More</span>
           </button>
         </div>
       </nav>

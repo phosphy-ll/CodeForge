@@ -136,7 +136,7 @@ export default function AICoachPage() {
       return {
         label: "High execution risk",
         color:
-          "border-rose-500/25 bg-rose-500/10 text-rose-300",
+          "border-negative-line/25 bg-negative-fill/10 text-negative",
         icon: <TriangleAlert className="h-5 w-5" />,
       };
     }
@@ -145,7 +145,7 @@ export default function AICoachPage() {
       return {
         label: "Moderate execution risk",
         color:
-          "border-amber-500/25 bg-amber-500/10 text-amber-300",
+          "border-warning-line/25 bg-warning-fill/10 text-warning",
         icon: <AlertTriangle className="h-5 w-5" />,
       };
     }
@@ -203,7 +203,7 @@ export default function AICoachPage() {
 
             <div className="relative grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-black uppercase tracking-[0.18em]">
+                <div className="inline-flex items-center gap-2 rounded-full border border-chrome/10 bg-sheen/5 px-4 py-2 text-xs font-black uppercase tracking-[0.18em]">
                   {severityConfig.icon}
                   {severityConfig.label}
                 </div>
@@ -217,7 +217,7 @@ export default function AICoachPage() {
                 </p>
               </div>
 
-              <div className="self-start rounded-xl border border-white/10 bg-black/15 p-5 backdrop-blur-xl xl:max-w-[460px]">
+              <div className="self-start rounded-xl border border-chrome/10 bg-shade/15 p-5 backdrop-blur-xl xl:max-w-[460px]">
                 <div className="flex items-center gap-3">
                   <Gauge className="h-5 w-5 text-[var(--cf-accent)]" />
 
@@ -231,7 +231,7 @@ export default function AICoachPage() {
                 </p>
 
                 {coach.warning ? (
-                  <div className="mt-5 rounded-2xl border border-amber-500/25 bg-amber-500/10 p-4 text-sm leading-7 text-amber-200">
+                  <div className="mt-5 rounded-2xl border border-warning-line/25 bg-warning-fill/10 p-4 text-sm leading-7 text-warning">
                     {coach.warning}
                   </div>
                 ) : null}
@@ -389,7 +389,7 @@ export default function AICoachPage() {
                       className="group relative overflow-hidden cf-inset rounded-2xl border p-5 transition-all duration-300 hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/8"
                     >
                       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+                        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
                       </div>
 
                       <div className="relative">
@@ -519,7 +519,7 @@ function Badge({
     color === "emerald"
       ? "cf-verified"
       : color === "rose"
-      ? "border-rose-500/25 bg-rose-500/10 text-rose-300"
+      ? "border-negative-line/25 bg-negative-fill/10 text-negative"
       : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]";
 
   return (
@@ -536,7 +536,7 @@ function Badge({
 
 function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-black/10 px-5 py-4 backdrop-blur-xl">
+    <div className="rounded-2xl border border-chrome/10 bg-shade/10 px-5 py-4 backdrop-blur-xl">
       <p className="text-xs text-[var(--cf-text-muted)]">{label}</p>
 
       <p className="mt-2 text-lg font-black text-[var(--cf-text)]">
@@ -552,7 +552,7 @@ function EmptyText({ text }: { text: string }) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );

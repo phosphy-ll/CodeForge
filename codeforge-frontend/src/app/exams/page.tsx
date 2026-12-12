@@ -42,7 +42,7 @@ export default function ExamsPage() {
 
       <section className="relative overflow-hidden cf-feature p-5 md:p-8">
 
-        <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-emerald-300" />
+        <div className="pointer-events-none absolute right-8 top-8 h-3 w-3 animate-pulse rounded-full bg-positive-line" />
 
         <div className="relative grid gap-8 xl:grid-cols-[1.15fr_0.85fr] xl:items-center">
           <div>
@@ -70,14 +70,14 @@ export default function ExamsPage() {
               <button
                 type="button"
                 onClick={() => router.push("/exams/quiz")}
-                className="rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
+                className="rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-5 py-3 text-sm font-bold text-[var(--cf-text-secondary)] transition hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/10 hover:text-[var(--cf-accent)]"
               >
                 Start quiz
               </button>
             </div>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-black/20 p-5 backdrop-blur-xl">
+          <div className="rounded-xl border border-chrome/10 bg-shade/20 p-5 backdrop-blur-xl">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-accent)]">
@@ -234,14 +234,14 @@ function ExamModeCard({
       className={[
         "group relative overflow-hidden rounded-xl border p-6 transition hover:-translate-y-0.5 md:p-7",
         strong
-          ? "border-[var(--cf-primary)]/35 bg-[linear-gradient(135deg,rgba(124,92,255,0.16),rgba(17,17,26,0.96))]"
+          ? "border-[var(--cf-primary)]/35 bg-[linear-gradient(135deg,rgba(124,92,255,0.16),var(--cf-tinted-surface))]"
           : "border-[var(--cf-border)] bg-[var(--cf-card)] hover:border-[var(--cf-primary)]/35",
       ].join(" ")}
     >
 
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.16),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
       </div>
 
       <div className="relative">
@@ -276,7 +276,7 @@ function ExamModeCard({
           {rules.map((rule) => (
             <div
               key={rule}
-              className="flex items-center gap-2 rounded-2xl border border-[var(--cf-border)] bg-black/18 p-3 text-sm text-[var(--cf-text-secondary)]"
+              className="flex items-center gap-2 rounded-2xl border border-[var(--cf-border)] bg-shade/18 p-3 text-sm text-[var(--cf-text-secondary)]"
             >
               <CheckCircle2 className="h-4 w-4 text-[var(--cf-accent)]" />
               {rule}
@@ -297,7 +297,7 @@ function ExamModeCard({
 
 function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.035] px-3 py-3">
+    <div className="rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-3 py-3">
       <p className="text-[11px] text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-lg font-black text-[var(--cf-text)]">{value}</p>
     </div>
@@ -339,7 +339,7 @@ function FlowStep({
   text: string;
 }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.035] p-4">
+    <div className="flex items-center gap-4 rounded-2xl border border-chrome/10 bg-sheen/[0.035] p-4">
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-xs font-black text-[var(--cf-accent)]">
         {number}
       </div>
@@ -363,9 +363,9 @@ function BadgeSoft({
     tone === "green"
       ? "cf-verified"
       : tone === "amber"
-      ? "border-amber-300/25 bg-amber-300/10 text-amber-200"
+      ? "border-warning-line/25 bg-warning-fill/10 text-warning"
       : tone === "rose"
-      ? "border-rose-400/25 bg-rose-500/10 text-rose-200"
+      ? "border-negative-line/25 bg-negative-fill/10 text-negative"
       : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]";
 
   return (

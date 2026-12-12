@@ -57,8 +57,8 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: codeforge-frontend/package-lock.json
-      - name: Run evidence UI contract tests
-        run: node --experimental-strip-types --test tests/evidence-verification.test.mjs
+      - name: Run frontend contract tests
+        run: node --experimental-strip-types --test tests/evidence-verification.test.mjs tests/theme-init.test.mjs
       - name: Install frontend dependencies
         run: npm ci
       - name: Build frontend

@@ -157,10 +157,10 @@ export default function TasksPage() {
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="h-10 w-48 animate-pulse rounded-2xl bg-white/5" />
-        <div className="h-36 animate-pulse rounded-xl bg-white/5" />
-        <div className="h-32 animate-pulse rounded-xl bg-white/5" />
-        <div className="h-80 animate-pulse rounded-xl bg-white/5" />
+        <div className="h-10 w-48 animate-pulse rounded-2xl bg-sheen/5" />
+        <div className="h-36 animate-pulse rounded-xl bg-sheen/5" />
+        <div className="h-32 animate-pulse rounded-xl bg-sheen/5" />
+        <div className="h-80 animate-pulse rounded-xl bg-sheen/5" />
       </div>
     );
   }
@@ -179,7 +179,7 @@ export default function TasksPage() {
 
           <button
             onClick={() => router.push("/roadmap")}
-            className="mt-6 rounded-2xl bg-violet-500/20 px-6 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/30 hover:text-[var(--cf-text)]"
+            className="mt-6 rounded-2xl bg-special-fill/20 px-6 py-3 text-sm font-semibold text-special transition hover:bg-special-fill/30 hover:text-[var(--cf-text)]"
           >
             Create goal
           </button>
@@ -210,7 +210,7 @@ export default function TasksPage() {
 
           <button
             onClick={() => router.push("/roadmap")}
-            className="cf-inset rounded-2xl border px-5 py-3 text-sm font-semibold text-[var(--cf-text-secondary)] transition hover:bg-violet-500/20 hover:text-[var(--cf-text)]"
+            className="cf-inset rounded-2xl border px-5 py-3 text-sm font-semibold text-[var(--cf-text-secondary)] transition hover:bg-special-fill/20 hover:text-[var(--cf-text)]"
           >
             Open roadmap
           </button>
@@ -235,7 +235,7 @@ export default function TasksPage() {
 
               <button
                 onClick={() => router.push("/roadmap")}
-                className="mt-4 rounded-2xl bg-violet-500/20 px-5 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/30 hover:text-[var(--cf-text)]"
+                className="mt-4 rounded-2xl bg-special-fill/20 px-5 py-3 text-sm font-semibold text-special transition hover:bg-special-fill/30 hover:text-[var(--cf-text)]"
               >
                 Open roadmap
               </button>
@@ -253,8 +253,8 @@ export default function TasksPage() {
                     className={[
                       "min-w-[220px] rounded-2xl border px-4 py-4 text-left transition-all duration-200",
                       active
-                        ? "border-violet-500/30 bg-violet-500/10 text-[var(--cf-text)]"
-                        : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)] hover:bg-white/5 hover:text-[var(--cf-text)]",
+                        ? "border-special-line/30 bg-special-fill/10 text-[var(--cf-text)]"
+                        : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)] hover:bg-sheen/5 hover:text-[var(--cf-text)]",
                       locked ? "opacity-60" : "",
                     ].join(" ")}
                   >
@@ -303,9 +303,9 @@ export default function TasksPage() {
       <section className="space-y-4">
         {tasksLoading ? (
           <>
-            <div className="h-40 animate-pulse rounded-xl bg-white/5" />
-            <div className="h-40 animate-pulse rounded-xl bg-white/5" />
-            <div className="h-40 animate-pulse rounded-xl bg-white/5" />
+            <div className="h-40 animate-pulse rounded-xl bg-sheen/5" />
+            <div className="h-40 animate-pulse rounded-xl bg-sheen/5" />
+            <div className="h-40 animate-pulse rounded-xl bg-sheen/5" />
           </>
         ) : tasks.length === 0 ? (
           <div className="cf-panel p-8">
@@ -317,7 +317,7 @@ export default function TasksPage() {
 
             <button
               onClick={() => router.push("/roadmap")}
-              className="mt-6 rounded-2xl bg-violet-500/20 px-5 py-3 text-sm font-semibold text-violet-100 transition hover:bg-violet-500/30 hover:text-[var(--cf-text)]"
+              className="mt-6 rounded-2xl bg-special-fill/20 px-5 py-3 text-sm font-semibold text-special transition hover:bg-special-fill/30 hover:text-[var(--cf-text)]"
             >
               Open roadmap
             </button>
@@ -404,7 +404,7 @@ function TaskCard({ task, onOpen }: { task: Task; onOpen: () => void }) {
               "rounded-2xl px-6 py-3 text-sm font-semibold transition-all duration-200",
               locked
                 ? "cursor-not-allowed border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)]"
-                : "bg-violet-500/20 text-violet-100 hover:bg-violet-500/30 hover:text-[var(--cf-text)] hover:scale-[1.02]",
+                : "bg-special-fill/20 text-special hover:bg-special-fill/30 hover:text-[var(--cf-text)] hover:scale-[1.02]",
             ].join(" ")}
           >
             {locked ? "Locked" : getTaskActionLabel(task.status)}
@@ -446,12 +446,12 @@ function StatusBadge({ status }: { status: string }) {
     status === "verified"
       ? "cf-verified"
       : status === "needs_revision"
-      ? "border-amber-500/20 bg-amber-500/10 text-amber-200"
+      ? "border-warning-line/20 bg-warning-fill/10 text-warning"
       : status === "failed"
-      ? "border-rose-500/20 bg-rose-500/10 text-rose-200"
+      ? "border-negative-line/20 bg-negative-fill/10 text-negative"
       : status === "locked"
       ? "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)]"
-      : "border-violet-500/20 bg-violet-500/10 text-violet-200";
+      : "border-special-line/20 bg-special-fill/10 text-special";
 
   return (
     <span className={`rounded-full border px-3 py-1 text-xs font-semibold ${color}`}>

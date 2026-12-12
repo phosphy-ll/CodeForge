@@ -249,7 +249,7 @@ function FeedCard({
 
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+        <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
       </div>
 
       <div className="relative">
@@ -262,7 +262,7 @@ function FeedCard({
               {item.manual_review_requested ? (
                 <Badge
                   text="Manual review"
-                  className="border-amber-400/25 bg-amber-400/10 text-amber-200"
+                  className="border-warning-line/25 bg-warning-fill/10 text-warning"
                 />
               ) : null}
             </div>
@@ -299,7 +299,7 @@ function FeedCard({
         </div>
 
         {item.feedback ? (
-          <div className="mt-5 rounded-3xl border border-[var(--cf-border)] bg-black/15 p-5">
+          <div className="mt-5 rounded-3xl border border-[var(--cf-border)] bg-shade/15 p-5">
             <p
               className={[
                 "text-sm leading-7 text-[var(--cf-text-secondary)]",
@@ -347,7 +347,7 @@ function MetricCard({
 
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-[var(--cf-border)] bg-black/18 p-3">
+    <div className="rounded-2xl border border-[var(--cf-border)] bg-shade/18 p-3">
       <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
         {label}
       </p>
@@ -394,7 +394,7 @@ function EmptyState({ title, text }: { title: string; text: string }) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );
@@ -431,33 +431,33 @@ function getExecutionQuality(score: number | null) {
 function getTone(item: FeedItem) {
   if (item.status === "rejected") {
     return {
-      card: "border-rose-500/25 bg-[linear-gradient(135deg,rgba(244,63,94,0.12),rgba(17,17,26,0.96))]",
-      badge: "border-rose-400/25 bg-rose-400/10 text-rose-200",
-      statusBadge: "border-rose-400/25 bg-rose-400/10 text-rose-200",
+      card: "border-negative-line/25 bg-[linear-gradient(135deg,rgba(244,63,94,0.12),var(--cf-tinted-surface))]",
+      badge: "border-negative-line/25 bg-negative-fill/10 text-negative",
+      statusBadge: "border-negative-line/25 bg-negative-fill/10 text-negative",
     };
   }
 
   if (item.source === "exam") {
     return {
-      card: "border-violet-400/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.15),rgba(17,17,26,0.96))]",
-      badge: "border-violet-400/25 bg-violet-400/10 text-violet-200",
+      card: "border-special-line/25 bg-[linear-gradient(135deg,rgba(124,92,255,0.15),var(--cf-tinted-surface))]",
+      badge: "border-special-line/25 bg-special-fill/10 text-special",
       statusBadge: "cf-verified",
     };
   }
 
   if (item.source === "quiz") {
     return {
-      card: "border-cyan-400/20 bg-[linear-gradient(135deg,rgba(34,211,238,0.08),rgba(17,17,26,0.96))]",
-      badge: "border-cyan-400/25 bg-cyan-400/10 text-cyan-200",
-      statusBadge: "border-violet-400/25 bg-violet-400/10 text-violet-200",
+      card: "border-info-line/20 bg-[linear-gradient(135deg,rgba(34,211,238,0.08),var(--cf-tinted-surface))]",
+      badge: "border-info-line/25 bg-info-fill/10 text-info",
+      statusBadge: "border-special-line/25 bg-special-fill/10 text-special",
     };
   }
 
   if (item.source === "practice") {
     return {
-      card: "border-orange-400/20 bg-[linear-gradient(135deg,rgba(251,146,60,0.09),rgba(17,17,26,0.96))]",
-      badge: "border-orange-400/25 bg-orange-400/10 text-orange-200",
-      statusBadge: "border-violet-400/25 bg-violet-400/10 text-violet-200",
+      card: "border-warning-line/20 bg-[linear-gradient(135deg,rgba(251,146,60,0.09),var(--cf-tinted-surface))]",
+      badge: "border-warning-line/25 bg-warning-fill/10 text-warning",
+      statusBadge: "border-special-line/25 bg-special-fill/10 text-special",
     };
   }
 

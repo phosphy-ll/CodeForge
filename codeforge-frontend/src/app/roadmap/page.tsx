@@ -259,12 +259,12 @@ export default function RoadmapPage() {
                     className={[
                       "group relative w-full overflow-hidden rounded-3xl border p-5 text-left backdrop-blur-xl transition-all duration-300",
                       active
-                        ? "border-[var(--cf-primary)]/40 bg-[linear-gradient(135deg,rgba(124,92,255,0.18),rgba(124,92,255,0.08))] text-[var(--cf-text)]"
-                        : "border-[var(--cf-border)] bg-white/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-white/[0.045] hover:text-[var(--cf-text)]",
+                        ? "border-[var(--cf-primary)]/40 bg-[image:var(--cf-selected-wash)] text-[var(--cf-text)]"
+                        : "border-[var(--cf-border)] bg-sheen/[0.025] text-[var(--cf-text-secondary)] hover:border-[var(--cf-primary)]/25 hover:bg-sheen/[0.045] hover:text-[var(--cf-text)]",
                     ].join(" ")}
                   >
                     <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                      <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+                      <div className="absolute -left-1/3 top-[-50%] h-[220%] w-[40%] rotate-12 bg-[image:var(--cf-card-glint)] opacity-0 blur-xl transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
                     </div>
 
                     <div className="relative">
@@ -395,11 +395,11 @@ function MilestoneCard({
 
           <div className="mt-5 h-4 max-w-xl overflow-hidden rounded-full border border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] p-[3px] shadow-[inset_0_0_18px_rgba(255,255,255,0.04)]">
             <div
-              className="relative h-full overflow-hidden rounded-full bg-[linear-gradient(90deg,#7C5CFF,#A78BFA,#C4B5FD)] transition-all duration-700"
+              className="relative h-full overflow-hidden rounded-full bg-[image:var(--cf-progress)] transition-all duration-700"
               style={{ width: `${progress}%` }}
             >
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.34),rgba(255,255,255,0.06)_45%,rgba(255,255,255,0.16))]" />
-              <div className="absolute -left-1/2 top-[-50%] h-[200%] w-[45%] rotate-12 animate-[glassFlow_2.8s_linear_infinite] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent)] blur-md" />
+              <div className="absolute inset-0 bg-[image:var(--cf-progress-gloss)]" />
+              <div className="absolute -left-1/2 top-[-50%] h-[200%] w-[45%] rotate-12 animate-[glassFlow_2.8s_linear_infinite] bg-[image:var(--cf-progress-glint)] blur-md" />
             </div>
           </div>
         </div>
@@ -428,7 +428,7 @@ function TaskRow({ task, onOpen }: { task: RoadmapTask; onOpen: () => void }) {
       className={[
         "group w-full rounded-2xl border p-4 text-left transition-all duration-300",
         verified
-          ? "border-emerald-500/20 bg-emerald-500/8"
+          ? "border-positive-line/20 bg-positive-fill/8"
           : locked
           ? "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] opacity-55"
           : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] hover:border-[var(--cf-primary)]/35 hover:bg-[var(--cf-primary)]/8",
@@ -472,9 +472,9 @@ function TaskRow({ task, onOpen }: { task: RoadmapTask; onOpen: () => void }) {
 }
 
 function StatusIcon({ status }: { status: string }) {
-  if (status === "verified") return <CheckCircle2 className="h-4 w-4 text-emerald-300" />;
+  if (status === "verified") return <CheckCircle2 className="h-4 w-4 text-positive" />;
   if (status === "locked") return <Lock className="h-4 w-4 text-[var(--cf-text-muted)]" />;
-  if (status === "submitted") return <Clock className="h-4 w-4 text-cyan-300" />;
+  if (status === "submitted") return <Clock className="h-4 w-4 text-info" />;
   return <Target className="h-4 w-4 text-[var(--cf-accent)]" />;
 }
 
@@ -483,9 +483,9 @@ function StatusBadge({ status }: { status: string }) {
     status === "verified"
       ? "cf-verified"
       : status === "needs_revision" || status === "failed"
-      ? "border-amber-500/25 bg-amber-500/10 text-amber-300"
+      ? "border-warning-line/25 bg-warning-fill/10 text-warning"
       : status === "submitted"
-      ? "border-cyan-500/25 bg-cyan-500/10 text-cyan-300"
+      ? "border-info-line/25 bg-info-fill/10 text-info"
       : status === "locked"
       ? "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-muted)]"
       : "border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10 text-[var(--cf-accent)]";
@@ -525,7 +525,7 @@ function SmallBadge({ children }: { children: React.ReactNode }) {
 
 function ErrorBox({ text }: { text: string }) {
   return (
-    <div className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-300">
+    <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
       {text}
     </div>
   );

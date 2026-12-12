@@ -1,53 +1,3 @@
-.cf-screen {
-  --cf-bg: #090710;
-  --cf-bg-secondary: #100d1b;
-  --cf-card: #151120;
-  --cf-border: #382e4b;
-  --cf-text: #faf7ff;
-  --cf-text-secondary: #c5bdd2;
-  --cf-text-muted: #a99dbb;
-  --cf-primary: #9e70ff;
-  --cf-accent: #cfb9ff;
-  --cf-ai: #9cead8;
-  --cf-glow: rgb(141 79 240 / 20%);
-  --cf-panel-top: #1a1329;
-  --cf-panel-bottom: #100d19;
-  --cf-feature-top: #2a1941;
-  --cf-feature-bottom: #171022;
-  --cf-field: #110e1a;
-  --cf-active: #271b3b;
-  --cf-action-ink: #211132;
-  --cf-mint: #9df2cf;
-  --cf-mint-fill: #123127;
-  min-block-size: 100svh;
-  background: var(--cf-bg);
-  color: var(--cf-text);
-  color-scheme: dark;
-}
-
-html[data-theme="light"] .cf-screen {
-  --cf-bg: #f6f2fa;
-  --cf-bg-secondary: #f0e9f7;
-  --cf-card: #fffaff;
-  --cf-border: #d8c8e6;
-  --cf-text: #21152e;
-  --cf-text-secondary: #51415f;
-  --cf-text-muted: #665477;
-  --cf-primary: #7947cf;
-  --cf-accent: #6435a4;
-  --cf-ai: #08685b;
-  --cf-glow: rgb(109 42 196 / 12%);
-  --cf-panel-top: #fefaff;
-  --cf-panel-bottom: #f7f0fc;
-  --cf-feature-top: #efe1fe;
-  --cf-feature-bottom: #fbf3ff;
-  --cf-field: #fffaff;
-  --cf-active: #eadefa;
-  --cf-mint: #105a43;
-  --cf-mint-fill: #d9f5e8;
-  color-scheme: light;
-}
-
 .cf-screen :is(a, button, input, select, textarea, summary):focus-visible {
   outline: 2px solid var(--cf-accent);
   outline-offset: 3px;
@@ -61,7 +11,7 @@ html[data-theme="light"] .cf-screen {
 .cf-workspace {
   --cf-rail-width: 12.75rem;
   background:
-    radial-gradient(ellipse 42rem 27rem at 98% 0, rgb(135 67 239 / 13%), transparent),
+    radial-gradient(ellipse 42rem 27rem at 98% 0, var(--cf-workspace-halo), transparent),
     var(--cf-bg);
 }
 
@@ -133,13 +83,14 @@ html[data-theme="light"] .cf-screen {
   border: 1px solid var(--cf-border);
   border-radius: 1.35rem;
   background: linear-gradient(146deg, var(--cf-panel-top), var(--cf-panel-bottom) 72%);
+  box-shadow: var(--cf-panel-shadow);
   color: var(--cf-text);
 }
 
 .cf-screen .cf-feature,
 .cf-workspace :where(header):has(h1) {
   background:
-    radial-gradient(ellipse 42% 160% at 100% 0, rgb(212 88 205 / 13%), transparent),
+    radial-gradient(ellipse 42% 160% at 100% 0, var(--cf-feature-halo), transparent),
     linear-gradient(125deg, var(--cf-feature-top), var(--cf-feature-bottom) 76%);
 }
 
@@ -158,8 +109,8 @@ html[data-theme="light"] .cf-screen {
 }
 
 .cf-screen .cf-primary-action {
-  border: 1px solid #dbb8ff;
-  background: linear-gradient(107deg, #c5a4ff, #efaceb);
+  border: 1px solid var(--cf-action-border);
+  background: var(--cf-action-gradient);
   color: var(--cf-action-ink);
   font-weight: 800;
   box-shadow: 0 5px 20px var(--cf-glow);
@@ -174,14 +125,14 @@ html[data-theme="light"] .cf-screen {
 }
 
 .cf-screen :is(input, textarea, select):not([type="range"], [type="checkbox"], [type="radio"], [type="file"]) {
-  border-color: var(--cf-border);
+  border-color: var(--cf-control-border);
   background: var(--cf-field);
   color: var(--cf-text);
 }
 
 .cf-screen :is(input, textarea)::placeholder {
-  color: var(--cf-text-muted);
-  opacity: 0.8;
+  color: var(--cf-placeholder);
+  opacity: 1;
 }
 
 .cf-screen input:is([type="checkbox"], [type="radio"], [type="range"]) {
@@ -194,7 +145,7 @@ html[data-theme="light"] .cf-screen {
   color: var(--cf-mint);
 }
 
-.cf-workspace button[aria-pressed="true"] {
+.cf-workspace button[aria-pressed="true"]:not(.cf-setting-choice) {
   border-color: var(--cf-primary);
   background-color: var(--cf-active);
 }
@@ -202,8 +153,8 @@ html[data-theme="light"] .cf-screen {
 .cf-entry {
   isolation: isolate;
   background:
-    radial-gradient(ellipse 46rem 31rem at 88% 10%, rgb(138 63 231 / 24%), transparent),
-    radial-gradient(ellipse 45rem 34rem at 6% 93%, rgb(206 74 174 / 18%), transparent),
+    radial-gradient(ellipse 46rem 31rem at 88% 10%, var(--cf-entry-halo), transparent),
+    radial-gradient(ellipse 45rem 34rem at 6% 93%, var(--cf-entry-pink), transparent),
     var(--cf-bg);
 }
 
@@ -212,7 +163,7 @@ html[data-theme="light"] .cf-screen {
   position: fixed;
   z-index: -1;
   inset: 10% 0 5%;
-  background: radial-gradient(circle, rgb(175 127 255 / 28%) 1px, transparent 1.45px) 0 0 / 1.15rem 1.15rem;
+  background: radial-gradient(circle, var(--cf-entry-dots) 1px, transparent 1.45px) 0 0 / 1.15rem 1.15rem;
   mask-image: radial-gradient(ellipse at left bottom, black, transparent 51%), radial-gradient(ellipse at right top, black, transparent 55%);
   pointer-events: none;
 }
@@ -228,7 +179,7 @@ html[data-theme="light"] .cf-screen {
   inline-size: min(100%, 28rem);
   padding: clamp(1.15rem, 4vw, 2rem);
   border-radius: 1.65rem;
-  box-shadow: 0 1.5rem 5rem rgb(5 2 12 / 23%);
+  box-shadow: var(--cf-entry-shadow);
 }
 
 .cf-entry-card h1 {
@@ -261,7 +212,7 @@ html[data-theme="light"] .cf-screen {
 
 .cf-documents {
   background:
-    radial-gradient(ellipse 43rem 28rem at 100% 0, rgb(134 64 236 / 19%), transparent),
+    radial-gradient(ellipse 43rem 28rem at 100% 0, var(--cf-legal-halo), transparent),
     var(--cf-bg);
 }
 
@@ -298,4 +249,61 @@ html[data-theme="light"] .cf-screen {
   .cf-workspace :is(a, button, input, select, textarea, summary) {
     scroll-margin-block-end: 5.25rem;
   }
+}
+
+.cf-screen .cf-route-loading {
+  background: var(--cf-loading-bg);
+  color: var(--cf-loading-ink);
+}
+
+.cf-screen .cf-sidebar-icon {
+  background-color: var(--cf-icon);
+}
+
+.cf-screen :is(.group:hover .cf-sidebar-icon, .cf-sidebar-icon[data-active]) {
+  background-color: var(--cf-icon-active);
+}
+
+.cf-screen .cf-sidebar-icon[data-active] {
+  filter: var(--cf-icon-glow);
+}
+
+.cf-screen [data-cf-logo="light"],
+html[data-theme="light"] .cf-screen [data-cf-logo="dark"] {
+  display: none;
+}
+
+html[data-theme="light"] .cf-screen [data-cf-logo="light"] {
+  display: block;
+}
+
+.cf-screen { scrollbar-color: var(--cf-scroll-thumb) transparent; }
+
+.cf-screen .cf-scrollbar,
+.cf-screen .custom-sidebar-scroll {
+  scrollbar-color: var(--cf-scroll-thumb) transparent;
+}
+
+.cf-screen :is(.cf-scrollbar, .custom-sidebar-scroll)::-webkit-scrollbar-thumb {
+  background-color: var(--cf-scroll-thumb);
+}
+
+.cf-screen :is(.cf-scrollbar, .custom-sidebar-scroll)::-webkit-scrollbar-thumb:hover {
+  background-color: var(--cf-scroll-thumb-hover);
+}
+
+html[data-theme="light"] .cf-screen :is(input, textarea, select):not([type="range"], [type="checkbox"], [type="radio"], [type="file"]):hover:not(:disabled) {
+  border-color: var(--cf-special-line);
+}
+
+html[data-theme="light"] .cf-screen .cf-primary-action:disabled {
+  border-color: var(--cf-border);
+  background: var(--cf-bg-secondary);
+  color: var(--cf-text-muted);
+  opacity: 1;
+}
+
+html[data-theme="light"] .cf-screen .cf-setting-choice[aria-pressed="true"] {
+  border-color: var(--cf-special-line);
+  background: var(--cf-selected-wash);
 }

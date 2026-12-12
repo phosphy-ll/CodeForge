@@ -137,22 +137,23 @@ export default function NotificationBell() {
         className={[
           "group relative flex h-12 w-12 items-center justify-center rounded-2xl",
           "border border-[var(--cf-border)] bg-[var(--cf-card)] text-[var(--cf-text)]",
-          "shadow-[0_14px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl transition-all duration-300",
+          "shadow-[var(--cf-float-shadow)] backdrop-blur-xl transition-all duration-300",
           "hover:border-[var(--cf-primary)]/45 hover:bg-[var(--cf-primary)]/10 hover:shadow-[0_16px_46px_var(--cf-glow)]",
         ].join(" ")}
         aria-label="Notifications"
+        aria-expanded={open}
       >
         <span className="relative z-10 text-lg">⚡</span>
 
         {unreadCount > 0 ? (
-          <span className="absolute -right-2 -top-2 z-20 flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--cf-primary)] px-2 text-[11px] font-black leading-none text-white">
+          <span className="absolute -right-2 -top-2 z-20 flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--cf-badge-fill)] px-2 text-[11px] font-black leading-none text-white">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         ) : null}
       </button>
 
       {open ? (
-        <div className="absolute right-0 mt-3 w-[360px] overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] backdrop-blur-xl">
+        <div className="absolute right-0 mt-3 w-[min(360px,calc(100vw-3rem))] overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] shadow-[var(--cf-float-shadow)] backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-[var(--cf-border)] px-5 py-4">
             <div>
               <p className="text-sm font-black text-[var(--cf-text)]">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Bell,
@@ -293,11 +293,11 @@ export default function SettingsPage() {
               </div>
 
               {resetMessage ? (
-                <p className="mt-3 text-sm text-emerald-400">{resetMessage}</p>
+                <p className="mt-3 text-sm text-positive">{resetMessage}</p>
               ) : null}
 
               {resetError ? (
-                <p className="mt-3 text-sm text-red-400">{resetError}</p>
+                <p className="mt-3 text-sm text-negative">{resetError}</p>
               ) : null}
             </div>
 
@@ -639,10 +639,11 @@ function ChoiceButton({
     <button
       onClick={onClick}
       disabled={loading}
+      aria-pressed={active}
       className={[
-        "group relative overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 disabled:cursor-wait disabled:opacity-70 md:p-4",
+        "cf-setting-choice group relative overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 disabled:cursor-wait disabled:opacity-70 md:p-4",
         "before:absolute before:inset-0 before:bg-[linear-gradient(135deg,rgba(255,255,255,0.16),rgba(255,255,255,0.03))] before:opacity-0 before:transition-opacity before:duration-300",
-        "after:absolute after:-left-1/3 after:top-0 after:h-full after:w-1/2 after:rotate-12 after:bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)] after:opacity-0 after:transition-all after:duration-500",
+        "after:absolute after:-left-1/3 after:top-0 after:h-full after:w-1/2 after:rotate-12 after:bg-[image:var(--cf-card-glint)] after:opacity-0 after:transition-all after:duration-500",
         "hover:after:left-[120%] hover:after:opacity-100 hover:before:opacity-100",
         active
           ? "border-[var(--cf-primary)] bg-[var(--cf-primary)]/15"
@@ -701,6 +702,9 @@ function ToggleRow({
     <button
       onClick={() => onChange(!enabled)}
       disabled={loading}
+      role="switch"
+      aria-checked={enabled}
+      aria-label={title}
       className="flex w-full items-center justify-between gap-4 cf-inset rounded-2xl border p-4 text-left transition hover:border-[var(--cf-primary)]/40 disabled:cursor-wait disabled:opacity-70"
     >
       <div>
@@ -808,7 +812,7 @@ function HourRow({
         value={value}
         disabled={disabled}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="mt-4 w-full accent-violet-500 disabled:cursor-wait disabled:opacity-60"
+        className="mt-4 w-full accent-special-fill disabled:cursor-wait disabled:opacity-60"
       />
     </label>
   );
@@ -837,6 +841,15 @@ function EditProfileModal({
   onSave: () => void;
 }) {
   const avatarPreview = form.avatar_url.trim();
+  const dialog = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const trigger = document.activeElement;
+    dialog.current?.focus();
+    return () => {
+      if (trigger instanceof HTMLElement) trigger.focus();
+    };
+  }, []);
 
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm">
@@ -845,15 +858,42 @@ function EditProfileModal({
         onClick={onClose}
         className="absolute inset-0"
         aria-label="Close edit profile"
+        tabIndex={-1}
       />
 
-      <div className="relative w-full max-w-lg cf-panel p-6">
+      <div
+        ref={dialog}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="edit-profile-title"
+        tabIndex={-1}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && !saving) onClose();
+          if (event.key !== "Tab") return;
+
+          const controls = event.currentTarget.querySelectorAll<HTMLElement>(
+            ":is(input, textarea, button):enabled"
+          );
+          const first = controls[0];
+          const last = controls[controls.length - 1];
+          const focused = document.activeElement;
+
+          if (event.shiftKey && (focused === first || focused === event.currentTarget)) {
+            event.preventDefault();
+            last?.focus();
+          } else if (!event.shiftKey && focused === last) {
+            event.preventDefault();
+            first?.focus();
+          }
+        }}
+        className="cf-panel relative max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain p-6"
+      >
         <div className="mb-6">
           <p className="text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-accent)]">
             Profile
           </p>
 
-          <h2 className="mt-2 text-3xl font-black text-[var(--cf-text)]">
+          <h2 id="edit-profile-title" className="mt-2 text-3xl font-black text-[var(--cf-text)]">
             Edit profile
           </h2>
 
@@ -930,7 +970,7 @@ function EditProfileModal({
           </label>
 
           {error ? (
-            <div className="rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            <div className="rounded-2xl border border-negative-line/20 bg-negative-fill/10 px-4 py-3 text-sm text-negative">
               {error}
             </div>
           ) : null}
