@@ -6,6 +6,7 @@ Evidence-only strategies never award points or claim that a task is verified.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from typing import Any, Protocol
@@ -15,6 +16,7 @@ import httpx
 
 
 COMMIT_PATH = re.compile(r"^/([A-Za-z0-9-]{1,39})/([A-Za-z0-9_.-]{1,100})/commit/([a-fA-F0-9]{7,40})/?$")
+MAX_EVIDENCE_RESPONSE_BYTES = 256_000
 
 
 @dataclass(frozen=True)
@@ -107,7 +109,10 @@ class ManualReviewStrategy:
 def parse_public_commit_url(url: str | None) -> tuple[str, str, str] | None:
     if not url or len(url) > 500:
         return None
-    parsed = urlparse(url)
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return None
     if (
         parsed.scheme != "https"
         or parsed.netloc.lower() != "github.com"
@@ -139,12 +144,17 @@ class _GitHubStrategyBase:
             headers={"Accept": "application/vnd.github+json", "User-Agent": "CodeForge-Verification"},
         ) as client:
             try:
-                response = await client.get(path)
-                if response.status_code == 404:
-                    return 404, {}
-                if response.status_code != 200 or len(response.content) > 256_000:
-                    return 503, {}
-                payload = response.json()
+                async with client.stream("GET", path) as response:
+                    if response.status_code == 404:
+                        return 404, {}
+                    if response.status_code != 200:
+                        return 503, {}
+                    body = bytearray()
+                    async for chunk in response.aiter_bytes(chunk_size=16_384):
+                        if len(body) + len(chunk) > MAX_EVIDENCE_RESPONSE_BYTES:
+                            return 503, {}
+                        body.extend(chunk)
+                payload = json.loads(body)
                 return (200, payload) if isinstance(payload, dict) else (503, {})
             except (httpx.HTTPError, ValueError):
                 return 503, {}
@@ -187,7 +197,8 @@ class AutomatedTestsEvidenceStrategy(_GitHubStrategyBase):
                 "GitHub Actions run could not be confirmed.",
             )
         actual_sha = str(payload.get("head_sha", "")).lower()
-        full_name = str((payload.get("repository") or {}).get("full_name", "")).lower()
+        repository = payload.get("repository")
+        full_name = str(repository.get("full_name", "")).lower() if isinstance(repository, dict) else ""
         valid_run = (
             actual_sha.startswith(sha) and bool(actual_sha)
             and full_name == f"{owner}/{repo}".lower()

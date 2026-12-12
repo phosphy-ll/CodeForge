@@ -45,6 +45,7 @@ def test_manual_never_grades():
     "https://github.com/alice/demo",
     "https://github.com/alice/demo/commit/not-a-sha",
     "https://github.com/alice/demo/commit/abcdefa?redirect=https://evil.com",
+    "https://[invalid/alice/demo/commit/abcdefa",
 ])
 def test_github_url_rejects_unsafe_or_wrong_inputs(url):
     assert parse_public_commit_url(url) is None
@@ -255,6 +256,20 @@ def test_oversized_github_response_is_rejected():
     assert outcome.evidence_confirmed is False
 
 
+def test_oversized_response_stops_consuming_the_stream():
+    class OversizedStream(httpx.AsyncByteStream):
+        async def __aiter__(self):
+            yield b"x" * 262_144
+            pytest.fail("Evidence reader continued after reaching the response size limit")
+
+    transport = httpx.MockTransport(
+        lambda _request: httpx.Response(200, stream=OversizedStream())
+    )
+    outcome = check_github_with_transport(transport)
+    assert outcome.state == "unavailable"
+    assert outcome.evidence_confirmed is False
+
+
 def test_unexpected_json_shape_is_handled():
     outcome = check_github_with_transport(
         http_transport(payload=[])
@@ -275,6 +290,7 @@ def test_commit_mismatch_is_not_accepted():
     "changes",
     [
         {"repository": {"full_name": "mallory/other"}},
+        {"repository": "unexpected repository shape"},
         {"head_sha": "fedcba1234"},
         {"status": "queued"},
         {"conclusion": "failure"},
