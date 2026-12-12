@@ -2,8 +2,8 @@
 
 import * as Sentry from "@sentry/nextjs";
 import NextError from "next/error";
-import { useEffect } from "react";
-import { themeInitScript } from "@/lib/theme";
+import { useEffect, useLayoutEffect } from "react";
+import { THEME_STORAGE_KEY, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 export default function GlobalError({
@@ -11,6 +11,18 @@ export default function GlobalError({
 }: {
   error: Error & { digest?: string };
 }) {
+  useLayoutEffect(() => {
+    // The error document may be mounted by React after a client-side exception.
+    try {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {
+      // The default palette remains usable if storage is unavailable.
+    }
+  }, []);
+
   useEffect(() => {
     Sentry.captureException(error);
   }, [error]);
