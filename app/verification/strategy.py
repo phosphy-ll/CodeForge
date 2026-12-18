@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 from urllib.parse import urlparse
@@ -73,8 +74,13 @@ class VerificationStrategy(Protocol):
     async def verify(self, context: VerificationContext) -> VerificationResult: ...
 
 
+class AIReviewPort(Protocol):
+    async def review_submission(self, **kwargs: Any) -> dict[str, Any]: ...
+    async def precheck_submission(self, user: Any, **kwargs: Any) -> dict[str, Any]: ...
+
+
 class AIReviewStrategy:
-    def __init__(self, ai_service: Any):
+    def __init__(self, ai_service: AIReviewPort):
         self.ai_service = ai_service
 
     async def verify(self, context: VerificationContext) -> VerificationResult:
@@ -218,26 +224,74 @@ class AutomatedTestsEvidenceStrategy(_GitHubStrategyBase):
         )
 
 
+class VerificationCreator(ABC):
+    """Run a verification using the product supplied by the concrete creator."""
+
+    @abstractmethod
+    def create_strategy(self) -> VerificationStrategy:
+        """Build the strategy with the dependencies for this verification mode."""
+
+    async def verify(self, context: VerificationContext) -> VerificationResult:
+        return await self.create_strategy().verify(context)
+
+
+class AIReviewCreator(VerificationCreator):
+    def __init__(self, ai_service: AIReviewPort):
+        self._ai_service = ai_service
+
+    def create_strategy(self) -> VerificationStrategy:
+        return AIReviewStrategy(self._ai_service)
+
+
+class GitHubEvidenceCreator(VerificationCreator):
+    def __init__(self, transport: httpx.AsyncBaseTransport | None = None):
+        self._transport = transport
+
+    def create_strategy(self) -> VerificationStrategy:
+        return GitHubEvidenceStrategy(self._transport)
+
+
+class AutomatedTestsEvidenceCreator(VerificationCreator):
+    def __init__(self, transport: httpx.AsyncBaseTransport | None = None):
+        self._transport = transport
+
+    def create_strategy(self) -> VerificationStrategy:
+        return AutomatedTestsEvidenceStrategy(self._transport)
+
+
+class ManualReviewCreator(VerificationCreator):
+    def create_strategy(self) -> VerificationStrategy:
+        return ManualReviewStrategy()
+
+
 class VerificationService:
     """Context: delegates work through one interchangeable Strategy interface."""
 
-    def __init__(self, ai_service: Any, transport: httpx.AsyncBaseTransport | None = None):
-        self.strategies: dict[str, VerificationStrategy] = {
-            "ai": AIReviewStrategy(ai_service),
-            "github": GitHubEvidenceStrategy(transport),
-            "automated_tests": AutomatedTestsEvidenceStrategy(transport),
-            "manual": ManualReviewStrategy(),
+    def __init__(
+        self,
+        ai_service: AIReviewPort | None,
+        transport: httpx.AsyncBaseTransport | None = None,
+    ):
+        self._ai_service = ai_service
+        self._creators: dict[str, VerificationCreator] = {
+            "github": GitHubEvidenceCreator(transport),
+            "automated_tests": AutomatedTestsEvidenceCreator(transport),
+            "manual": ManualReviewCreator(),
         }
+        if ai_service is not None:
+            self._creators["ai"] = AIReviewCreator(ai_service)
 
     async def verify(self, strategy: str, context: VerificationContext) -> VerificationResult:
-        implementation = self.strategies.get(strategy)
-        if implementation is None:
+        creator = self._creators.get(strategy)
+        if creator is None:
             raise ValueError("Unknown verification strategy")
-        return await implementation.verify(context)
+        return await creator.verify(context)
 
     async def precheck_submission(self, user: Any, **kwargs: Any) -> dict[str, Any]:
         """Preserve the existing optional AI precheck used by SubmissionService."""
-        return await self.strategies["ai"].ai_service.precheck_submission(user, **kwargs)
+        if self._ai_service is None:
+            raise RuntimeError("AI precheck requires an AI review service")
+        return await self._ai_service.precheck_submission(user, **kwargs)
 
     async def review_submission(self, **kwargs: Any) -> dict[str, Any]:
         """Compatibility adapter for CodeForge's existing AI review code path."""

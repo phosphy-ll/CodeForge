@@ -38,8 +38,8 @@ jobs:
           python-version: "3.12"
       - name: Install isolated test dependencies
         run: python -m pip install pytest==9.0.2 httpx==0.28.1
-      - name: Run Strategy unit tests
-        run: python -m pytest -q tests/test_verification_strategy.py
+      - name: Run verification Strategy and Factory Method unit tests
+        run: python -m pytest -q tests/test_verification_strategy.py tests/test_verification_factory_method.py
 
   verification-frontend:
     runs-on: ubuntu-latest
