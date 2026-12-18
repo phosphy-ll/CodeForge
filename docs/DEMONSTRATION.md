@@ -1,5 +1,7 @@
 # Academic demonstration
 
+For the exam, start with the local workspace and use the [public submission release](https://github.com/phosphy-ll/CodeForge/releases/tag/v1.1.1-academic) for files and source evidence. The presentation’s QR on slide 18 opens the earlier v1.1.0 baseline.
+
 Use [local setup](../README.md#run-locally-on-windows) with a test account, then open **Verification** from the sidebar or mobile navigation. The [semester matrix](PROJECT_TIMELINE.md) maps each planned checkpoint to the available evidence.
 
 ## Evidence checks

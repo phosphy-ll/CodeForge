@@ -1,5 +1,7 @@
 # Exam extension and repository audit
 
+Kirill Kim and Danil Kim, group **SIS 2410-CS**. IITU, Software Design Patterns, 2026. Lecturer Olimzhon Baimuratov approved the Advanced Learning Management System adaptation, as confirmed by the submitting team.
+
 The exam work starts from 0a54996, the tested light-theme follow-up to the semester snapshot. Commit 60983d4 adds Factory Method and its tests. The original plan is byte-identical to the supplied DOCX (SHA-256 fa8d41a2483fcc0d7a07dd26bd4520698f80a7b934472b15604687ea667ef48c). See the [historical 15 weeks](../PROJECT_TIMELINE.md).
 
 | Area | What was reviewed |
@@ -12,3 +14,5 @@ The exam work starts from 0a54996, the tested light-theme follow-up to the semes
 | Automated assurance | Strategy, Factory Method, real-ASGI staging, migration and frontend contracts. [Testing](../TESTING.md) |
 
 State objects and an application-owned security chain were evaluated. The existing review states govern database mutations and grading transitions, and there is no demonstrated duplication reduction from introducing objects at each state. The evidence endpoint keeps a short and auditable fixed guard sequence. Both patterns retain their previous classification. [Comparison](../PATTERN_COMPARISON.md)
+
+The [v1.1.1 submission](https://github.com/phosphy-ll/CodeForge/releases/tag/v1.1.1-academic) updates academic materials. The supplied PowerPoint retains its original v1.1.0 references. Use the [local demonstration guide](../DEMONSTRATION.md) during the exam.

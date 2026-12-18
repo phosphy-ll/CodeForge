@@ -1,111 +1,154 @@
 # CodeForge final defense script
-The speaking assignments are for rehearsal. Use the team worksheet to confirm development contributions.
-Planned duration 8:49. Kirill 4:25, Danil 4:24. Backup slides are outside this time.
+Kirill Kim and Danil Kim, group **SIS 2410-CS**. IITU, Software Design Patterns, 2026. Lecturer Olimzhon Baimuratov.
+Slides 1–18 use the supplied PowerPoint speaker notes as the spoken script. The timing is a rehearsal estimate of **8:26**. Slides 19–30 are technical backups.
+Current submission: [v1.1.1-academic](https://github.com/phosphy-ll/CodeForge/releases/tag/v1.1.1-academic). The supplied deck’s embedded v1.1.0 links refer to the preserved baseline.
 
-## 1. CodeForge
-**Kirill Kim · 19 seconds**
-Welcome. We are Kirill and Danil Kim. CodeForge is a platform that turns a developer goal into tasks and evidence of progress. We will show how we designed the verification system and how we checked its behaviour.
-**Terms** verification, evidence
-**On screen** Show the public repository cover.
+## 1. Proof by Design
+**26 seconds (estimate)**
 
-## 2. Why proof matters
-**Kirill Kim · 28 seconds**
-A developer can watch a tutorial or publish a commit without completing a specific task well. CodeForge helps learners turn a goal into work they can complete. It records submissions and checks evidence. We distinguish public metadata from a task grade because a real commit can still contain incomplete work.
-**Terms** metadata, grade, task outcome
-**On screen** Point at the distinction between proof and review.
+Imagine a student submits a GitHub commit for a programming assignment. The link works and all the tests are green. Would you give the student full marks? That question led us to redesign how CodeForge checks evidence and grades work. Let’s follow one example through the system.
 
-## 3. Aim and method
-**Kirill Kim · 29 seconds**
-Our aim was to apply patterns from all three GoF categories in a real system. We inspected the earlier release, identified the responsibility for construction, and refactored it before running the existing tests. We added tests for the new creator roles and checked the interface with isolated browser data.
-**Terms** baseline, refactoring, regression
-**On screen** Show the version tags if asked.
+## 2. A roadmap for building a Python API
+**27 seconds (estimate)**
 
-## 4. The learner workflow
-**Kirill Kim · 30 seconds**
-The dashboard tells the learner where they stand. The roadmap shows milestones and tasks. Today selects the next work from that plan. Verification Lab is a separate place to check a public commit or CI run. These screenshots show the actual local interface with isolated test responses.
-**Terms** roadmap, milestone, daily plan
-**On screen** Point to Verification Lab as a separate destination.
+Take a learner who wants to build a Python API. CodeForge breaks that goal into milestones and individual tasks. Here, the first milestone covers the basics of a library API. The learner can see which tasks still need work and open the next one directly from the roadmap.
 
-## 5. System architecture
-**Kirill Kim · 32 seconds**
-The browser calls a versioned FastAPI API. Services use SQLAlchemy and PostgreSQL for persistent state. The verification service can use GitHub for evidence and the existing AI provider for grading. The submission service owns the path that writes a reviewed result. This boundary is central to the system.
-**Terms** API, provider, persistence
-**On screen** Show app/api/v1/verification.py and app/services/submission_service.py.
+## 3. What does a commit prove?
+**27 seconds (estimate)**
 
-## 6. Pattern inventory
-**Kirill Kim · 29 seconds**
-Factory Method is our application-owned creational example. Adapter and Facade are structural examples. Strategy is our main behavioral pattern. Several other mechanisms use frameworks or implement only part of a classic pattern. We list those statuses separately so the evidence stays clear.
-**Terms** creational, structural, behavioral
-**On screen** Open the 23-pattern inventory if asked.
+Today’s task asks the learner to design a library endpoint. Suppose they submit a commit that changes only the README. GitHub can confirm that this commit exists. A reviewer still needs to check whether the learner actually built the endpoint. We designed the system around that distinction.
 
-## 7. Factory Method
-**Kirill Kim · 35 seconds**
-The old service constructed all strategies when it was created. The new service selects a creator. The base creator runs verification by calling an abstract creation method. A concrete creator builds the appropriate product with its own dependencies. For example, GitHubEvidenceCreator passes its HTTP transport to GitHubEvidenceStrategy. The evidence route can use the same design without an AI provider.
-**Terms** creator, concrete creator, product, injection
-**On screen** Open VerificationCreator and GitHubEvidenceCreator.
+## 4. The commit exists. Is the task complete?
+**28 seconds (estimate)**
 
-## 8. Strategy
-**Kirill Kim · 32 seconds**
-Strategy is about behaviour. All four products implement verify and return a VerificationResult. A commit strategy checks the public commit identity. An Actions strategy also checks the run, repository and conclusion. AI returns a grade through the existing workflow. Manual review asks for a human decision.
-**Terms** strategy, context, result, delegation
-**On screen** Show VerificationStrategy and the four products.
+Here is what the learner sees in Verification Lab. The green message means that GitHub returned matching evidence. Look at the fields below it. The task stays open, the score is empty and the learner earns zero points. That is the expected result of a successful evidence check.
 
-## 9. Strategy in source code
-**Kirill Kim · 31 seconds**
-The service looks up a creator by the mode key. An unknown key stops the request. The creator builds a product and awaits its verify method. The product returns a typed result. The public evidence serializer and the older grade adapter each enforce the contract needed by their caller.
-**Terms** dispatch, protocol, contract
-**On screen** Open the clickable app/verification/strategy.py link.
+## 5. Where CodeForge records a grade
+**28 seconds (estimate)**
 
-## 10. Structural patterns
-**Danil Kim · 29 seconds**
-The Adapter turns the new result into the score and feedback expected by the old submission workflow. The Facade combines several dashboard reads behind one service method. The auth guard mediates access to routed content through React. The API also checks authentication itself.
-**Terms** adapter, facade, proxy
-**On screen** Open review_submission and DashboardService.get_dashboard.
+The Next.js client sends requests to a FastAPI backend. Both paths use the verification service. The evidence route checks public GitHub data and returns a response. The submission service can ask for an AI review and save the grade in PostgreSQL. Only the submission path can change task progress.
 
-## 11. Other mechanisms
-**Danil Kim · 29 seconds**
-The app shell listens for goal events through the browser. Submission statuses affect behaviour, but CodeForge has no separate GoF state objects. Axios provides a chain of interceptors. Python caching gives us a shared settings accessor in one process. Those mechanisms support the design and have documented limits.
-**Terms** event, lifecycle, interceptor, cached accessor
-**On screen** Show app shell, review_state.py, api.ts and config.py.
+## 6. When should the service build a strategy?
+**29 seconds (estimate)**
 
-## 12. SOLID and object orientation
-**Danil Kim · 34 seconds**
-The route and the algorithms have different responsibilities. Adding a product uses the same strategy contract. A result must still satisfy the semantics expected by its consumer. Evidence has a small interface and AI uses a separate provider port. The result encapsulates conversion, the protocol abstracts behaviour, creators inherit the operation and runtime dispatch provides polymorphism.
-**Terms** encapsulation, abstraction, inheritance, polymorphism
-**On screen** Show VerificationResult, AIReviewPort and the creator subclasses.
+We traced one request through the original service and found that it built all four strategies up front. We compared a dictionary of constructors with a design that gives each mode its own creator. Then we repeated the original tests and added cases to check exactly which product each creator builds.
 
-## 13. Before and after
-**Danil Kim · 31 seconds**
-Before, the service built four concrete strategies in its constructor. Now it registers creators and the selected one builds a product on demand. This adds a few classes and makes dependency wiring explicit. An Abstract Factory would be useful for a family of related products. Our system needs one product for each selected mode.
-**Terms** eager construction, Simple Factory, Abstract Factory
-**On screen** Open the before-and-after comparison.
+## 7. Factory Method creates the verifier
+**31 seconds (estimate)**
 
-## 14. Security and evidence
-**Danil Kim · 34 seconds**
-The API authenticates the learner and validates the request. It applies a user quota and sends bounded requests to a fixed GitHub API. A successful response confirms metadata, and the output still has zero points. A mismatched run fails validation. Upstream outages return a service error without creating a submission or a grade.
-**Terms** JWT, quota, bounded response, read-only
-**On screen** Open the evidence route and VerificationResult.to_evidence_check.
+Factory Method answers the question of what to create. The base creator defines the verification step. Each subclass supplies its own implementation of create strategy. For a commit check, the GitHub creator passes an HTTP transport to the new strategy. This also lets our tests supply a controlled GitHub response.
 
-## 15. Development and team
-**Danil Kim · 27 seconds**
-The original fifteen-week plan remains in the repository. The earlier academic release records the semester work, and this version adds a creational pattern and new exam materials. Kirill and Danil will confirm their own contributions with evidence in the team worksheet. This presentation split is a rehearsal plan.
-**Terms** milestone, evidence matrix, contribution
-**On screen** Open the unchanged plan and team worksheet.
+## 8. Strategy defines how to check the work
+**29 seconds (estimate)**
 
-## 16. Testing and results
-**Danil Kim · 34 seconds**
-We ran 56 backend and 12 frontend cases. The backend total includes one multi-step ASGI test and four migration cases. The database was disposable and external responses were controlled. TypeScript and the production frontend build also passed. Our GitHub Actions screenshot shows the technical run that checked the Factory Method change.
-**Terms** ASGI, migration, test fixture, CI
-**On screen** Point to the real Actions screenshot.
+Strategy answers a different question. What check should the system perform? A commit check looks up a specific revision. The Actions check also inspects the workflow result. Manual review asks a person to decide. AI review returns a score. Each algorithm accepts the same context and returns the same result type.
 
-## 17. Findings and next steps
-**Danil Kim · 25 seconds**
-The exam implementation covers all three required categories while retaining the application’s grading contract. A public verification report has clear limits: it confirms metadata rather than code quality. With multiple server instances we would evaluate a shared quota. We would also measure provider reliability and review outcomes before making broader claims.
-**Terms** maintainability, reliability, shared quota
-**On screen** Return to the original aim.
+## 9. Adapter keeps the grading interface intact
+**28 seconds (estimate)**
 
-## 18. References and access
-**Danil Kim · 21 seconds**
-The academic release contains the code, report and this presentation. The linked design catalogue gives implementation details, diagrams and alternatives. Our main sources include the GoF book, work on modular design and SOLID, and official security and API documentation. Thank you for your attention. We are ready for questions.
-**Terms** references, release, traceability
-**On screen** Show the three QR codes.
+One caller still expects a dictionary containing a score and feedback. The Adapter lets that caller keep its existing interface. It builds the context, runs the AI strategy and converts the result back into a dictionary. If someone passes an evidence result into that conversion, the code rejects it.
+
+## 10. Facade assembles the dashboard
+**28 seconds (estimate)**
+
+The dashboard illustrates our second structural pattern. The browser needs a daily plan, a streak and a rank. It makes one request. Behind that request, the Facade coordinates several services. Unlike the Adapter, which translates a format, the Facade gives the browser a simpler way to use multiple services together.
+
+## 11. How review status changes feedback
+**27 seconds (estimate)**
+
+What happens when a learner revises an answer? The first review may ask for changes. If the next attempt passes, CodeForge clears the old failure message and keeps the earlier question with its answer. We call this a partial State implementation because conditional rules still control the transitions.
+
+## 12. What updates, and what stays shared?
+**27 seconds (estimate)**
+
+Two mechanisms come from the runtime. When a learner changes a goal, the browser publishes an event. The workspace listens and refreshes its view. That is Observer in practice. Python also caches settings inside a worker. This resembles Singleton, although another worker can have its own settings instance.
+
+## 13. How the browser handles access
+**27 seconds (estimate)**
+
+Two more mechanisms help with access. The React guard checks the session before showing the workspace. Axios interceptors add authentication information and handle expired sessions. These resemble Proxy and Chain of Responsibility. A user can bypass a browser screen, so the API checks the token independently on every protected request.
+
+## 14. SOLID in the verification service
+**29 seconds (estimate)**
+
+These patterns also illustrate object-oriented design. Creators inherit a common operation. Different strategies respond to the same method, which gives us polymorphism. The result object controls conversion. One limit remains. Adding a fifth public mode also means updating the registry and the validators on both sides of the API.
+
+## 15. What if the workflow belongs to another repo?
+**30 seconds (estimate)**
+
+Consider an Actions link from the wrong repository. Even if the workflow passed, the evidence must match the requested repository and commit. The backend checks the user’s quota and limits what it downloads. If GitHub is unavailable, the learner receives a service error and their grade stays unchanged.
+
+## 16. What the automated tests covered
+**31 seconds (estimate)**
+
+We ran fifty-six backend tests and twelve frontend tests. One integration case used real authentication tokens and a temporary PostgreSQL database. We supplied controlled responses for GitHub and AI so that we could repeat the test. We also checked that an evidence request left the submission count and rating unchanged.
+
+## 17. What the refactor changed
+**28 seconds (estimate)**
+
+Our main design tradeoff is more supporting code. Four creator classes make dependencies clearer, but a dictionary would be shorter if every strategy needed the same inputs. We would next test the dashboard’s side effects directly and check how quotas behave when several server processes handle requests for the same learner.
+
+## 18. When should the learner earn credit?
+**26 seconds (estimate)**
+
+So, would we award full marks for that first commit? We would confirm that it exists and ask for a review of the endpoint. The release contains the code and report. The pattern catalogue links each decision to its implementation. Thank you. We welcome your questions.
+
+## 19. How the creator calls a strategy
+**Backup**
+
+The creator calls its own creation method. Python resolves the override at runtime, then the creator awaits the new strategy.
+
+## 20. UML class diagram for a GitHub check
+**Backup**
+
+The upward links show inheritance and protocol conformance. The lower dependency shows the specific product the GitHub creator constructs. Python uses structural typing for the strategy protocol.
+
+## 21. How the service handles unknown modes
+**Backup**
+
+An unsupported key stops dispatch. The caller receives an error before any strategy can run.
+
+## 22. What the evidence response contains
+**Backup**
+
+An empty score means that no grading took place. A score of zero would have a different meaning.
+
+## 23. What each object owns
+**Backup**
+
+A typed result owns its conversion logic. The creator can call any object that meets the strategy protocol.
+
+## 24. How the dashboard gathers progress
+**Backup**
+
+A dashboard read can update streak and rank. Focused tests should check those side effects as well as the returned data.
+
+## 25. What happens after a successful revision?
+**Backup**
+
+The follow-up answer stays paired with the original question. The helper handles status values directly, so we classify State as partial.
+
+## 26. How a goal becomes daily work
+**Backup**
+
+The daily plan determines what the learner sees today. The separate submission record lets the review process preserve feedback.
+
+## 27. What the integration test verifies
+**Backup**
+
+The database and authentication checks are real. Controlled provider responses make success and failure reproducible.
+
+## 28. How the team classified all 23 GoF patterns
+**Backup**
+
+We counted each pattern once. The framework group includes similar mechanisms with documented limitations. The remaining fourteen have no application implementation.
+
+## 29. Which patterns are absent?
+**Backup**
+
+For example, goals and tasks form a hierarchy, but they have no common operation for leaves and containers. That rules out Composite.
+
+## 30. Where to find the project evidence
+**Backup**
+
+The links open the release, design catalogue, tests and requirements matrix. The original fifteen-week plan remains in the repository.

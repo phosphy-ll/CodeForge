@@ -1,111 +1,154 @@
-# Подготовка к защите CodeForge
-Распределение выступления ориентировочное. Личный вклад нужно подтвердить отдельно.
-Примерная длительность 8:49. Кирилл 4:25, Данил 4:24. Резервные слайды вне основного времени.
+# Пояснения к защите CodeForge
+Кирилл Ким и Данил Ким, группа **SIS 2410-CS**. IITU, Software Design Patterns, 2026. Преподаватель Олимжон Баймуратов.
+Примерное время слайдов 1–18 — **8:26**. Слайды 19–30 открывайте по вопросам.
+Текущий комплект сдачи — [v1.1.1-academic](https://github.com/phosphy-ll/CodeForge/releases/tag/v1.1.1-academic). В оригинальных слайдах сохранены ссылки на базовый релиз v1.1.0.
 
-## 1. CodeForge
-**Kirill Kim · 19 сек.**
-Кратко представьте команду и продукт. Объясните, что защита посвящена архитектуре проверки и её тестированию.
-**Термины** verification, evidence
-**Что показать** Show the public repository cover.
+## 1. Proof by Design
+**≈ 26 сек.**
 
-## 2. Why proof matters
-**Kirill Kim · 28 сек.**
-Приведите пример коммита, который существует, но ничего не доказывает о качестве решения.
-**Термины** metadata, grade, task outcome
-**Что показать** Point at the distinction between proof and review.
+Начните с вопроса к аудитории. Рабочая ссылка на коммит и зелёные тесты сами по себе не отвечают на вопрос, выполнил ли студент задание.
 
-## 3. Aim and method
-**Kirill Kim · 29 сек.**
-Назовите метод работы. Исходный релиз служит базой сравнения, после рефакторинга выполняются тесты.
-**Термины** baseline, refactoring, regression
-**Что показать** Show the version tags if asked.
+## 2. A roadmap for building a Python API
+**≈ 27 сек.**
 
-## 4. The learner workflow
-**Kirill Kim · 30 сек.**
-Коротко пройдите четыре экрана. Скриншоты сняты с реального фронтенда с тестовыми ответами.
-**Термины** roadmap, milestone, daily plan
-**Что показать** Point to Verification Lab as a separate destination.
+Покажите цель — Python API — и первый этап Library API Foundations. Дорожная карта раскладывает цель на задачи.
 
-## 5. System architecture
-**Kirill Kim · 32 сек.**
-Проследите от браузера к API. Отдельно покажите запись progress и чтение GitHub metadata.
-**Термины** API, provider, persistence
-**Что показать** Show app/api/v1/verification.py and app/services/submission_service.py.
+## 3. What does a commit prove?
+**≈ 27 сек.**
 
-## 6. Pattern inventory
-**Kirill Kim · 29 сек.**
-Назовите четыре полноценные реализации и объясните, почему статусы остальных маркируются отдельно.
-**Термины** creational, structural, behavioral
-**Что показать** Open the 23-pattern inventory if asked.
+Разберите пример коммита, который меняет один README. GitHub подтверждает его существование, а реализацию библиотечного эндпоинта нужно оценить отдельно.
 
-## 7. Factory Method
-**Kirill Kim · 35 сек.**
-Покажите абстрактный create_strategy и унаследованный verify. Фабрика создаёт продукт, а не решает, верно ли доказательство.
-**Термины** creator, concrete creator, product, injection
-**Что показать** Open VerificationCreator and GitHubEvidenceCreator.
+## 4. The commit exists. Is the task complete?
+**≈ 28 сек.**
 
-## 8. Strategy
-**Kirill Kim · 32 сек.**
-Подчеркните, что стратегии выполняют разные политики, а результат имеет общую форму.
-**Термины** strategy, context, result, delegation
-**Что показать** Show VerificationStrategy and the four products.
+На экране Verification Lab покажите подтверждённое доказательство и три поля результата. Задание остаётся открытым, оценки нет, баллы равны нулю.
 
-## 9. Strategy in source code
-**Kirill Kim · 31 сек.**
-Проведите по трём вызовам и покажите, где происходит выбор и где результат преобразуется.
-**Термины** dispatch, protocol, contract
-**Что показать** Open the clickable app/verification/strategy.py link.
+## 5. Where CodeForge records a grade
+**≈ 28 сек.**
 
-## 10. Structural patterns
-**Danil Kim · 29 сек.**
-Сравните перевод формата, упрощение интерфейса и ограничение доступа.
-**Термины** adapter, facade, proxy
-**Что показать** Open review_submission and DashboardService.get_dashboard.
+Проведите по схеме от Next.js к FastAPI и сервисам. Чтение GitHub-метаданных возвращает результат, а проверка отправленной работы может записать оценку в PostgreSQL.
 
-## 11. Other mechanisms
-**Danil Kim · 29 сек.**
-Назовите инфраструктуру у каждого механизма. Для State объясните отсутствие отдельных объектов состояний.
-**Термины** event, lifecycle, interceptor, cached accessor
-**Что показать** Show app shell, review_state.py, api.ts and config.py.
+## 6. When should the service build a strategy?
+**≈ 29 сек.**
 
-## 12. SOLID and object orientation
-**Danil Kim · 34 сек.**
-Свяжите пять букв SOLID и четыре принципа ООП с конкретными строками. Не утверждайте, что весь проект идеально следует им.
-**Термины** encapsulation, abstraction, inheritance, polymorphism
-**Что показать** Show VerificationResult, AIReviewPort and the creator subclasses.
+Сравните создание четырёх стратегий в исходном конструкторе и создание одного выбранного продукта. Укажите, как повторили исходные тесты и добавили тесты создателей.
 
-## 13. Before and after
-**Danil Kim · 31 сек.**
-До изменения сервис создавал все стратегии. После изменения композиция выбирает creator, который собирает один продукт.
-**Термины** eager construction, Simple Factory, Abstract Factory
-**Что показать** Open the before-and-after comparison.
+## 7. Factory Method creates the verifier
+**≈ 31 сек.**
 
-## 14. Security and evidence
-**Danil Kim · 34 сек.**
-Покажите успешную и неуспешную ветки. Исход проверки не меняет баллы.
-**Термины** JWT, quota, bounded response, read-only
-**Что показать** Open the evidence route and VerificationResult.to_evidence_check.
+Покажите, что базовый VerificationCreator определяет общий шаг verify, а конкретный создатель переопределяет create_strategy и передаёт HTTP-транспорт.
 
-## 15. Development and team
-**Danil Kim · 27 сек.**
-Представьте исходный план и новое дополнение. Перед защитой заполните таблицу реального вклада обоих участников.
-**Термины** milestone, evidence matrix, contribution
-**Что показать** Open the unchanged plan and team worksheet.
+## 8. Strategy defines how to check the work
+**≈ 29 сек.**
 
-## 16. Testing and results
-**Danil Kim · 34 сек.**
-Объясните разбиение числа 68. Сборка и TypeScript не считаются тест-кейсами.
-**Термины** ASGI, migration, test fixture, CI
-**Что показать** Point to the real Actions screenshot.
+Сопоставьте четыре алгоритма с их результатами. GitHub проверяет коммит, Actions проверяет прогон, Manual ожидает решения человека, AI возвращает оценку.
 
-## 17. Findings and next steps
-**Danil Kim · 25 сек.**
-Подведите итог и назовите ограничения без заявлений о производительности или сертификации.
-**Термины** maintainability, reliability, shared quota
-**Что показать** Return to the original aim.
+## 9. Adapter keeps the grading interface intact
+**≈ 28 сек.**
 
-## 18. References and access
-**Danil Kim · 21 сек.**
-Покажите QR и ссылку на релиз. После выступления открывайте дополнительные слайды по вопросам.
-**Термины** references, release, traceability
-**Что показать** Show the three QR codes.
+Объясните преобразование в обоих направлениях. Adapter создаёт VerificationContext из прежних аргументов и возвращает словарь с оценкой и обратной связью.
+
+## 10. Facade assembles the dashboard
+**≈ 28 сек.**
+
+Покажите один запрос дашборда и внутреннюю работу DashboardService. Фасад собирает план, streak и rank для браузера.
+
+## 11. How review status changes feedback
+**≈ 27 сек.**
+
+На примере повторной попытки объясните, что после успешной оценки устаревшая обратная связь очищается, а вопрос и исторический ответ остаются парой.
+
+## 12. What updates, and what stays shared?
+**≈ 27 сек.**
+
+Покажите два механизма среды. События цели обновляют AppShell, а настройки повторно используются через кеш одного процесса.
+
+## 13. How the browser handles access
+**≈ 27 сек.**
+
+Объясните роли AuthGuard и Axios. Сервер самостоятельно проверяет токен для защищённого запроса.
+
+## 14. SOLID in the verification service
+**≈ 29 сек.**
+
+Свяжите SOLID с VerificationCreator, VerificationStrategy и портами зависимостей. Новый публичный режим требует регистрации и проверки форматов API и браузера.
+
+## 15. What if the workflow belongs to another repo?
+**≈ 30 сек.**
+
+Используйте пример успешного прогона из другого репозитория. API проверяет JWT и квоту, сверяет репозиторий и коммит и ограничивает ответ провайдера.
+
+## 16. What the automated tests covered
+**≈ 31 сек.**
+
+Поясните счёт 68. Это 56 backend- и 12 frontend-тестов. В одном сценарии используются настоящие тестовые JWT и PostgreSQL, ответы GitHub и AI контролируются.
+
+## 17. What the refactor changed
+**≈ 28 сек.**
+
+Назовите цену решения — четыре небольших класса. Следующие точки исследования — побочные эффекты DashboardService и единая квота для нескольких процессов.
+
+## 18. When should the learner earn credit?
+**≈ 26 сек.**
+
+Вернитесь к первому вопросу. Подтвердите коммит и покажите, где начинается оценка реализации. Для скачивания используйте ссылку v1.1.1 из комплекта сдачи.
+
+## 19. How the creator calls a strategy
+**Резервный слайд**
+
+Покажите унаследованный verify и вызов переопределённого метода создания.
+
+## 20. UML class diagram for a GitHub check
+**Резервный слайд**
+
+Расскажите, какие стрелки означают наследование, структурное соответствие протоколу и зависимость создания.
+
+## 21. How the service handles unknown modes
+**Резервный слайд**
+
+Покажите остановку запроса при неизвестном ключе до выполнения стратегии.
+
+## 22. What the evidence response contains
+**Резервный слайд**
+
+Объясните разницу между null и нулём. Пустая оценка означает, что оценивания не было.
+
+## 23. What each object owns
+**Резервный слайд**
+
+Назовите объекты, которые отвечают за преобразование результата, протокол, наследование и полиморфный вызов.
+
+## 24. How the dashboard gathers progress
+**Резервный слайд**
+
+Пройдите от маршрута к DashboardService и зависимостям. Обратите внимание на возможное обновление streak и rank.
+
+## 25. What happens after a successful revision?
+**Резервный слайд**
+
+Покажите условное правило очистки обратной связи и сохранение исходного вопроса для старого ответа.
+
+## 26. How a goal becomes daily work
+**Резервный слайд**
+
+Проследите связи от пользователя и цели к этапу и задаче. Отдельно покажите дневной план и попытку сдачи.
+
+## 27. What the integration test verifies
+**Резервный слайд**
+
+Уточните тестовые границы. FastAPI, JWT и PostgreSQL реальные, внешние ответы GitHub и AI заменены контролируемыми.
+
+## 28. How the team classified all 23 GoF patterns
+**Резервный слайд**
+
+Объясните классификацию 23 паттернов и счёт по четырём группам.
+
+## 29. Which patterns are absent?
+**Резервный слайд**
+
+Используйте Composite как пример. Иерархия целей и задач существует, единого интерфейса для узлов и листьев нет.
+
+## 30. Where to find the project evidence
+**Резервный слайд**
+
+Откройте исходный код, тесты или матрицу. Ссылки на слайде относятся к базовой версии v1.1.0. Текущий комплект сдачи опубликован в v1.1.1.

@@ -1,6 +1,6 @@
 # SOLID principles in CodeForge
 
-The examples below concern the verification and dashboard boundaries. Robert C. Martin’s [Design Principles and Design Patterns](https://wnmurphy.com/assets/pdf/Robert_C._Martin_-_2000_-_Principles_and_Patterns.pdf) provides the terminology. Liskov and Wing provide the behavioural basis for substitution.
+The examples below concern the verification and dashboard boundaries. Robert C. Martin’s [Design Principles and Design Patterns](https://objectmentor.com/resources/articles/principles_and_patterns.pdf) provides the terminology. Liskov and Wing provide the behavioural basis for substitution.
 
 ## Single responsibility
 

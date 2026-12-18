@@ -2,7 +2,7 @@
 <h1 align="center">CodeForge</h1>
 <p align="center"><strong>Design patterns in a real software system</strong><br>Software Design Patterns · Final exam submission</p>
 <p align="center">
-  <a href="https://github.com/phosphy-ll/CodeForge/releases/tag/v1.1.0-academic"><img alt="Final exam release v1.1.0" src="https://img.shields.io/badge/Academic-v1.1.0--academic-8B5CF6"></a>
+  <a href="https://github.com/phosphy-ll/CodeForge/releases/tag/v1.1.1-academic"><img alt="Final exam release v1.1.1" src="https://img.shields.io/badge/Academic-v1.1.1--academic-8B5CF6"></a>
   <a href="https://github.com/phosphy-ll/CodeForge/actions/workflows/verification-strategy-tests.yml?query=branch%3ACodeForge-V2_UI"><img alt="Verification CI" src="https://github.com/phosphy-ll/CodeForge/actions/workflows/verification-strategy-tests.yml/badge.svg?branch=CodeForge-V2_UI"></a>
 </p>
 
@@ -12,7 +12,7 @@ Learners can submit code, explanations and project links. A commit or successful
 
 ## Final Exam Submission
 
-**Kirill Kim and Danil Kim**, International Information Technology University. Lecturer **Olimzhon Baimuratov**. [Team contribution worksheet](docs/exam/TEAM_CONTRIBUTION.md)
+**Kirill Kim and Danil Kim**, group **SIS 2410-CS**, International Information Technology University. **Software Design Patterns**, 2026. Lecturer **Olimzhon Baimuratov**. [Team contribution worksheet](docs/exam/TEAM_CONTRIBUTION.md)
 
 | Material | Open |
 | --- | --- |
@@ -59,7 +59,7 @@ flowchart LR
 | API | FastAPI and Python 3.12. JWT authentication, workflows and Strategy selection. |
 | Data and providers | SQLAlchemy, PostgreSQL and Alembic. Read-only GitHub API evidence and existing OpenAI-assisted submission feedback. |
 
-See [system architecture](docs/ARCHITECTURE.md), the [course-pattern inventory](docs/DESIGN_PATTERNS.md) and the [security boundaries](docs/SECURITY.md). [The public site](https://codeforgeapp.com/) is the product reference. Use the [exam release source](https://github.com/phosphy-ll/CodeForge/tree/v1.1.0-academic) to review the work in this README.
+See [system architecture](docs/ARCHITECTURE.md), the [course-pattern inventory](docs/DESIGN_PATTERNS.md) and the [security boundaries](docs/SECURITY.md). Use the [local walkthrough](docs/DEMONSTRATION.md) to demonstrate the product. Use the [exam release source](https://github.com/phosphy-ll/CodeForge/tree/v1.1.1-academic) to review the work in this README.
 
 ## Design patterns
 
