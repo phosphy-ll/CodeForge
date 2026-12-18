@@ -40,7 +40,7 @@ classDiagram
 3. `GitHubEvidenceStrategy` confirms public commit metadata. `AutomatedTestsEvidenceStrategy` confirms a successful completed workflow run for that repository and commit. `ManualReviewStrategy` returns a human-review requirement. The [authenticated endpoint](../app/api/v1/verification.py) exposes these three strategies and serializes an evidence-only result using `to_evidence_check`.
 4. [Verification Lab](../codeforge-frontend/src/app/verification/page.tsx) and its [response validator](../codeforge-frontend/src/lib/evidence-verification.ts) keep the user-visible grade fields separate from evidence states.
 
-The registry makes it possible to test or replace an algorithm without modifying the other strategies. Adding an evidence mode also requires an explicit API contract and frontend update. The public API intentionally exposes a narrower set of choices than the internal registry.
+The exam version selects a creator from its registry. The creator constructs the strategy through create_strategy and invokes verify through the product protocol. The other strategies remain independently testable. See [Factory Method](DESIGN_PATTERNS.md#factory-method). Adding an evidence mode also requires an explicit API contract and frontend update. The public API intentionally exposes a narrower set of choices than the internal registry.
 
 ## Follow-up consistency
 

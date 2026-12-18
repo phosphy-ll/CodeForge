@@ -1,6 +1,20 @@
 # Test evidence
 
-## Submission branch results
+## Final exam results
+
+| Check | Observed result |
+| --- | --- |
+| Strategy and Factory Method units | 45 + 6 cases passed. [Strategy](../tests/test_verification_strategy.py) · [Factory Method](../tests/test_verification_factory_method.py) |
+| Real ASGI and PostgreSQL integration | 1 case passed using test JWTs and isolated GitHub/AI fixtures. [Case](../tests/test_verification_staging.py) |
+| Alembic | 4 cases passed on isolated databases. [Cases](../tests/test_alembic_bootstrap.py) |
+| Backend total | 56 passed locally on PostgreSQL 18.3, including the cases above. Four dependency deprecation warnings. |
+| Frontend | 12 cases passed, 9 evidence and 3 theme initialisation. [Tests](../codeforge-frontend/tests/) |
+| TypeScript and optimized Next.js build | Passed. Counted separately from automated cases. |
+| CI | Three jobs passed for technical commit 60983d4. [GitHub Actions](https://github.com/phosphy-ll/CodeForge/actions/runs/50311666146). The exam release links its exact-commit run. |
+
+**68 distinct automated cases passed** across the backend and frontend. Local browser walkthroughs used isolated API responses. The real ASGI and database coverage were independently exercised by the backend suite.
+
+## Historical semester results
 
 Local checks on 12 December 2026 used Windows and Python 3.12.5. Frontend tests and the build used Node.js 24.15.0. The repository targets Node.js 22 for CI.
 

@@ -14,8 +14,10 @@ flowchart LR
     Submissions --> DB
     Submissions -->|Grade through compatibility adapter| Strategy[VerificationService]
     Evidence -->|Inspect evidence| Strategy
-    Strategy --> GitHub[Public GitHub API]
-    Strategy --> AI[Existing AI review]
+    Strategy --> Creator[Selected verification creator]
+    Creator --> Product[VerificationStrategy product]
+    Product --> GitHub[Public GitHub API]
+    Product --> AI[Existing AI review]
 ```
 
 | Responsibility | Source |
@@ -27,3 +29,5 @@ flowchart LR
 | Persistence | [Async session](../app/db/session.py), [models](../app/models/), [repositories](../app/repositories/), [migration history](../alembic/versions/) |
 
 The [verification report](verification-strategy.md) traces Strategy selection and the separate grading and inspection paths. The [security notes](SECURITY.md) document each trust boundary.
+
+The exam extension adds [Factory Method](DESIGN_PATTERNS.md#factory-method) at product creation. Evidence-only service composition excludes AI while retaining the public mode keys. The approved semester plan and its original baseline remain available in the [timeline](PROJECT_TIMELINE.md).

@@ -1,21 +1,36 @@
 <p align="center"><img src="codeforge-frontend/public/logo.svg" width="96" alt="CodeForge logo"></p>
 <h1 align="center">CodeForge</h1>
-<p align="center"><strong>Strategy-based task verification</strong><br>Software Design Patterns · Academic submission</p>
+<p align="center"><strong>Design patterns in a real software system</strong><br>Software Design Patterns · Final exam submission</p>
 <p align="center">
-  <a href="https://github.com/phosphy-ll/CodeForge/releases/tag/v1.0.0-academic"><img alt="Academic release v1.0.0" src="https://img.shields.io/badge/Academic-v1.0.0--academic-8B5CF6"></a>
+  <a href="https://github.com/phosphy-ll/CodeForge/releases/tag/v1.1.0-academic"><img alt="Final exam release v1.1.0" src="https://img.shields.io/badge/Academic-v1.1.0--academic-8B5CF6"></a>
   <a href="https://github.com/phosphy-ll/CodeForge/actions/workflows/verification-strategy-tests.yml?query=branch%3ACodeForge-V2_UI"><img alt="Verification CI" src="https://github.com/phosphy-ll/CodeForge/actions/workflows/verification-strategy-tests.yml/badge.svg?branch=CodeForge-V2_UI"></a>
 </p>
 
-CodeForge turns a developer goal into a roadmap, daily work and verifiable progress. The academic extension applies the **Strategy** pattern so the same application can use AI assessment, public GitHub commit evidence, CI evidence, or a human-review requirement through a shared contract.
+CodeForge turns a developer goal into a roadmap, daily work and verifiable progress. The academic extension combines **Factory Method** for creation and **Strategy** for behaviour so the same application can use AI assessment, public GitHub commit evidence, CI evidence, or a human-review requirement through a shared contract.
 
 Learners can submit code, explanations and project links. A commit or successful CI run confirms external evidence. The existing submission review workflow assesses the task and awards its points separately.
 
-## Start here for assessment
+## Final Exam Submission
+
+**Kirill Kim and Danil Kim**, International Information Technology University. Lecturer **Olimzhon Baimuratov**. [Team contribution worksheet](docs/exam/TEAM_CONTRIBUTION.md)
+
+| Material | Open |
+| --- | --- |
+| Project overview and topic alignment | [Exam requirements and rubric](docs/EXAM_REQUIREMENTS.md) · [Exam extension](docs/exam/EXAM_EXTENSION.md) |
+| Written report | [PDF](docs/exam/CodeForge_Final_Exam_Report.pdf) · [Editable Word report](docs/exam/CodeForge_Final_Exam_Report.docx) |
+| Presentation | [PDF](docs/exam/CodeForge_Final_Exam_Presentation.pdf) · [Editable PowerPoint](docs/exam/CodeForge_Final_Exam_Presentation.pptx) |
+| Design analysis | [GoF patterns and UML](docs/DESIGN_PATTERNS.md) · [SOLID](docs/SOLID_PRINCIPLES.md) · [OOP](docs/OOP_PRINCIPLES.md) · [Alternatives](docs/PATTERN_COMPARISON.md) |
+| Architecture and source | [Architecture](docs/ARCHITECTURE.md) · [Verification source](app/verification/strategy.py) · [Security](docs/SECURITY.md) |
+| Semester evidence | [Approved plan](docs/CodeForge_15_Week_Project_Plan_Revised.docx) · [15-week evidence](docs/PROJECT_TIMELINE.md) |
+| Tests, demo and limits | [Results](docs/TESTING.md) · [Demonstration](docs/DEMONSTRATION.md) · [Scope](docs/EXAM_REQUIREMENTS.md#topic-7-and-scope) |
+| Oral defense | [English script](docs/exam/CodeForge_Final_Defense_Script_EN.md) · [Russian preparation notes](docs/exam/CodeForge_Final_Defense_Explanation_RU.md) · [Questions](docs/DEFENSE_QUESTIONS.md) |
+
+## Previous semester submission
 
 | What to review | Where to start |
 | --- | --- |
 | Compare the semester plan with the evidence | [Approved plan](docs/CodeForge_15_Week_Project_Plan_Revised.docx) and [15-week deliverables matrix](docs/PROJECT_TIMELINE.md) |
-| Inspect code and UML for each pattern | [Eight documented implementations and the 23-pattern inventory](docs/DESIGN_PATTERNS.md) and [verification technical report](docs/verification-strategy.md) |
+| Inspect code and UML for each pattern | [Documented implementations and the 23-pattern inventory](docs/DESIGN_PATTERNS.md) and [verification technical report](docs/verification-strategy.md) |
 | Reproduce the demonstration | [Verification Lab walkthrough](docs/DEMONSTRATION.md) and [local setup](#run-locally-on-windows) |
 | Review the test evidence | [Testing, CI and database safety](docs/TESTING.md) |
 | Use the pinned submission | [Academic release](https://github.com/phosphy-ll/CodeForge/releases/tag/v1.0.0-academic) |
@@ -44,12 +59,13 @@ flowchart LR
 | API | FastAPI and Python 3.12. JWT authentication, workflows and Strategy selection. |
 | Data and providers | SQLAlchemy, PostgreSQL and Alembic. Read-only GitHub API evidence and existing OpenAI-assisted submission feedback. |
 
-See [system architecture](docs/ARCHITECTURE.md), the [course-pattern inventory](docs/DESIGN_PATTERNS.md) and the [security boundaries](docs/SECURITY.md). [The public site](https://codeforgeapp.com/) is the product reference. Use the [academic branch](https://github.com/phosphy-ll/CodeForge/tree/CodeForge-V2_UI) to review the work in this README.
+See [system architecture](docs/ARCHITECTURE.md), the [course-pattern inventory](docs/DESIGN_PATTERNS.md) and the [security boundaries](docs/SECURITY.md). [The public site](https://codeforgeapp.com/) is the product reference. Use the [exam release source](https://github.com/phosphy-ll/CodeForge/tree/v1.1.0-academic) to review the work in this README.
 
 ## Design patterns
 
 | Pattern | Implementation status | Role in CodeForge |
 | --- | --- | --- |
+| [Factory Method](docs/DESIGN_PATTERNS.md#factory-method) | Fully implemented | Concrete creators build and wire the selected verification strategy. |
 | [Strategy](docs/DESIGN_PATTERNS.md#strategy) | Fully implemented | Selects one of four verification algorithms through a shared contract. |
 | [Adapter](docs/DESIGN_PATTERNS.md#adapter) | Fully implemented | Converts Strategy results to the existing submission review contract. |
 | [Facade](docs/DESIGN_PATTERNS.md#facade) | Fully implemented | Assembles goals, plans, rank and streak data for the dashboard endpoint. |
@@ -79,6 +95,10 @@ See [system architecture](docs/ARCHITECTURE.md), the [course-pattern inventory](
 </details>
 
 ## Test results
+
+The final exam suite passed **68 distinct automated cases**. TypeScript and the optimized Next.js build passed separately. [Exam test evidence](docs/TESTING.md#final-exam-results).
+
+### Semester baseline
 
 | Check | Result |
 | --- | --- |

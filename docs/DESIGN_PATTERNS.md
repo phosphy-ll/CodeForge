@@ -2,13 +2,13 @@
 
 The [approved project plan](CodeForge_15_Week_Project_Plan_Revised.docx) commits to **Strategy**. This inventory also records patterns and related structures in the existing application. *Framework-based* means runtime or library infrastructure provides the mechanism. *Partially implemented* means the code has part of the GoF structure but omits a defining element.
 
-- **Fully implemented** — [Strategy](#strategy), [Adapter](#adapter), [Facade](#facade).
+- **Fully implemented** — [Factory Method](#factory-method), [Strategy](#strategy), [Adapter](#adapter), [Facade](#facade).
 - **Partially implemented** — [State](#state).
 - **Framework-based** — [Singleton](#singleton), [Proxy](#proxy), [Chain of Responsibility](#chain-of-responsibility), [Observer](#observer).
 
 | Category | GoF pattern | Status | Evidence and rationale |
 | --- | --- | --- | --- |
-| Creational | Factory Method | Not Implemented | The [Strategy registry](../app/verification/strategy.py) constructs concrete objects directly. There is no overridable product-creation method. |
+| Creational | Factory Method | Fully Implemented | [VerificationCreator.create_strategy](../app/verification/strategy.py) is overridden by four concrete creators. The inherited operation uses the returned product. |
 | Creational | Abstract Factory | Not Implemented | There is no interchangeable factory for families of related products. |
 | Creational | Builder | Not Implemented | The [goal workflow](../codeforge-frontend/src/app/goals/new/page.tsx) collects form data in steps. It has no builder abstraction for constructing a product. |
 | Creational | Prototype | Not Implemented | Product creation does not rely on cloning registered prototype objects. |
@@ -29,8 +29,58 @@ The [approved project plan](CodeForge_15_Week_Project_Plan_Revised.docx) commits
 | Behavioral | Observer | Framework-based Implementation | CodeForge publishes [goal-change events](../codeforge-frontend/src/app/goals/new/page.tsx). The [app shell](../codeforge-frontend/src/components/layout/app-shell.tsx) subscribes via the browser's `EventTarget`. |
 | Behavioral | State | Partially Implemented | [Submission review](../app/services/submission_service.py) and [feedback transitions](../app/verification/review_state.py) branch on explicit lifecycle states. There are no interchangeable state objects. |
 | Behavioral | Strategy | Fully Implemented | [One protocol, one selecting service and four concrete algorithms](../app/verification/strategy.py). |
-| Behavioral | Template Method | Not Implemented | The two GitHub strategies share a transport helper. The base class does not define a verification skeleton that subclasses complete. |
+| Behavioral | Template Method | Not Implemented | The GitHub strategies share an I/O helper. The creator operation has a construction hook, while complete verification algorithms still execute through composed strategies. |
 | Behavioral | Visitor | Not Implemented | There is no double-dispatch visit operation over a collection of element types. |
+
+## Factory Method
+
+**Creational · Fully Implemented.** A creator defines an operation that uses a product and allows subclasses to choose how to construct that product. The earlier service instantiated every strategy in its constructor. Separating construction avoids giving evidence-only callers an AI product they cannot use and gives each provider dependency an explicit owner.
+
+~~~mermaid
+classDiagram
+    class VerificationCreator {
+        <<abstract>>
+        +create_strategy() VerificationStrategy
+        +verify(context) VerificationResult
+    }
+    VerificationService --> VerificationCreator : dispatches by mode
+    VerificationCreator <|-- AIReviewCreator
+    VerificationCreator <|-- GitHubEvidenceCreator
+    VerificationCreator <|-- AutomatedTestsEvidenceCreator
+    VerificationCreator <|-- ManualReviewCreator
+    VerificationCreator --> VerificationStrategy : creates and calls
+    AIReviewCreator ..> AIReviewStrategy
+    GitHubEvidenceCreator ..> GitHubEvidenceStrategy
+    AutomatedTestsEvidenceCreator ..> AutomatedTestsEvidenceStrategy
+    ManualReviewCreator ..> ManualReviewStrategy
+~~~
+
+~~~python
+class VerificationCreator(ABC):
+    @abstractmethod
+    def create_strategy(self) -> VerificationStrategy:
+        ...
+
+    async def verify(self, context: VerificationContext) -> VerificationResult:
+        return await self.create_strategy().verify(context)
+
+
+class GitHubEvidenceCreator(VerificationCreator):
+    def __init__(self, transport: httpx.AsyncBaseTransport | None = None):
+        self._transport = transport
+
+    def create_strategy(self) -> VerificationStrategy:
+        return GitHubEvidenceStrategy(self._transport)
+~~~
+
+1. The service composes creators with its optional AI provider and optional HTTP transport.
+2. The mode selects a creator. The authenticated evidence route constructs an evidence-only service.
+3. The inherited creator operation invokes the concrete creation method and awaits the strategy via the shared protocol.
+4. The caller converts the result at the appropriate evidence or grading boundary.
+
+**Use and benefit.** Only the selected strategy is instantiated. Evidence checks never need the AI port. Both GitHub products can be created with a test transport. The legacy grading adapter uses the same creator operation for AI.
+
+**Trade-offs and alternatives.** Four small creator classes and a registry add a layer of indirection. A constructor dictionary is shorter for homogeneous dependencies. Abstract Factory would be useful if a provider required a family of interchangeable products. Neither alternative provides the exact creator operation used here. [Implementation](../app/verification/strategy.py) · [Factory cases](../tests/test_verification_factory_method.py) · [ASGI integration](../tests/test_verification_staging.py)
 
 ## Strategy
 
@@ -38,10 +88,10 @@ The [approved project plan](CodeForge_15_Week_Project_Plan_Revised.docx) commits
 
 ~~~python
 async def verify(self, strategy: str, context: VerificationContext) -> VerificationResult:
-    implementation = self.strategies.get(strategy)
-    if implementation is None:
+    creator = self._creators.get(strategy)
+    if creator is None:
         raise ValueError("Unknown verification strategy")
-    return await implementation.verify(context)
+    return await creator.verify(context)
 ~~~
 
 ~~~mermaid
@@ -50,7 +100,8 @@ classDiagram
         <<interface>>
         +verify(context) VerificationResult
     }
-    VerificationService --> VerificationStrategy : selects and calls
+    VerificationService --> VerificationCreator : selects and calls
+    VerificationCreator --> VerificationStrategy : delegates verification
     VerificationStrategy <|.. AIReviewStrategy
     VerificationStrategy <|.. GitHubEvidenceStrategy
     VerificationStrategy <|.. AutomatedTestsEvidenceStrategy
@@ -62,6 +113,8 @@ classDiagram
 **Advantages.** Selection is isolated from verification. Each algorithm can be tested with its own inputs and provider fixtures, and a change to the Actions check leaves the AI algorithm independent.
 
 **Limits and evidence.** Adding a public strategy means updating the registry, API schema and browser response validator. GitHub evidence only establishes metadata. Unit cases verify selection and result states, and staging exercises the endpoint with JWT and PostgreSQL. [Implementation](../app/verification/strategy.py) · [Endpoint](../app/api/v1/verification.py) · [Tests](../tests/test_verification_strategy.py) · [Staging](../tests/test_verification_staging.py)
+
+**Alternative.** A fixed algorithm template would fit modes that share the same verification stages. Here the modes own different decisions and dependency needs.
 
 ## Adapter
 
@@ -90,6 +143,8 @@ sequenceDiagram
 **Advantages.** Existing callers retain their review contract while verification algorithms share a typed result. The conversion also gives the backend a single place to enforce the grading boundary.
 
 **Limits and evidence.** The mapping is coupled to both contracts, so new review fields need compatibility coverage. An evidence-only result raises an error if passed to the legacy grade conversion. The unit suite verifies mapping and precheck behavior, and staging exercises the adapter with a deterministic AI fixture. [Adapter](../app/verification/strategy.py) · [Caller](../app/services/submission_service.py) · [Tests](../tests/test_verification_strategy.py)
+
+**Alternative.** A coordinated rewrite of every submission caller could expose VerificationResult directly. Compatibility keeps the change localized.
 
 ## Facade
 
@@ -120,6 +175,8 @@ classDiagram
 
 **Limits and evidence.** Aggregation puts query cost and sequencing in one service. The call also updates rank and streak, so consumers should understand the side effects. The prior browser check used a fixture response. There is no focused aggregation test in the verification suite. [Route](../app/api/v1/dashboard.py) · [Facade](../app/services/dashboard_service.py) · [Testing scope](TESTING.md)
 
+**Alternative.** Separate dashboard API calls would let the client compose reads independently but would duplicate orchestration across clients.
+
 ## State
 
 **Behavioral · Partially Implemented.** Submission status controls which feedback is retained or shown when review completes. The shared helper codifies the transitions. The state is a stored label, with conditional rules in the service and helper.
@@ -145,6 +202,8 @@ stateDiagram-v2
 **Advantages.** Sharing the transition rules gives first reviews and follow-ups consistent feedback fields. Explicit status labels make the history intelligible in both storage and the UI.
 
 **Limits and evidence.** There are no interchangeable state objects or a context that delegates state-specific operations to them. A new state can require changes in more than one branch. Unit cases cover first review and follow-up transitions. [Helper](../app/verification/review_state.py) · [Review service](../app/services/submission_service.py) · [Regression tests](../tests/test_verification_strategy.py)
+
+**Alternative.** A context with one object per state could centralise repeated state-specific actions. Current transition decisions depend on review data and transaction ordering, so that refactor needs a broader behaviour matrix.
 
 ## Singleton
 
@@ -174,6 +233,8 @@ sequenceDiagram
 **Advantages.** Callers read the same validated configuration within a worker, and the process avoids repeatedly loading and validating environment settings.
 
 **Limits and evidence.** The cache is process-local. Separate workers hold separate instances, callers can construct `Settings` directly, and environment changes after initialization require a fresh process or explicit cache management. Staging exercises test-only loading. There is no direct identity test in the current suite. [Accessor](../app/core/config.py) · [Database configuration](../app/db/session.py) · [CI settings](../.github/workflows/verification-strategy-tests.yml)
+
+**Alternative.** Explicit settings injection would provide a narrower dependency for services and simpler isolated overrides. Process cache scope remains appropriate for existing settings access.
 
 ## Proxy
 
@@ -219,6 +280,8 @@ sequenceDiagram
 
 **Limits and evidence.** Client routing is a presentation boundary. The server authorization dependency provides protection for direct API calls. The browser regression covered the sign-in redirect, and staging covers rejected missing, invalid and inactive-user credentials at the evidence endpoint. [Guard](../codeforge-frontend/src/components/auth/auth-guard.tsx) · [Server dependency](../app/api/deps.py) · [Staging](../tests/test_verification_staging.py)
 
+**Alternative.** Server-side route protection is useful for presentation boundaries. API authorisation is independently required even when the browser guard is active.
+
 ## Chain of Responsibility
 
 **Behavioral · Framework-based Implementation.** The browser HTTP client registers handlers with Axios. Each handler accepts the current request or response and returns it, rejects it, or retries it. Axios composes the registered handlers.
@@ -260,6 +323,8 @@ sequenceDiagram
 
 **Limits and evidence.** The chain is Axios infrastructure and the refresh queue lives in the current client instance. There is no dedicated interceptor-order or refresh-race test in the academic suite. The repository also defines a Starlette `call_next` example in `RequestContextMiddleware`, which the current application does not register. [Active interceptors](../codeforge-frontend/src/lib/api.ts) · [Middleware definition](../app/core/middleware.py) · [App assembly](../app/main.py)
 
+**Alternative.** Fixed checks are easiest to inspect as explicit ordered guards. A custom chain would only pay off if alternate handler combinations were required.
+
 ## Observer
 
 **Behavioral · Framework-based Implementation.** The browser's `window` event target lets the goal workflow notify interested components without calling or importing them. The app shell registers its own callback and removes it when the effect ends.
@@ -293,3 +358,5 @@ sequenceDiagram
 **Advantages.** Goal mutations and app-shell refreshes stay decoupled. Components can subscribe when they mount and remove their listeners when they no longer need updates.
 
 **Limits and evidence.** Events reach listeners on that window, have no replay guarantee, and depend on shared event names. The setup flow was exercised with browser fixtures. The academic test suite has no isolated event-dispatch test. [Publisher](../codeforge-frontend/src/app/goals/new/page.tsx) · [Subscriber](../codeforge-frontend/src/components/layout/app-shell.tsx) · [Testing scope](TESTING.md)
+
+**Alternative.** A shared state store could make delivery and state introspection more explicit. For local goal changes the browser event provides a small integration.
