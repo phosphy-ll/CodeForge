@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import text
 
@@ -17,5 +17,5 @@ async def db_healthcheck(db: AsyncSession = Depends(get_db)):
     try:
         await db.execute(text("SELECT 1"))
         return {"status": "db_ok"}
-    except Exception as e:
-        return {"status": "db_error", "detail": str(e)}
+    except Exception:
+        raise HTTPException(status_code=503, detail="Database unavailable") from None
