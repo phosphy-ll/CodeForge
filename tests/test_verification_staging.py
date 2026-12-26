@@ -127,3 +127,24 @@ def test_isolated_staging_flow(monkeypatch):
         await engine.dispose()
 
     asyncio.run(scenario())
+
+
+def test_daily_plan_uses_fallback_on_provider_outage(monkeypatch):
+    from types import SimpleNamespace
+    from openai import APIConnectionError
+    from app.ai.generation_service import AIGenerationService
+
+    async def unavailable(**kwargs):
+        raise APIConnectionError(request=httpx.Request("POST", "https://example.invalid"))
+
+    generator = AIGenerationService()
+    monkeypatch.setattr(generator.client.chat.completions, "create", unavailable)
+    plan = asyncio.run(generator.generate_daily_plan(
+        SimpleNamespace(subscription_tier="free"),
+        goal_title="Library API", goal_description=None, language="python", level="beginner",
+        learning_style="balanced", accountability_mode="normal", milestone_title="REST",
+        existing_tasks=[], unfinished_tasks=[], weak_skills=[], recent_submissions=[],
+        daily_tasks_min=2, daily_tasks_max=4, max_daily_points=135,
+        pressure_level="normal", ai_strictness="balanced",
+    ))
+    assert [task.slot for task in plan.items] == ["learn", "practice", "build"]

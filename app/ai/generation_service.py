@@ -2,7 +2,7 @@ import json
 import re
 from typing import Any
 
-from openai import AsyncOpenAI
+from openai import AsyncOpenAI, OpenAIError
 
 from app.ai.prompts import CODEFORGE_AI_SYSTEM_PROMPT
 from app.ai.review_service import MODEL_BY_TIER
@@ -802,24 +802,22 @@ JSON shape:
 }}
 """
 
-        response = await self.client.chat.completions.create(
-            model=model,
-            messages=[
-                {
-                    "role": "system",
-                    "content": CODEFORGE_AI_SYSTEM_PROMPT + "\nReturn only valid JSON.",
-                },
-                {"role": "user", "content": prompt},
-            ],
-            temperature=0.25,
-        )
-
-        content = response.choices[0].message.content
-
         try:
+            response = await self.client.chat.completions.create(
+                model=model,
+                messages=[
+                    {
+                        "role": "system",
+                        "content": CODEFORGE_AI_SYSTEM_PROMPT + "\nReturn only valid JSON.",
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.25,
+            )
+            content = response.choices[0].message.content
             data = extract_json_object(content)
             return AIDailyPlanResponse(**data)
-        except Exception:
+        except (OpenAIError, ValueError, TypeError, IndexError):
             return self._fallback_daily_plan(
                 milestone_title=milestone_title,
                 focus_topic=weak_skills[0] if weak_skills else milestone_title,
