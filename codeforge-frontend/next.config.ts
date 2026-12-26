@@ -1,9 +1,18 @@
 import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {};
+const demo = process.env.NEXT_PUBLIC_CODEFORGE_DEMO === "1";
+const nextConfig: NextConfig = demo ? {
+  devIndicators: false,
+  async rewrites() {
+    return [{
+      source: "/api/v1/:path*",
+      destination: "http://127.0.0.1:8100/api/v1/:path*",
+    }];
+  },
+} : {};
 
-export default withSentryConfig(nextConfig, {
+export default demo ? nextConfig : withSentryConfig(nextConfig, {
   // For all available options, see:
   // https://www.npmjs.com/package/@sentry/webpack-plugin#options
 

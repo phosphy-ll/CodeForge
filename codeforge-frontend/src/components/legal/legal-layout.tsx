@@ -72,7 +72,7 @@ export function LegalLayout({
 
           {/* desktop nav */}
           <aside className="hidden lg:sticky lg:top-8 lg:block">
-            <div className="cf-panel w-[240px] p-4">
+            <div className="cf-panel w-[15.0rem] p-4">
               <p className="px-3 pb-3 text-xs font-black uppercase tracking-[0.22em] text-[var(--cf-text-muted)]">
                 Documents
               </p>
@@ -116,7 +116,7 @@ export function LegalLayout({
         </nav>
 
         {/* content */}
-        <div className="mt-8 lg:pr-[280px]">
+        <div className="mt-8 lg:pr-[17.5rem]">
           <article className="cf-panel legal-content space-y-10 p-5 text-[15px] leading-8 sm:p-7 md:p-10 md:text-base md:leading-9 lg:p-14">
             {children}
           </article>
@@ -149,7 +149,7 @@ export function LegalLayout({
               </div>
             </div>
 
-            <p className="mt-6 text-center text-[11px] leading-6 text-[var(--cf-text-muted)]">
+            <p className="mt-6 text-center text-(length:--cf-note) leading-6 text-[var(--cf-text-muted)]">
               This page is provided for transparency and does not replace
               independent legal advice.
             </p>

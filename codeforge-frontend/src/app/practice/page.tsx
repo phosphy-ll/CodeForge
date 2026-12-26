@@ -161,7 +161,7 @@ export default function PracticePage() {
         <LiquidGlassButton
           onClick={() => loadDrills(true)}
           disabled={refreshing}
-          className="min-w-[220px] justify-center"
+          className="min-w-[13.75rem] justify-center"
         >
           {refreshing ? "Refreshing..." : "Refresh drills"}
         </LiquidGlassButton>

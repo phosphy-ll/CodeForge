@@ -22,6 +22,18 @@ env/
 # =========================
 *.db
 *.sqlite3
+*.sqlite
+*.dump
+*.bak
+*.pgdump
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+pgdata/
+CodeForge-review/
+CodeForge-v2-review/
 
 # =========================
 # LOGS

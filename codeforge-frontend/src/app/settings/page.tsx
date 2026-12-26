@@ -668,7 +668,7 @@ function ChoiceButton({
 function InfoPill({ label, value }: { label: string; value: string }) {
   return (
     <div className="cf-panel px-3 py-2">
-      <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
+      <p className="text-(length:--cf-note) uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
         {label}
       </p>
       <p className="mt-1 truncate text-sm font-bold text-[var(--cf-text)]">

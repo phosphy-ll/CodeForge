@@ -5,9 +5,9 @@
 
 .landing {
   --spacing: 0.234375rem;
-  --text-xs: 0.703125rem;
-  --text-sm: 0.8203125rem;
-  --text-lg: 1.0546875rem;
+  --text-xs: max(0.703125rem, var(--cf-caption));
+  --text-sm: max(0.8203125rem, var(--cf-note));
+  --text-lg: max(1.0546875rem, var(--text-base));
   --text-2xl: 1.40625rem;
   --text-3xl: 1.7578125rem;
   --text-4xl: 2.109375rem;
@@ -94,8 +94,8 @@
 
 .roadmap {
   --spacing: 0.225rem;
-  --text-xs: 0.675rem;
-  --text-sm: 0.7875rem;
+  --text-xs: max(0.675rem, var(--cf-caption));
+  --text-sm: max(0.7875rem, var(--cf-note));
   --text-2xl: 1.35rem;
   --text-3xl: 1.6875rem;
   min-inline-size: 0;
@@ -211,7 +211,7 @@
   padding: 0.6rem 0.85rem;
   border: 1px solid;
   border-radius: 0.9rem;
-  font-size: 0.875rem;
+  font-size: max(0.875rem, var(--cf-note));
 }
 
 .tutorialRows li {
@@ -267,7 +267,7 @@
   border-color: #e7bcff;
   background: linear-gradient(110deg, #c5a4ff, #f0aceb);
   color: #241333;
-  font-size: 0.9375rem;
+  font-size: max(0.9375rem, var(--cf-note));
   box-shadow: 0 0 2.2rem rgb(197 111 249 / 42%);
 }
 
@@ -287,7 +287,7 @@
   border-block-start: 1px solid rgb(255 255 255 / 10%);
   padding-block: 1.5rem;
   color: rgb(255 255 255 / 70%);
-  font-size: 0.875rem;
+  font-size: max(0.875rem, var(--cf-note));
 }
 
 .footer a:hover {

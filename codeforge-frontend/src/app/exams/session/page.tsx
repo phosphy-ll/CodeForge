@@ -297,7 +297,7 @@ export default function ExamSessionPage() {
             <LiquidGlassButton
               onClick={generateExam}
               disabled={generating}
-              className="min-w-[220px] justify-center"
+              className="min-w-[13.75rem] justify-center"
             >
               {generating ? "Generating..." : "Generate exam"}
               <Sparkles className="ml-2 h-4 w-4" />

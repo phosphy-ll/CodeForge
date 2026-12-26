@@ -174,7 +174,7 @@ export default function WeaknessMapPage() {
         <LiquidGlassButton
           onClick={() => loadMap(true)}
           disabled={refreshing}
-          className="min-w-[220px] justify-center"
+          className="min-w-[13.75rem] justify-center"
         >
           {refreshing ? "Refreshing..." : "Refresh map"}
         </LiquidGlassButton>
@@ -433,7 +433,7 @@ function WeaknessCard({
           </p>
         </div>
 
-        <div className="w-full shrink-0 xl:w-[260px]">
+        <div className="w-full shrink-0 xl:w-[16.25rem]">
           <div className="flex items-end justify-between">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--cf-text-muted)]">
               Weakness

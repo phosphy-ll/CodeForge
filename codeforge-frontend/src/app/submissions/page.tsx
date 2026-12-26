@@ -276,7 +276,7 @@ function FeedCard({
             </p>
           </div>
 
-          <div className="grid min-w-[260px] grid-cols-3 gap-3">
+          <div className="grid min-w-[16.25rem] grid-cols-3 gap-3">
             <MiniStat label="Score" value={item.score != null ? `${item.score}%` : "—"} />
             <MiniStat label="Points" value={`+${item.earned_points}`} />
             <MiniStat label="Risk" value={`${item.suspicion_score ?? 0}`} />
@@ -348,7 +348,7 @@ function MetricCard({
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-[var(--cf-border)] bg-shade/18 p-3">
-      <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
+      <p className="text-(length:--cf-caption) uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
         {label}
       </p>
       <p className="mt-2 text-lg font-black text-[var(--cf-text)]">{value}</p>
@@ -359,7 +359,7 @@ function MiniStat({ label, value }: { label: string; value: string }) {
 function DetailPill({ label, value }: { label: string; value: string }) {
   return (
     <div className="cf-inset rounded-2xl border px-4 py-3">
-      <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
+      <p className="text-(length:--cf-caption) uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
         {label}
       </p>
       <p className="mt-1 truncate text-sm font-bold text-[var(--cf-text-secondary)]">

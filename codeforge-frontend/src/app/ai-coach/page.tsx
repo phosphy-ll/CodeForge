@@ -183,7 +183,7 @@ export default function AICoachPage() {
         <LiquidGlassButton
           onClick={() => loadCoach(true)}
           disabled={refreshing}
-          className="min-w-[240px] justify-center"
+          className="min-w-[15.0rem] justify-center"
         >
           {refreshing ? "Reanalyzing..." : "Refresh analysis"}
         </LiquidGlassButton>
@@ -217,7 +217,7 @@ export default function AICoachPage() {
                 </p>
               </div>
 
-              <div className="self-start rounded-xl border border-chrome/10 bg-shade/15 p-5 backdrop-blur-xl xl:max-w-[460px]">
+              <div className="self-start rounded-xl border border-chrome/10 bg-shade/15 p-5 backdrop-blur-xl xl:max-w-[28.75rem]">
                 <div className="flex items-center gap-3">
                   <Gauge className="h-5 w-5 text-[var(--cf-accent)]" />
 
@@ -260,15 +260,15 @@ export default function AICoachPage() {
                 </div>
               </div>
 
-              <div className="coach-chat-scroll mt-6 max-h-[420px] space-y-4 overflow-y-auto pr-2">
+              <div className="coach-chat-scroll mt-6 max-h-[26.25rem] space-y-4 overflow-y-auto pr-2">
                 {chatMessages.map((message, index) => (
                   <div
                     key={`${message.role}-${index}`}
                     className={[
                       "rounded-xl border p-5",
                       message.role === "user"
-                        ? "ml-auto max-w-[760px] border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10"
-                        : "mr-auto max-w-[860px] border-[var(--cf-border)] bg-[var(--cf-bg-secondary)]",
+                        ? "ml-auto max-w-[47.5rem] border-[var(--cf-primary)]/25 bg-[var(--cf-primary)]/10"
+                        : "mr-auto max-w-[53.75rem] border-[var(--cf-border)] bg-[var(--cf-bg-secondary)]",
                     ].join(" ")}
                   >
                     <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--cf-text-muted)]">
@@ -297,7 +297,7 @@ export default function AICoachPage() {
                 ))}
 
                 {chatLoading ? (
-                  <div className="mr-auto max-w-[520px] cf-inset rounded-2xl border p-5 text-sm text-[var(--cf-text-secondary)]">
+                  <div className="mr-auto max-w-[32.5rem] cf-inset rounded-2xl border p-5 text-sm text-[var(--cf-text-secondary)]">
                     Coach is analyzing...
                   </div>
                 ) : null}

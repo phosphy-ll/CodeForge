@@ -307,7 +307,7 @@ export default function TaskDetailPage() {
             </div>
           </div>
 
-          <div className="w-full cf-inset rounded-2xl border p-5 xl:w-[320px]">
+          <div className="w-full cf-inset rounded-2xl border p-5 xl:w-[20.0rem]">
             <div className="flex items-center gap-3">
               <ShieldCheck className="h-5 w-5 text-[var(--cf-accent)]" />
               <h2 className="text-lg font-black text-[var(--cf-text)]">
@@ -714,7 +714,7 @@ function ListBlock({ title, items }: { title: string; items: string[] }) {
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div className="cf-inset rounded-2xl border px-4 py-3">
-      <p className="text-[11px] text-[var(--cf-text-muted)]">{label}</p>
+      <p className="text-(length:--cf-note) text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-sm font-black text-[var(--cf-text)]">{value}</p>
     </div>
   );

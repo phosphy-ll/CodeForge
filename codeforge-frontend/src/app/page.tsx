@@ -111,7 +111,7 @@ export default function LandingPage() {
           aria-labelledby="execution-heading"
         >
           <RouteTrace />
-          <div className={`${styles.container} ${styles.executionPanel} grid gap-8 rounded-[38px] border p-6 md:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center`}>
+          <div className={`${styles.container} ${styles.executionPanel} grid gap-8 rounded-[2.375rem] border p-6 md:p-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center`}>
             <div>
               <p className="text-xs font-black uppercase tracking-[0.22em] text-violet-300">
                 Proof-based execution
@@ -155,7 +155,7 @@ export default function LandingPage() {
           aria-labelledby="beta-heading"
         >
           <RouteTrace />
-          <div className={`${styles.container} ${styles.beta} rounded-[40px] border px-6 py-14 text-center md:px-10 md:py-20`}>
+          <div className={`${styles.container} ${styles.beta} rounded-[2.5rem] border px-6 py-14 text-center md:px-10 md:py-20`}>
             <div>
               <p className="text-xs font-black uppercase tracking-[0.24em] text-violet-200">
                 Founding beta
@@ -259,7 +259,7 @@ function Navbar() {
 function Hero() {
   return (
     <div className={styles.heroCopy}>
-      <div className="inline-flex items-center rounded-full border border-emerald-300/20 bg-emerald-300/10 px-4 py-2 text-[.65rem] font-black uppercase tracking-[0.18em] text-emerald-200">
+      <div className="inline-flex items-center rounded-full border border-emerald-300/20 bg-emerald-300/10 px-4 py-2 text-(length:--cf-caption) font-black uppercase tracking-[0.18em] text-emerald-200">
         Beta access open
       </div>
 
@@ -303,8 +303,8 @@ function Hero() {
 function ProductFrame() {
   return (
     <div className={styles.roadmap}>
-      <div className="relative rounded-[34px] border border-white/10 bg-[#0c0c14]/92 p-5 shadow-[0_26px_90px_rgba(0,0,0,0.58)] transition duration-500 hover:shadow-[0_32px_110px_rgba(139,92,246,0.14)]">
-        <div className="rounded-[27px] border border-violet-400/20 bg-[linear-gradient(135deg,rgba(124,58,237,0.16),rgba(8,8,14,0.98))] p-5 md:p-6">
+      <div className="relative rounded-[2.125rem] border border-white/10 bg-[#0c0c14]/92 p-5 shadow-[0_26px_90px_rgba(0,0,0,0.58)] transition duration-500 hover:shadow-[0_32px_110px_rgba(139,92,246,0.14)]">
+        <div className="rounded-[1.6875rem] border border-violet-400/20 bg-[linear-gradient(135deg,rgba(124,58,237,0.16),rgba(8,8,14,0.98))] p-5 md:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.18em] text-violet-200">
@@ -318,7 +318,7 @@ function ProductFrame() {
             </div>
 
             <div className="rounded-2xl border border-emerald-300/20 bg-emerald-300/10 px-4 py-3 text-right">
-              <p className="text-[10px] font-black uppercase tracking-[0.14em] text-emerald-200">
+              <p className="text-(length:--cf-caption) font-black uppercase tracking-[0.14em] text-emerald-200">
                 Proof
               </p>
               <p className="mt-1 text-2xl font-black">72%</p>
@@ -380,11 +380,11 @@ function FlowCard({
   return (
     <div
       className={[
-        "group relative rounded-[34px]",
+        "group relative rounded-[2.125rem]",
         "border border-white/10 bg-white/[0.035] p-7",
         "transition duration-300",
         "before:pointer-events-none before:absolute before:inset-0",
-        "before:rounded-[34px]",
+        "before:rounded-[2.125rem]",
         "before:bg-[radial-gradient(circle_at_top,rgba(139,92,246,0.16),transparent_38%)]",
         "before:opacity-0 before:transition before:duration-300",
         "motion-safe:hover:-translate-y-[4px]",
@@ -423,8 +423,8 @@ function FlowCard({
 
 function GoalVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-[26px] border border-white/10 bg-black/28 p-4 transition duration-300 group-hover:border-violet-400/20 group-hover:bg-black/34">
-      <p className="text-[10px] font-black uppercase tracking-[0.18em] text-violet-200">
+    <div className="w-full max-w-[16.25rem] rounded-[1.625rem] border border-white/10 bg-black/28 p-4 transition duration-300 group-hover:border-violet-400/20 group-hover:bg-black/34">
+      <p className="text-(length:--cf-caption) font-black uppercase tracking-[0.18em] text-violet-200">
         Goal setup
       </p>
 
@@ -471,7 +471,7 @@ function TasksVisual() {
   ];
 
   return (
-    <div className="w-full max-w-[270px] space-y-3">
+    <div className="w-full max-w-[16.875rem] space-y-3">
       {tasks.map((task) => {
         const active = selectedTask === task.type;
 
@@ -496,7 +496,7 @@ function TasksVisual() {
           >
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.16em] text-violet-200">
+                <p className="text-(length:--cf-caption) font-black uppercase tracking-[0.16em] text-violet-200">
                   {task.type}
                 </p>
 
@@ -559,14 +559,14 @@ function TasksVisual() {
 
 function ProofVisual() {
   return (
-    <div className="w-full max-w-[270px] rounded-[26px] border border-emerald-300/20 bg-emerald-300/10 p-4 shadow-[0_0_30px_rgba(110,231,183,0.08)] transition duration-300 group-hover:shadow-[0_0_42px_rgba(110,231,183,0.10)]">
+    <div className="w-full max-w-[16.875rem] rounded-[1.625rem] border border-emerald-300/20 bg-emerald-300/10 p-4 shadow-[0_0_30px_rgba(110,231,183,0.08)] transition duration-300 group-hover:shadow-[0_0_42px_rgba(110,231,183,0.10)]">
       <div className="flex items-center gap-3">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-300/30 bg-emerald-300/10">
           <CheckCircle2 className="h-6 w-6 text-emerald-200" />
         </div>
 
         <div>
-          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-emerald-200">
+          <p className="text-(length:--cf-caption) font-black uppercase tracking-[0.18em] text-emerald-200">
             Verified
           </p>
           <p className="mt-1 text-sm font-black text-white">Progress counted</p>
@@ -591,7 +591,7 @@ function ProofVisual() {
 function PreviewStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-white/10 bg-black/24 p-4 transition hover:border-violet-400/20 hover:bg-white/[0.035]">
-      <p className="text-[10px] font-black uppercase tracking-[0.14em] text-white/36">
+      <p className="text-(length:--cf-caption) font-black uppercase tracking-[0.14em] text-white/36">
         {label}
       </p>
       <p className="mt-2 text-3xl font-black text-white">{value}</p>

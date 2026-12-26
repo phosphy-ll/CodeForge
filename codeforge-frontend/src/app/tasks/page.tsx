@@ -251,7 +251,7 @@ export default function TasksPage() {
                     key={milestone.id}
                     onClick={() => setSelectedMilestoneId(milestone.id)}
                     className={[
-                      "min-w-[220px] rounded-2xl border px-4 py-4 text-left transition-all duration-200",
+                      "min-w-[13.75rem] rounded-2xl border px-4 py-4 text-left transition-all duration-200",
                       active
                         ? "border-special-line/30 bg-special-fill/10 text-[var(--cf-text)]"
                         : "border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-[var(--cf-text-secondary)] hover:bg-sheen/5 hover:text-[var(--cf-text)]",

@@ -211,7 +211,7 @@ export default function QuizGeneratePage() {
             <LiquidGlassButton
               onClick={generateQuiz}
               disabled={generating}
-              className="min-w-[220px] justify-center"
+              className="min-w-[13.75rem] justify-center"
             >
               {generating ? "Generating..." : "Generate quiz"}
               <Sparkles className="ml-2 h-4 w-4" />

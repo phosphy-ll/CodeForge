@@ -60,6 +60,8 @@
 }
 
 .cf-brand-mark {
+  inline-size: 1.5625rem;
+  block-size: auto;
   box-sizing: content-box;
   flex: none;
   padding: 0.3rem;

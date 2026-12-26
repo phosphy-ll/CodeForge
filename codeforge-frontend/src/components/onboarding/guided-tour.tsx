@@ -148,10 +148,11 @@ const steps: TourStep[] = [
 ];
 
 function getCardPosition(rect: DOMRect | null): React.CSSProperties {
-  const padding = 16;
-  const gap = 18;
-  const width = Math.min(440, window.innerWidth - 32);
-  const height = 230;
+  const unit = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const padding = unit;
+  const gap = unit * 1.125;
+  const width = Math.min(unit * 27.5, window.innerWidth - 2 * padding);
+  const height = Math.max(230, unit * 14.375);
 
   if (isMobileScreen()) {
     return {
@@ -466,13 +467,13 @@ export default function GuidedTour({ hasActiveGoal = false }: GuidedTourProps) {
             before:pointer-events-none before:absolute before:inset-0
             before:bg-[linear-gradient(135deg,rgba(255,255,255,0.16),rgba(255,255,255,0.035))]
             before:opacity-70
-            md:max-h-none md:rounded-xl
+            md:max-h-[calc(100dvh-2rem)] md:rounded-xl
           "
         >
           <div className="relative z-10">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-[10px] font-black uppercase tracking-[0.24em] text-[var(--cf-accent)] md:text-[11px]">
+                <p className="text-(length:--cf-caption) font-black uppercase tracking-[0.24em] text-[var(--cf-accent)] md:text-(length:--cf-note)">
                   Setup {stepIndex + 1}/{steps.length}
                 </p>
 

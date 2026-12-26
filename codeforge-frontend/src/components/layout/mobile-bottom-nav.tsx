@@ -35,7 +35,7 @@ export default function MobileBottomNav() {
     <>
       <div inert={!open} onKeyDown={event => { if (event.key === "Escape") setOpen(false); }}
         className={[
-          "fixed inset-0 z-[60] bg-black/45 backdrop-blur-sm transition-all duration-300 md:hidden",
+          "fixed inset-0 z-[90] bg-black/45 backdrop-blur-sm transition-all duration-300 md:hidden",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         ].join(" ")}
       >
@@ -48,7 +48,7 @@ export default function MobileBottomNav() {
 
         <div
           className={[
-            "cf-mobile-sheet absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto rounded-t-[32px] border-t border-[var(--cf-border)] p-5 pb-[calc(env(safe-area-inset-bottom)+92px)] shadow-[var(--cf-sheet-shadow)] transition-all duration-300",
+            "cf-mobile-sheet absolute bottom-0 left-0 right-0 max-h-[90dvh] overflow-y-auto rounded-t-[2.0rem] border-t border-[var(--cf-border)] p-5 pb-[calc(env(safe-area-inset-bottom)+92px)] shadow-[var(--cf-sheet-shadow)] transition-all duration-300",
             open ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0",
           ].join(" ")}
         >
@@ -116,7 +116,7 @@ export default function MobileBottomNav() {
                 href={item.href}
                   aria-current={active ? "page" : undefined}
                 className={[
-                  "flex min-h-[62px] flex-col items-center justify-center gap-1 rounded-2xl text-[10px] font-bold transition",
+                  "flex min-h-[62px] flex-col items-center justify-center gap-1 rounded-2xl text-(length:--cf-caption) font-bold transition",
                   active
                     ? "bg-[var(--cf-primary)]/16 text-[var(--cf-accent)]"
                     : "text-[var(--cf-text-muted)] active:bg-[var(--cf-card)]",
@@ -136,7 +136,7 @@ export default function MobileBottomNav() {
             aria-expanded={open}
             onClick={() => setOpen(true)}
             className={[
-              "flex min-h-[62px] flex-col items-center justify-center gap-1 rounded-2xl text-[10px] font-bold transition active:bg-[var(--cf-card)]",
+              "flex min-h-[62px] flex-col items-center justify-center gap-1 rounded-2xl text-(length:--cf-caption) font-bold transition active:bg-[var(--cf-card)]",
               open ? "text-[var(--cf-accent)]" : "text-[var(--cf-text-muted)]",
             ].join(" ")}
           >

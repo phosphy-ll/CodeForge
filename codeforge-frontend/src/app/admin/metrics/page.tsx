@@ -178,7 +178,7 @@ export default function AdminMetricsPage() {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-left">
+          <table className="w-full min-w-[45.0rem] text-left">
             <thead className="border-b border-[var(--cf-border)] bg-[var(--cf-bg-secondary)] text-xs uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
               <tr>
                 <th className="px-6 py-4">Event</th>

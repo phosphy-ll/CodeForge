@@ -5,6 +5,7 @@
 import * as Sentry from "@sentry/nextjs";
 
 Sentry.init({
+  enabled: process.env.NEXT_PUBLIC_CODEFORGE_DEMO !== "1",
   dsn: "https://a50db7ea93ffb89e4f873cb34c851a55@o4511417277415424.ingest.de.sentry.io/4511417278005328",
 
   // Add optional integrations for additional features

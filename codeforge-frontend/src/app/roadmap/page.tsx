@@ -499,7 +499,7 @@ function StatusBadge({ status }: { status: string }) {
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-[105px] cf-inset rounded-2xl border px-4 py-3">
+    <div className="min-w-[6.5625rem] cf-inset rounded-2xl border px-4 py-3">
       <p className="text-xs text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-lg font-black text-[var(--cf-text)]">{value}</p>
     </div>

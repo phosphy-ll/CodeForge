@@ -353,7 +353,7 @@ function LeaderboardCard({
                     </span>
 
                     {isCurrentUser ? (
-                      <span className="rounded-full border border-positive-line/20 bg-positive-fill/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.14em] text-positive">
+                      <span className="rounded-full border border-positive-line/20 bg-positive-fill/10 px-2 py-0.5 text-(length:--cf-caption) font-black uppercase tracking-[0.14em] text-positive">
                         You
                       </span>
                     ) : null}
@@ -363,7 +363,7 @@ function LeaderboardCard({
             </div>
           </div>
 
-          <div className="grid min-w-full grid-cols-2 gap-3 sm:min-w-[260px]">
+          <div className="grid min-w-full grid-cols-2 gap-3 sm:min-w-[16.25rem]">
             <MiniStat label="Points" value={`${entry.score_points}`} />
             <MiniStat label="Verified" value={`${entry.verified_tasks}`} />
           </div>
@@ -435,7 +435,7 @@ function CurrentUserCard({
 function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-3 py-3">
-      <p className="text-[11px] text-[var(--cf-text-muted)]">{label}</p>
+      <p className="text-(length:--cf-note) text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-lg font-black text-[var(--cf-text)]">{value}</p>
     </div>
   );
@@ -444,7 +444,7 @@ function MiniMetric({ label, value }: { label: string; value: string }) {
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-[var(--cf-border)] bg-shade/18 p-3">
-      <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
+      <p className="text-(length:--cf-caption) uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
         {label}
       </p>
       <p className="mt-2 text-lg font-black text-[var(--cf-text)]">{value}</p>
@@ -487,7 +487,7 @@ function BadgeSoft({
   return (
     <span
       className={[
-        "rounded-full border px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em]",
+        "rounded-full border px-3 py-1 text-(length:--cf-note) font-black uppercase tracking-[0.16em]",
         cls,
       ].join(" ")}
     >

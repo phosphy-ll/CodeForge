@@ -19,11 +19,11 @@ export default function StreakProgressBar({
       <div className="relative">
         {/* MARKERS */}
         <div className="relative mb-2 h-4">
-          <span className="absolute left-1/3 -translate-x-1/2 text-[10px] font-bold uppercase tracking-[0.25em] text-ink-quiet">
+          <span className="absolute left-1/3 -translate-x-1/2 text-(length:--cf-caption) font-bold uppercase tracking-[0.25em] text-ink-quiet">
             +1
           </span>
 
-          <span className="absolute right-0 text-[10px] font-bold uppercase tracking-[0.25em] text-ink-quiet">
+          <span className="absolute right-0 text-(length:--cf-caption) font-bold uppercase tracking-[0.25em] text-ink-quiet">
             +2
           </span>
         </div>

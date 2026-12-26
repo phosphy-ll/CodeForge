@@ -477,7 +477,7 @@ function DailyTaskCard({
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="min-w-[110px] cf-inset rounded-2xl border px-4 py-3">
+    <div className="min-w-[6.875rem] cf-inset rounded-2xl border px-4 py-3">
       <p className="text-xs text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-xl font-black text-[var(--cf-text)]">{value}</p>
     </div>
@@ -487,7 +487,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div className="cf-inset rounded-2xl border px-4 py-3">
-      <p className="text-[11px] text-[var(--cf-text-muted)]">{label}</p>
+      <p className="text-(length:--cf-note) text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-sm font-black text-[var(--cf-text)]">{value}</p>
     </div>
   );

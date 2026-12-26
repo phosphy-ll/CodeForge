@@ -146,14 +146,14 @@ export default function NotificationBell() {
         <span className="relative z-10 text-lg">⚡</span>
 
         {unreadCount > 0 ? (
-          <span className="absolute -right-2 -top-2 z-20 flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--cf-badge-fill)] px-2 text-[11px] font-black leading-none text-white">
+          <span className="absolute -right-2 -top-2 z-20 flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--cf-badge-fill)] px-2 text-(length:--cf-note) font-black leading-none text-white">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         ) : null}
       </button>
 
       {open ? (
-        <div className="absolute right-0 mt-3 w-[min(360px,calc(100vw-3rem))] overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] shadow-[var(--cf-float-shadow)] backdrop-blur-xl">
+        <div className="absolute right-0 mt-3 w-[min(22.5rem,calc(100vw-3rem))] overflow-hidden rounded-xl border border-[var(--cf-border)] bg-[var(--cf-card)] shadow-[var(--cf-float-shadow)] backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-[var(--cf-border)] px-5 py-4">
             <div>
               <p className="text-sm font-black text-[var(--cf-text)]">
@@ -172,7 +172,7 @@ export default function NotificationBell() {
             </button>
           </div>
 
-          <div className="max-h-[420px] overflow-y-auto p-3 custom-sidebar-scroll">
+          <div className="max-h-[min(26.25rem,calc(100dvh-13rem))] overflow-y-auto p-3 custom-sidebar-scroll">
             {loading ? (
               <div className="space-y-3 p-2">
                 <div className="h-20 animate-pulse rounded-2xl bg-[var(--cf-bg-secondary)]" />
@@ -215,7 +215,7 @@ export default function NotificationBell() {
                       ) : null}
                     </div>
 
-                    <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--cf-text-muted)]">
+                    <p className="mt-3 text-(length:--cf-note) font-semibold uppercase tracking-[0.14em] text-[var(--cf-text-muted)]">
                       {formatType(item.type)}
                     </p>
                   </button>

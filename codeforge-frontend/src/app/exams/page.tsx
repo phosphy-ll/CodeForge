@@ -298,7 +298,7 @@ function ExamModeCard({
 function MiniMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-chrome/10 bg-sheen/[0.035] px-3 py-3">
-      <p className="text-[11px] text-[var(--cf-text-muted)]">{label}</p>
+      <p className="text-(length:--cf-note) text-[var(--cf-text-muted)]">{label}</p>
       <p className="mt-1 text-lg font-black text-[var(--cf-text)]">{value}</p>
     </div>
   );
@@ -371,7 +371,7 @@ function BadgeSoft({
   return (
     <span
       className={[
-        "rounded-full border px-3 py-1 text-[11px] font-black uppercase tracking-[0.16em]",
+        "rounded-full border px-3 py-1 text-(length:--cf-note) font-black uppercase tracking-[0.16em]",
         cls,
       ].join(" ")}
     >

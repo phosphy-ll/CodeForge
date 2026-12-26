@@ -335,7 +335,7 @@ function MetricCard({
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-[var(--cf-border)] bg-shade/15 p-4">
-      <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
+      <p className="text-(length:--cf-caption) uppercase tracking-[0.16em] text-[var(--cf-text-muted)]">
         {label}
       </p>
       <p className="mt-2 truncate text-sm font-black text-[var(--cf-text)]">

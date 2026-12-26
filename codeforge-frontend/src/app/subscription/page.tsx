@@ -561,14 +561,14 @@ function LanguageFeature({
         <div className="border-t border-chrome/5 px-3 pb-3 pt-2">
           <div className="flex flex-wrap gap-1.5">
             {isUltra ? (
-              <span className="rounded-full border border-[var(--cf-primary)]/20 bg-[var(--cf-primary)]/10 px-2 py-1 text-[10px] font-bold text-[var(--cf-accent)]">
+              <span className="rounded-full border border-[var(--cf-primary)]/20 bg-[var(--cf-primary)]/10 px-2 py-1 text-(length:--cf-caption) font-bold text-[var(--cf-accent)]">
                 Any language
               </span>
             ) : (
               languages.map((language) => (
                 <span
                   key={language}
-                  className="rounded-full border border-chrome/10 bg-sheen/[0.03] px-2 py-1 text-[10px] font-bold text-[var(--cf-text-secondary)]"
+                  className="rounded-full border border-chrome/10 bg-sheen/[0.03] px-2 py-1 text-(length:--cf-caption) font-bold text-[var(--cf-text-secondary)]"
                 >
                   {language}
                 </span>
@@ -616,7 +616,7 @@ function Badge({
   return (
     <span
       className={[
-        "rounded-full border px-2 py-1 text-[10px] font-black uppercase tracking-[0.12em] md:px-3 md:text-xs",
+        "rounded-full border px-2 py-1 text-(length:--cf-caption) font-black uppercase tracking-[0.12em] md:px-3 md:text-xs",
         variant === "gold"
           ? "border-warning-line/30 bg-warning-fill/10 text-warning"
           : variant === "success"

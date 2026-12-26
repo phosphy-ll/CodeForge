@@ -1,6 +1,46 @@
 @import "tailwindcss";
 @import "../components/layout/theme.css";
 
+/* Rem-based layout keeps the browser's own zoom and user font preferences intact.
+   Keep reading sizes separate from the scale of the layout and display type. */
+:root {
+  --cf-density: 1;
+  --cf-caption: 0.625rem;
+  --cf-note: 0.6875rem;
+  --cf-control-min: 0px;
+  font-size: calc(100% * var(--cf-density));
+}
+
+@media (min-width: 75rem) and (pointer: fine) {
+  :root {
+    --cf-density: 0.75;
+    --cf-caption: max(11px, 0.875rem);
+    --cf-note: max(12px, 0.9375rem);
+    --cf-control-min: 32px;
+    --text-xs: var(--cf-note);
+    --text-sm: max(13px, 1rem);
+    --text-base: max(14px, 1.125rem);
+    --text-lg: max(15px, 1.25rem);
+    --text-xl: max(16px, 1.375rem);
+  }
+
+  body {
+    font-size: var(--text-base);
+  }
+
+  .cf-screen :is(input, select, textarea):not([type="checkbox"], [type="radio"], [type="range"]) {
+    min-block-size: var(--cf-control-min);
+  }
+
+  .cf-screen :is(button, a).cf-primary-action,
+  .cf-screen .cf-nav-link {
+    min-block-size: var(--cf-control-min);
+  }
+
+  .cf-screen .cf-nav-link { font-size: var(--text-sm); }
+  .cf-screen .cf-label { font-size: var(--cf-caption); }
+}
+
 :root,
 html[data-theme="dark"] {
   --cf-bg: #050509;

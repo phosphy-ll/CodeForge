@@ -84,7 +84,7 @@ export default function SignupPage() {
               Sign up
             </h1>
 
-            <p className="mt-3 max-w-[290px] text-sm leading-6 text-[var(--cf-text)]/55">
+            <p className="mt-3 max-w-[18.125rem] text-sm leading-6 text-[var(--cf-text)]/55">
               Create your CodeForge account and start building verified progress.
             </p>
           </div>

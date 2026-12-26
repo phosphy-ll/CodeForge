@@ -74,7 +74,7 @@ export default function LoginPage() {
                 Log in
               </h1>
 
-              <p className="mt-3 max-w-[290px] text-sm leading-6 text-[var(--cf-text-secondary)]">
+              <p className="mt-3 max-w-[18.125rem] text-sm leading-6 text-[var(--cf-text-secondary)]">
                 Continue execution. Progress waits for no one.
               </p>
             </div>
